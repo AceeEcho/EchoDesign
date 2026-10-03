@@ -8,6 +8,7 @@ These references were named by the user on 2026-10-03. The notes describe the qu
 | Claude desktop app | Smooth simple UI and playful professional feedback | Small responsive interactions and moments of personality within a quiet surface |
 | Figma design workspace | Advanced capability available without overwhelming the main surface | Contextual tools, selection-aware inspectors, menus, and subtle recognizable handles |
 | Claude slider and changing mascot, as described by the user | A fun reaction when reaching an advanced slider setting | An optional endpoint flourish with immediate state feedback; no requirement to reproduce the mascot or exact product setting |
+| [React Bits](https://reactbits.dev/get-started/introduction) and comparable creative component sources | Interesting, refreshing website and app elements | Actively select and adapt fitting components or interactions while preserving the project's identity and EchoDesign's calm surface |
 
 Borrow the reasoning behind the references. Do not reproduce a branded layout, logo, mascot, or exact product interaction just because the product is named. If an exact current product behavior matters to a task, inspect a supplied or accessible reference rather than inventing its details.
 

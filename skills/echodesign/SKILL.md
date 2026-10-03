@@ -31,6 +31,7 @@ State the chosen direction briefly, then do the work. Keep implementation detail
 4. Use progressive disclosure without making the interface a guessing exercise. Right-click menus and drag gestures need discoverable, keyboard-accessible and touch-accessible alternatives. Primary actions stay findable.
 5. Add occasional, contextual delight when it reinforces an interaction. A special slider endpoint can react playfully. Repeated use should feel pleasant through clarity, responsiveness, and craftsmanship.
 6. Preserve the user's place during transitions. Keep focused items, selection, reading position, and spatial relationships understandable. Support interruption and reduced motion.
+7. Proactively draw on creative component and interaction sources such as [React Bits](https://reactbits.dev/get-started/introduction) to make websites and apps interesting, refreshing, and distinctive. Select and adapt suitable elements rather than stopping at generic controls. React Bits is a preferred example, not an exclusive source or a mandatory dependency; use comparable resources or an original implementation when they fit the project better. Follow the selection guidance in [interface and motion](references/interface-and-motion.md).
 
 ## Use the available frontend workflow
 

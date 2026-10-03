@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "echodesign",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Personal design direction for calm modern websites, apps, graphics, color, and playful professional interactions.",
   "keywords": ["design", "ui", "motion", "color", "graphics"],
   "extensions": {

@@ -17,6 +17,7 @@ Verify these questions against the result:
 - Does repeated input work during an animation? Do menus dismiss and return focus properly?
 - Does reduced motion preserve all content and functionality?
 - Is there any gratuitous motion, overstated color, or unnecessary visual crowding?
+- Does the result include an intentional element of freshness, informed by a suitable creative component source such as React Bits or an original equivalent? Was it adapted to the project and checked for input, reduced motion, and performance rather than pasted in unchanged?
 
 If rendering is unavailable, perform the checks possible from the artifact and clearly say that visual and interaction behavior remain unverified. Do not substitute a passing build or source review for rendered evidence.
 
@@ -38,5 +39,7 @@ Use these prompts in fresh chats after installing or changing the plugin. Select
    - Look for visible menu access, contextual grouping, keyboard/touch equivalents, and no primary actions hidden exclusively behind right-click or hover.
 5. **Feedback scope:** "Make this button less bouncy for this project."
    - Look for a local adjustment. The response should not claim a permanent EchoDesign or Memory update.
+6. **Creative sourcing:** "Build a refreshing project landing page in the existing framework. Use suitable ideas or components from React Bits or a similar source."
+   - Look for a fitting implemented interaction or component, adapted palette and motion, and source acknowledgment where substantial code is borrowed. The result should stay coherent and avoid changing frameworks or adding a whole effect library for a single small treatment.
 
 Judge observable results and the user's experience, not whether the model repeats these rules. Collect a screenshot or output and one specific piece of feedback from each useful test. Update only the rules that the evidence shows need refinement.

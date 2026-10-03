@@ -1,8 +1,10 @@
 # EchoDesign
 
-Personal design guidance for websites, apps, graphics, and color. Version 1.0.0, created from your preferences on October 3, 2026.
+Personal design guidance for websites, apps, graphics, and color. Version 1.1.0, updated from your preferences on October 3, 2026.
 
 EchoDesign chooses a direction and proceeds. Its defaults are dark natural palettes, the exact #00aeef accent, simple surfaces with discoverable advanced controls, and playful professional motion. It works through existing design and creation tools; it does not add a design application or external service.
+
+For websites and apps, it actively draws on creative component and interaction sources such as [React Bits](https://reactbits.dev/get-started/introduction). It selects and adapts suitable elements to make the result interesting and refreshing, while keeping the interface coherent. Other sources and original implementations are welcome; React Bits is not a required framework dependency.
 
 ## Use in ChatGPT
 
@@ -20,7 +22,7 @@ The `@EchoDesign` text above represents the selected menu entry. In Codex CLI or
 
 ## Local and account availability
 
-This folder is the editable plugin source. The accompanying local catalog supports installation on this Windows machine. EchoDesign 1.0.0 is installed and enabled locally as `echodesign@echodesign-local`; native discovery confirms its user-scoped skill and display name. Start a fresh chat or restart the app if the new entry has not appeared. Keep this source folder in place so future updates can be installed from it. A local installation does not, by itself, confirm availability on ChatGPT web or mobile.
+This folder is the editable plugin source. The accompanying local catalog supports installation on this Windows machine. EchoDesign is installed and enabled locally as `echodesign@echodesign-local`; native discovery confirmed its user-scoped skill and display name during initial setup. Start a fresh chat or restart the app if an updated entry has not appeared. Keep this source folder in place so future updates can be installed from it. A local installation does not, by itself, confirm availability on ChatGPT web or mobile.
 
 To create the account/workspace version, use ChatGPT's **Plugin Creator** where available and provide the EchoDesign ZIP (or the extracted skill and reference files). Use the import prompt below. Complete the installation offered there, then check the `@` menu in a fresh chat. If Plugin Creator or plugin creation is unavailable, account/workspace availability must be resolved before that route can be verified.
 

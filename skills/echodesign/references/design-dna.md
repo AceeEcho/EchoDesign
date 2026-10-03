@@ -12,6 +12,7 @@ Source: the user's answers in the EchoDesign creation chat, 2026-10-03. This fil
 - **Discovery:** navigation should be fast, readable, and intuitive even when the user is unsure where a function lives. It should not need to shout for attention.
 - **Engagement:** create pleasure in everyday use and small moments of surprise. The user's word "gamified" means satisfying interaction, not scores, combos, or game mechanics.
 - **References:** ChatGPT desktop, Claude desktop, and the Figma design workspace.
+- **Creative components:** actively use ideas and suitable components from sources like [React Bits](https://reactbits.dev/get-started/introduction) to make websites and apps interesting and refreshing. Other similar sources are welcome; adapt the chosen elements to EchoDesign and the project rather than treating one library as the entire design system.
 - **Dislikes:** overcrowded interfaces and overstated colors.
 - **Collaboration:** choose a direction and proceed; refine choices through later feedback.
 - **Name and preferred invocation:** EchoDesign; select it using `@` in ChatGPT.
@@ -39,3 +40,5 @@ The user has not chosen a mandatory font, exact neutral palette, fixed radius, m
 For an explicit reusable update, revise the relevant rule here and its supporting reference or asset. Record the date and user-stated reason briefly. Treat approved individual outputs as evidence with a scope: approval of a color combination does not automatically approve every layout or motion detail in that output. Record rejected aspects just as precisely.
 
 Initial version: 1.0.0, based on the user's answers dated 2026-10-03. No finished sample design has yet been approved.
+
+Version 1.1.0, 2026-10-03: the user requested creative components and interactions from React Bits and comparable sources to bring more interest and freshness to websites and apps, without limiting the source to React Bits.

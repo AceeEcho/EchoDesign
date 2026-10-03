@@ -45,6 +45,16 @@ Do not infer a requirement for a mascot from the Claude example. If a mascot alr
 
 Trigger endpoint flourishes on entering the state, not continuously while the pointer remains there. Repeated toggling should not queue animations. Interrupt or replace an in-flight transition when the user acts again.
 
+## Creative component sources
+
+During website and app design, actively look for a suitable component or interaction that adds personality. Start with [React Bits](https://reactbits.dev/get-started/introduction) when appropriate, and consider comparable component libraries, interaction collections, or the project's existing tools. This preference should influence the result, not remain an unused reference link.
+
+Use these resources for distinctive controls, responsive hover effects, text treatment, transitions, or a restrained background where it supports the composition. Choose elements around the product's tasks and tone. Avoid turning the screen into a component showcase; a focused treatment can make an otherwise calm interface feel fresh.
+
+Inspect the chosen component's current official documentation or source before integrating it. Match the project's framework, language, and styling conventions. Adapt its colors to the project's tokens, preserve the preferred cyan where appropriate, and tune size, timing, intensity, and density to EchoDesign. If the project is not React, use a compatible alternative or reproduce the relevant interaction in its existing stack instead of changing frameworks to use a library.
+
+Use the selected component or adapted interaction when it fits the task. When no candidate fits, implement a distinctive original treatment with the same intent rather than forcing a library. Add only the dependencies needed by the chosen implementation, respect its license and attribution requirements, and check keyboard, touch, reduced-motion, and performance behavior instead of assuming a visual demo covers them. For a substantial borrowed component, briefly identify the source in the implementation handoff or project documentation.
+
 ## Input, accessibility, and performance
 
 Provide visible keyboard focus, familiar keyboard behavior, meaningful names for icon buttons, and practical touch targets (aim for 44px on touch). Disabled and error states need more than color alone. Avoid custom controls when a native or existing accessible component provides the intended experience.
