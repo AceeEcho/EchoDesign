@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
@@ -16,3 +16,11 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - name: Verify Git dispatches the push guard
+        run: |
+          printf 'refs/heads/entry/test abc refs/heads/entry/test def\n' > "$RUNNER_TEMP/topic"
+          printf 'refs/heads/entry/test abc refs/heads/main def\n' > "$RUNNER_TEMP/protected"
+          git -c core.hooksPath=.githooks hook run --to-stdin="$RUNNER_TEMP/topic" pre-push
+          if git -c core.hooksPath=.githooks hook run --to-stdin="$RUNNER_TEMP/protected" pre-push; then
+            exit 1
+          fi
