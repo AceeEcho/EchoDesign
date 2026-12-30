@@ -1,0 +1,7 @@
+{
+  "easing": "cubic-bezier(.2,1.5,.4,1)",
+  "phases": [
+    "0–30% • Rotate the hub by 45 degrees.",
+    "0–100% • Expand spokes with a 24 ms offset and settle past the radius."
+  ]
+}

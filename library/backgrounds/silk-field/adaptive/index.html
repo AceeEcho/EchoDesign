@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silk field · adaptive</title>
+<style>
+*{box-sizing:border-box}
+:root{--c:#b296ff;--d:6200ms;--ink:#101218}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+body{background:radial-gradient(ellipse at 30% 90%,#291751,transparent 65%),#100d20}canvas{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<canvas aria-label="Moving strands of violet light"></canvas>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const params=new URLSearchParams(location.search)
+const color=/^[a-f\d]{6}$/i.test(params.get('color'))?'#'+params.get('color'):'#b296ff'
+const duration=Math.max(100,Math.min(20000,Number(params.get('duration'))||6200))
+const style=document.documentElement.style
+style.setProperty('--c',color)
+style.setProperty('--d',duration+'ms')
+const [r,g,blue]=color.slice(1).match(/../g).map(v=>parseInt(v,16))
+style.setProperty('--ink',r*.299+g*.587+blue*.114<130?'white':'#101218')
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+let x0=.5,y0=.5,scale=1
+onpointermove=e=>{x0=e.clientX/innerWidth;y0=e.clientY/innerHeight}
+function draw(ms){
+ const w=innerWidth,h=innerHeight
+ if(canvas.width!==2*w||canvas.height!==2*h){canvas.width=w*2;canvas.height=h*2;ctx.scale(2,2)}
+ ctx.clearRect(0,0,w,h)
+ const t=reduce?1:ms/duration*Math.PI*2
+ const g=ctx.createLinearGradient(0,0,w,h)
+ g.addColorStop(0,'#6847eb');g.addColorStop(.4,color);g.addColorStop(.62,'#eedaff');g.addColorStop(1,'#8650ff')
+ ctx.strokeStyle=g;ctx.lineWidth=.85
+ for(let i=0;i<96;i++){
+   const q=i/95
+   ctx.globalAlpha=.16+.62*Math.pow(Math.cos(q*6.28),8)
+   ctx.beginPath()
+   for(let a=-1;a<=w+3;a+=2){
+     let u=a/w
+     let y=.51+.19*Math.sin(u*6.5+t+q*2.8)+.14*Math.cos(u*5.1-t+q*1.6)+.24*(q-.5)+.05*Math.sin(12*u+4*q+t)+(y0-.5)*.55*Math.exp(-20*(u-x0)**2)
+     ctx.lineTo(a,y*h)
+   }
+   ctx.stroke()
+ }
+ if(!reduce)requestAnimationFrame(draw)
+}
+draw(0)
+</script>
+</html>

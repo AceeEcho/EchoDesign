@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetic button · adaptive</title>
+<style>
+*{box-sizing:border-box}
+:root{--c:#ff8666;--d:380ms;--ink:#101218}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+body{background:radial-gradient(ellipse at 50% 85%,#482118,transparent 65%),#1c1011}
+button{position:relative;background:linear-gradient(155deg,#ffffff52,transparent 60%),var(--c);color:var(--ink);border-radius:99px;padding:19px 28px;display:flex;gap:14px;align-items:center;box-shadow:inset 0 2px 1px #fff8,inset 0 -3px 3px #0002,0 10px 28px color-mix(in srgb,var(--c) 21%,transparent),0 4px 15px #0006;font:bold 17px Arial;overflow:hidden;transition:transform var(--d) cubic-bezier(.18,1.6,.35,1)}
+svg{width:21px;fill:currentColor}i{background:#fff7;position:absolute;border-radius:50%;width:240px;height:240px;pointer-events:none;animation:ripple var(--d) ease-out forwards}@keyframes ripple{from{scale:0}to{scale:1.5;opacity:0}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<button><svg viewBox="0 0 24 24"><path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M19 0Q20 5 24 5Q20 6 19 10Q18 6 14 5Q18 5 19 0"/></svg>Try me</button>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const params=new URLSearchParams(location.search)
+const color=/^[a-f\d]{6}$/i.test(params.get('color'))?'#'+params.get('color'):'#ff8666'
+const duration=Math.max(100,Math.min(20000,Number(params.get('duration'))||380))
+const style=document.documentElement.style
+style.setProperty('--c',color)
+style.setProperty('--d',duration+'ms')
+const [r,g,blue]=color.slice(1).match(/../g).map(v=>parseInt(v,16))
+style.setProperty('--ink',r*.299+g*.587+blue*.114<130?'white':'#101218')
+const b=document.querySelector('button')
+document.onpointermove=e=>{
+ const x=e.clientX-innerWidth/2,y=e.clientY-innerHeight/2
+ b.style.transform=!reduce&&Math.hypot(x,y)<140?'translate('+x*.24+'px,'+y*.24+'px)':''
+}
+document.documentElement.onpointerleave=()=>b.style.transform=''
+b.onclick=()=>{const i=document.createElement('i');i.style.left='-45px';i.style.top='-90px';b.append(i);setTimeout(()=>i.remove(),duration)}
+</script>
+</html>

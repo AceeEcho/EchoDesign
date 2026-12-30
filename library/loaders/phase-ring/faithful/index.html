@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase ring · faithful</title>
+<style>
+*{box-sizing:border-box}
+:root{--c:#ffbe69;--d:2400ms;--ink:#101218}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+body{background:radial-gradient(circle,#382618 0%,#18130f 60%)}button{background:none;width:190px;padding:0}svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 30%,transparent))}path{stroke:var(--c);stroke-width:3;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<button aria-label="Pause or resume"><svg viewBox="-100 -100 200 200"></svg></button>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const duration=2400,color='#ffbe69'
+const svg=document.querySelector('svg')
+const ticks=Array.from({length:64},(_,n)=>{
+ const p=document.createElementNS(svg.namespaceURI,'path')
+ p.setAttribute('transform','rotate('+n*360/64+')');svg.append(p);return p
+})
+let paused=reduce,t=0,last=0
+function frame(ms){
+ t+=last?(ms-last)/duration:0;last=ms
+ ticks.forEach((p,n)=>{
+ const a=(n/64-t)*2*Math.PI,v=(1+Math.cos(a))*.5
+ const inside=53+11*Math.sin(2*a)
+ p.setAttribute('d','M0 -'+inside+'v-'+(9+24*v**3))
+ p.style.opacity=.22+.78*v
+ })
+ if(!paused)next=requestAnimationFrame(frame)
+}
+let next
+frame(0)
+document.querySelector('button').onclick=()=>{paused=!paused;last=0;if(!paused)frame(0);else cancelAnimationFrame(next)}
+</script>
+</html>

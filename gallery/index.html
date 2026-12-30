@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EchoDesign · Library</title>
+<link rel="icon" href="/gallery/echo.svg">
+<link rel="stylesheet" href="/gallery/style.css">
+<script type="module" src="/gallery/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="/" class="brand"><img src="/gallery/echo.svg" alt="" width="35">EchoDesign</a>
+<nav><button id="library" class="current"><span data-i="grid"></span>Library</button><button id="favorites"><span data-i="heart"></span>Favorites</button></nav>
+<div class="right"><label class="search"><span data-i="search"></span><input type="search" aria-label="Search library" placeholder="Search library"><kbd>/</kbd></label>
+<a class="icon github" href="https://github.com/AceeEcho/EchoDesign" target="_blank" rel="noopener" aria-label="Open GitHub repository" title="GitHub repository"><span data-i="git"></span></a></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><h1>Motion library</h1><span class="count"></span><div class="right">
+<label class="sort"><span data-i="sort"></span><select aria-label="Sort library"><option>Newest</option><option>Oldest</option><option>A–Z</option><option>Duration</option></select><span data-i="down"></span></label>
+<div class="views"><button class="icon on" aria-label="Grid view" id="grid" aria-pressed="true"><span data-i="grid"></span></button><button class="icon" aria-label="List view" id="list" aria-pressed="false"><span data-i="list"></span></button></div></div></div>
+<div class="filters" aria-label="Categories"></div>
+<section id="collection" aria-label="Entries"></section>
+<div class="empty" hidden><h2>No matches</h2><p></p><button id="clear">Show all entries</button></div>
+</main>
+<dialog><div class="dialoghead"><div><small id="category"></small><h2></h2></div><div class="right"><button class="icon" id="save" aria-label="Favorite"></button><button class="icon" id="close" aria-label="Close"><span data-i="close"></span></button></div></div>
+<div class="detail">
+<div class="left"><div class="stage"></div><div class="under"><div class="views" id="modes"><button id="faithful">Faithful</button><button id="adaptive">Adaptive</button></div><button class="icon" id="reset" title="Replay" aria-label="Replay"><span data-i="replay"></span></button><button class="icon" id="fullscreen" aria-label="Full screen" title="Full screen"><span data-i="expand"></span></button></div></div>
+<aside><div class="tabs"><button id="inspect" class="current">Inspect</button><button id="code">Code</button><button id="notes">Notes</button></div><div id="panel"></div><button id="copy"><span data-i="copy"></span>Copy AI reference</button></aside></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

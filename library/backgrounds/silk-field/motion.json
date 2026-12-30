@@ -1,0 +1,7 @@
+{
+  "easing": "Continuous sine waves with eased pointer influence",
+  "phases": [
+    "0–50% • Blend opposing sinusoidal ridges.",
+    "50–100% • Return each wave to its starting phase."
+  ]
+}

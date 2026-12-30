@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elastic switch · faithful</title>
+<style>
+*{box-sizing:border-box}
+:root{--c:#bef578;--d:450ms;--ink:#101218}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+body{background:radial-gradient(ellipse at 48% 70%,#263625,transparent 67%),#0e1813}
+button{width:138px;height:76px;padding:7px;border-radius:48px;background:#3f5047;transition:background var(--d);box-shadow:0 0 0 7px #0b120e,0 0 0 8px #ffffff24,inset 0 5px 8px #0006,0 16px 24px #0008}
+button[aria-checked=true]{background:var(--c)}
+i{display:grid;place-items:center;width:62px;height:62px;background:linear-gradient(#fff,#eaecea);border-radius:100%;box-shadow:0 4px 9px #0006,inset 0 -2px 3px #0002;transition:transform var(--d) cubic-bezier(.3,1.4,.45,1)}
+i:after{content:'';width:15px;height:16px;background:repeating-linear-gradient(90deg,#0002 0 2px,#fff 2px 4px,transparent 4px 6px)}
+button[aria-checked=true] i{transform:translateX(62px)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<button role="switch" aria-label="Elastic switch" aria-checked="true"><i></i></button>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const duration=450,color='#bef578'
+const b=document.querySelector('button')
+b.onclick=()=>{
+ b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')
+ if(!reduce)b.firstElementChild.animate([{scale:'1'},{scale:'1.34 .86',offset:.38},{scale:'1'}],{duration})
+}
+</script>
+</html>

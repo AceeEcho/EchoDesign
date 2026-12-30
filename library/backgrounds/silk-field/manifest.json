@@ -1,0 +1,31 @@
+{
+  "id": "silk-field",
+  "title": "Silk field",
+  "category": "Backgrounds",
+  "color": "#b296ff",
+  "duration": 6200,
+  "description": "Move across a field of interwoven light trails to pull the fabric toward the pointer.",
+  "added": "2026-12-30",
+  "order": 1,
+  "kind": "original",
+  "status": "ready",
+  "tags": [
+    "wave",
+    "flow field",
+    "interference",
+    "procedural",
+    "backgrounds"
+  ],
+  "stack": [
+    "Canvas",
+    "JavaScript"
+  ],
+  "techniques": [
+    "wave",
+    "flow field",
+    "interference",
+    "procedural"
+  ],
+  "sources": [],
+  "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed."
+}

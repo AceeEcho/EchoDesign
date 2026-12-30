@@ -1,0 +1,19 @@
+{
+  "name": "echodesign",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "gallery": "node scripts/gallery.mjs",
+    "index": "node scripts/index.mjs",
+    "test": "node --check gallery/app.js && node --test && node scripts/index.mjs --check",
+    "new": "node scripts/new.mjs",
+    "find": "node scripts/find.mjs",
+    "offline": "node scripts/offline.mjs",
+    "submit": "node scripts/submit.mjs",
+    "guard": "git config --local core.hooksPath .githooks"
+  }
+}
