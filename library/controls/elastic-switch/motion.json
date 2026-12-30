@@ -1,0 +1,7 @@
+{
+  "easing": "cubic-bezier(.3,1.4,.45,1)",
+  "phases": [
+    "0–40% • Stretch the thumb along its path.",
+    "40–100% • Recover the circular shape as the thumb settles."
+  ]
+}

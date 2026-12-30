@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depth stack · adaptive</title>
+<style>
+*{box-sizing:border-box}
+:root{--c:#819bff;--d:640ms;--ink:#101218}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+body{background:radial-gradient(ellipse at center,#202952,transparent 70%),#0d1020}
+button{width:240px;height:220px;position:relative;background:none;display:grid;place-items:center}
+i{position:absolute;display:grid;place-items:center;width:138px;height:138px;border-radius:24px;background:linear-gradient(135deg,#ffffff55,transparent 70%),var(--c);border:2px solid #ffffff77;box-shadow:inset 0 0 20px #fff3,4px 4px 0 #586ec1,15px 15px 44px #0006;transition:transform var(--d),filter var(--d);transform:translateY(calc(var(--level)*30px - 30px)) rotateX(56deg) rotateZ(-42deg);filter:brightness(calc(1 - var(--level)*.24));z-index:calc(4 - var(--level))}
+i.lift{transform:translateY(-87px) rotateX(56deg) rotateZ(-55deg);transition-duration:calc(.45*var(--d))}
+svg{width:56px;stroke:white;stroke-width:1.4;fill:none;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<button aria-label="Cycle layers"></button>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const params=new URLSearchParams(location.search)
+const color=/^[a-f\d]{6}$/i.test(params.get('color'))?'#'+params.get('color'):'#819bff'
+const duration=Math.max(100,Math.min(20000,Number(params.get('duration'))||640))
+const style=document.documentElement.style
+style.setProperty('--c',color)
+style.setProperty('--d',duration+'ms')
+const [r,g,blue]=color.slice(1).match(/../g).map(v=>parseInt(v,16))
+style.setProperty('--ink',r*.299+g*.587+blue*.114<130?'white':'#101218')
+const b=document.querySelector('button')
+const cards=['M12 2 22 8 12 14 2 8Z M2 12l10 6 10-6 M2 16l10 6 10-6','M12 2 22 12 12 22 2 12Z','M4 4h16v16H4z'].map(p=>{
+ const i=document.createElement('i')
+ i.innerHTML='<svg viewBox="0 0 24 24"><path d="'+p+'"/></svg>';b.append(i);return i
+})
+function paint(){cards.forEach((c,k)=>c.style.setProperty('--level',k))}
+paint()
+b.onclick=()=>{b.disabled=true;cards[0].className='lift';setTimeout(()=>{cards[0].className='';cards.push(cards.shift());paint();b.disabled=false},reduce?0:duration*.45)}
+</script>
+</html>

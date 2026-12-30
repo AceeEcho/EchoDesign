@@ -1,0 +1,32 @@
+{
+  "id": "depth-stack",
+  "title": "Depth stack",
+  "category": "Transitions",
+  "color": "#819bff",
+  "duration": 640,
+  "description": "Cycle through floating panels. The front panel lifts, recedes and rejoins the stack.",
+  "added": "2026-12-30",
+  "order": 4,
+  "kind": "original",
+  "status": "ready",
+  "tags": [
+    "perspective",
+    "layering",
+    "depth",
+    "card stack",
+    "transitions"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "techniques": [
+    "perspective",
+    "layering",
+    "depth",
+    "card stack"
+  ],
+  "sources": [],
+  "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed."
+}

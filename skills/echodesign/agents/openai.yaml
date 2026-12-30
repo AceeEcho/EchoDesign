@@ -1,5 +1,0 @@
-interface:
-  display_name: "EchoDesign"
-  short_description: "Calm surfaces, natural color, and playful professional UI"
-  brand_color: "#00aeef"
-  default_prompt: "Use $echodesign to design this website, app, or graphic; choose a direction and proceed."

@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env*
+.local/
+.tmp/
+*.webm
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.m4v
+*.log
+coverage/
+*.tsbuildinfo
+/EchoDesign.html

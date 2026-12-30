@@ -1,0 +1,31 @@
+{
+  "id": "phase-ring",
+  "title": "Phase ring",
+  "category": "Loaders",
+  "color": "#ffbe69",
+  "duration": 2400,
+  "description": "A traveling pulse bends a ring of luminous ticks. Tap the ring to pause or resume.",
+  "added": "2026-12-30",
+  "order": 5,
+  "kind": "original",
+  "status": "ready",
+  "tags": [
+    "loader",
+    "rotation",
+    "phase offset",
+    "loop",
+    "loaders"
+  ],
+  "stack": [
+    "SVG",
+    "JavaScript"
+  ],
+  "techniques": [
+    "loader",
+    "rotation",
+    "phase offset",
+    "loop"
+  ],
+  "sources": [],
+  "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed."
+}

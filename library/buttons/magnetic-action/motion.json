@@ -1,0 +1,7 @@
+{
+  "easing": "cubic-bezier(.18,1.6,.35,1)",
+  "phases": [
+    "Pointer enters • Follow 24% of the pointer displacement.",
+    "Pointer exits • Spring back to the anchor in 380 ms."
+  ]
+}

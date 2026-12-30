@@ -1,0 +1,31 @@
+{
+  "id": "magnetic-action",
+  "title": "Magnetic button",
+  "category": "Buttons",
+  "color": "#ff8666",
+  "duration": 380,
+  "description": "Move close to pull the button off center. Press it to send a ripple through the surface.",
+  "added": "2026-12-30",
+  "order": 2,
+  "kind": "original",
+  "status": "ready",
+  "tags": [
+    "magnet",
+    "cursor attraction",
+    "ripple",
+    "spring",
+    "buttons"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "techniques": [
+    "magnet",
+    "cursor attraction",
+    "ripple",
+    "spring"
+  ],
+  "sources": [],
+  "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed."
+}

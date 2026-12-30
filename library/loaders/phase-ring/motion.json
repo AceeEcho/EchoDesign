@@ -1,0 +1,6 @@
+{
+  "easing": "Periodic cosine pulse",
+  "phases": [
+    "0–100% • Orbit a crest around 64 radial strokes with a phase offset of 1/64 cycle."
+  ]
+}

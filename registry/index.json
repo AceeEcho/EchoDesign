@@ -1,0 +1,194 @@
+[
+  {
+    "id": "orbit-menu",
+    "title": "Orbit menu",
+    "category": "Navigation",
+    "color": "#61d9ff",
+    "duration": 480,
+    "description": "Tap the hub to fold six tools into a single button.",
+    "added": "2026-12-30",
+    "order": 0,
+    "kind": "original",
+    "status": "ready",
+    "tags": [
+      "radial menu",
+      "stagger",
+      "overshoot",
+      "arc",
+      "navigation"
+    ],
+    "stack": [
+      "CSS",
+      "SVG",
+      "JavaScript"
+    ],
+    "techniques": [
+      "radial menu",
+      "stagger",
+      "overshoot",
+      "arc"
+    ],
+    "sources": [],
+    "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed.",
+    "path": "library/navigation/orbit-menu"
+  },
+  {
+    "id": "silk-field",
+    "title": "Silk field",
+    "category": "Backgrounds",
+    "color": "#b296ff",
+    "duration": 6200,
+    "description": "Move across a field of interwoven light trails to pull the fabric toward the pointer.",
+    "added": "2026-12-30",
+    "order": 1,
+    "kind": "original",
+    "status": "ready",
+    "tags": [
+      "wave",
+      "flow field",
+      "interference",
+      "procedural",
+      "backgrounds"
+    ],
+    "stack": [
+      "Canvas",
+      "JavaScript"
+    ],
+    "techniques": [
+      "wave",
+      "flow field",
+      "interference",
+      "procedural"
+    ],
+    "sources": [],
+    "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed.",
+    "path": "library/backgrounds/silk-field"
+  },
+  {
+    "id": "magnetic-action",
+    "title": "Magnetic button",
+    "category": "Buttons",
+    "color": "#ff8666",
+    "duration": 380,
+    "description": "Move close to pull the button off center. Press it to send a ripple through the surface.",
+    "added": "2026-12-30",
+    "order": 2,
+    "kind": "original",
+    "status": "ready",
+    "tags": [
+      "magnet",
+      "cursor attraction",
+      "ripple",
+      "spring",
+      "buttons"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "techniques": [
+      "magnet",
+      "cursor attraction",
+      "ripple",
+      "spring"
+    ],
+    "sources": [],
+    "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed.",
+    "path": "library/buttons/magnetic-action"
+  },
+  {
+    "id": "elastic-switch",
+    "title": "Elastic switch",
+    "category": "Controls",
+    "color": "#bef578",
+    "duration": 450,
+    "description": "Toggle a tactile switch with a stretching thumb and a sprung landing.",
+    "added": "2026-12-30",
+    "order": 3,
+    "kind": "original",
+    "status": "ready",
+    "tags": [
+      "toggle",
+      "squash and stretch",
+      "spring",
+      "controls"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "techniques": [
+      "toggle",
+      "squash and stretch",
+      "spring"
+    ],
+    "sources": [],
+    "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed.",
+    "path": "library/controls/elastic-switch"
+  },
+  {
+    "id": "depth-stack",
+    "title": "Depth stack",
+    "category": "Transitions",
+    "color": "#819bff",
+    "duration": 640,
+    "description": "Cycle through floating panels. The front panel lifts, recedes and rejoins the stack.",
+    "added": "2026-12-30",
+    "order": 4,
+    "kind": "original",
+    "status": "ready",
+    "tags": [
+      "perspective",
+      "layering",
+      "depth",
+      "card stack",
+      "transitions"
+    ],
+    "stack": [
+      "CSS",
+      "SVG",
+      "JavaScript"
+    ],
+    "techniques": [
+      "perspective",
+      "layering",
+      "depth",
+      "card stack"
+    ],
+    "sources": [],
+    "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed.",
+    "path": "library/transitions/depth-stack"
+  },
+  {
+    "id": "phase-ring",
+    "title": "Phase ring",
+    "category": "Loaders",
+    "color": "#ffbe69",
+    "duration": 2400,
+    "description": "A traveling pulse bends a ring of luminous ticks. Tap the ring to pause or resume.",
+    "added": "2026-12-30",
+    "order": 5,
+    "kind": "original",
+    "status": "ready",
+    "tags": [
+      "loader",
+      "rotation",
+      "phase offset",
+      "loop",
+      "loaders"
+    ],
+    "stack": [
+      "SVG",
+      "JavaScript"
+    ],
+    "techniques": [
+      "loader",
+      "rotation",
+      "phase offset",
+      "loop"
+    ],
+    "sources": [],
+    "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed.",
+    "path": "library/loaders/phase-ring"
+  }
+]

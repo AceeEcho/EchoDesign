@@ -1,0 +1,29 @@
+{
+  "id": "elastic-switch",
+  "title": "Elastic switch",
+  "category": "Controls",
+  "color": "#bef578",
+  "duration": 450,
+  "description": "Toggle a tactile switch with a stretching thumb and a sprung landing.",
+  "added": "2026-12-30",
+  "order": 3,
+  "kind": "original",
+  "status": "ready",
+  "tags": [
+    "toggle",
+    "squash and stretch",
+    "spring",
+    "controls"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "techniques": [
+    "toggle",
+    "squash and stretch",
+    "spring"
+  ],
+  "sources": [],
+  "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "orbit-menu",
+  "title": "Orbit menu",
+  "category": "Navigation",
+  "color": "#61d9ff",
+  "duration": 480,
+  "description": "Tap the hub to fold six tools into a single button.",
+  "added": "2026-12-30",
+  "order": 0,
+  "kind": "original",
+  "status": "ready",
+  "tags": [
+    "radial menu",
+    "stagger",
+    "overshoot",
+    "arc",
+    "navigation"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "techniques": [
+    "radial menu",
+    "stagger",
+    "overshoot",
+    "arc"
+  ],
+  "sources": [],
+  "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed."
+}
