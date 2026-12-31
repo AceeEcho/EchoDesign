@@ -1,13 +1,14 @@
 {
   "duration": 6000,
   "easing": "Piecewise interpolation through sampled values, smoothstep for short changes, cosine fold and estimated overshoot for the pop and gauge.",
+  "interaction": "Each input commits a local value. A change animates over its own estimated window scaled by duration / 6000. Returning to the starting target during a transition retraces its phase. Reduced motion settles immediately. Countdown and Stopwatch run on elapsed seconds only after Start.",
   "phases": [
     "0–1.5 s • Digits roll, colored segments change and early counters settle.",
     "1.5–3 s • Bars contract, needles swing, reels stop and particles disperse.",
     "3–4.5 s • The second set of values holds as early transitions reverse.",
     "4.5–6 s • Later transitions reverse. Countdown, elevator and scramble continue across the loop."
   ],
-  "units": "Seconds within the first cycle. Windows are approximate. Absolute times above 6 s refer to the repeat.",
+  "units": "Phases and windows are historical source observations in seconds within the first cycle. Windows are approximate. Absolute times above 6 s refer to the repeat. The interactive previews have no loop.",
   "effects": [
     {
       "effect": 1,

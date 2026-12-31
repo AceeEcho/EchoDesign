@@ -16,6 +16,10 @@ In both Faithful and Adaptive, implement what the user can do. Each action chang
 
 Hover may track the pointer but must never stand in for activation. Reserve autonomous playback for inherently autonomous effects or a separate, clearly labeled, opt-in demo. Keep sample actions offline and free of external side effects. Follow [recreation](instructions/recreation.md) and record [browser evidence](instructions/validation.md) for both modes.
 
+## Preview backgrounds
+
+Default Faithful and Adaptive previews to EchoDesign’s neutral dark canvas. Use transparency where meaningful and supported. Match the component’s geometry, colors, interaction and motion. Preserve any background needed for the effect, contrast, readability or motion cues. See [preview canvas](instructions/recreation.md#preview-canvas).
+
 ## Route by intent
 
 - **Collect or refine** — read [intake](instructions/intake.md), [analysis](instructions/analysis.md), [classification](instructions/classification.md), [recreation](instructions/recreation.md), [validation](instructions/validation.md) and [publishing](instructions/publishing.md) in order. No manual review pause for normal work.

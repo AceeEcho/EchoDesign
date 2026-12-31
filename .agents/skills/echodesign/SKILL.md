@@ -13,4 +13,6 @@ For reuse, search registry/index.json by exact ID, then title, technique, tags, 
 
 Read the entry's manifest.json, usage.md, motion.json, analysis.md and the requested implementation. Default to adaptive. Preserve the supplied settings, timing, accessibility and target project's conventions. For combinations, assign each selected entry a role, reconcile conflicting triggers and test the result in context. Report IDs, paths, meaningful differences and checks. Do not publish changes to the catalog unless the user asks to add or edit an entry.
 
+Follow the [preview canvas guidance](../../../instructions/recreation.md#preview-canvas) for both gallery modes. When reusing a component, keep the target project’s background unless the effect, readability, contrast or motion cues depend on the original.
+
 Apply the interaction rules in instructions/recreation.md even when an older example only replays a sequence. Bind motion to actual actions and current state in the target. Keep sample actions local. Verify outcomes in a browser using instructions/validation.md, including repeated input and reversal.

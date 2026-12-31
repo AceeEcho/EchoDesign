@@ -8,6 +8,12 @@ Run `npm run new -- buttons pressure-hold "Pressure hold"` with the chosen categ
 - adaptive/index.html — the same working component with configurable motion and color. Read `new URLSearchParams(location.search)` for color (six hex digits without #) and duration (100–20000 milliseconds). Validate and clamp. Match Faithful at defaults. Changing duration scales motion only and must never determine the next action or value.
 - usage.md — document controls, state changes, limits, reset behavior, imports, parameter ranges, platform, dependency versions, adaptation examples and limitations. Include native source in a source/ subdirectory where needed.
 
+## Preview canvas
+
+Use EchoDesign’s neutral dark canvas in both Faithful and Adaptive. Use transparency when the preview supports it and the underlying surface matters. Omit incidental reel backdrops, studio lighting and presentation scenes. Keep the component’s own surface, colors, geometry, interaction and motion intact.
+
+Preserve the background when it is the effect, makes motion understandable or provides essential contrast or readability. For example, keep the detail visible through a moving glass lens. Document any intentional substitution and its rationale in analysis.md.
+
 ## Implement the interaction in both modes
 
 Keep the stable ID, public sources, observed timing and visual identity when refining. Map each observed transition to the action that caused it. Preserve its shapes, layering, easing and settling while letting the user decide when to act again. Keep the original timing observations in motion.json and distinguish inferred behavior in analysis.md.
