@@ -1,7 +1,50 @@
 {
-  "easing": "cubic-bezier(.3,1.4,.45,1)",
+  "easing": "CSS linear() samples a damped spring every 5%. For normalized time t, use u = 2πt and progress = (1 − exp(−u)(cos u + sin u)) / (1 − exp(−2π)).",
   "phases": [
-    "0–40% • Stretch the thumb along its path.",
-    "40–100% • Recover the circular shape as the thumb settles."
-  ]
+    "0–16% • Accelerate and stretch toward the middle of the track.",
+    "16–38% • Round out as the thumb reaches the opposite rest position.",
+    "38–50% • Compress during a small overshoot. Hold the track at its final color.",
+    "50–100% • Ease back to a circle with 7 px clearance."
+  ],
+  "durationMs": 450,
+  "rightwardSamples": [
+    {
+      "timeMs": 0,
+      "position": 0,
+      "widthPx": 62,
+      "heightPx": 62
+    },
+    {
+      "timeMs": 72,
+      "position": 0.4938,
+      "widthPx": 81.84,
+      "heightPx": 55.18
+    },
+    {
+      "timeMs": 135,
+      "position": 0.9042,
+      "widthPx": 68.88,
+      "heightPx": 59.64
+    },
+    {
+      "timeMs": 225,
+      "position": 1.0452,
+      "widthPx": 58.25,
+      "heightPx": 63.29
+    },
+    {
+      "timeMs": 337.5,
+      "position": 1.0109,
+      "widthPx": 61.13,
+      "heightPx": 62.3
+    },
+    {
+      "timeMs": 450,
+      "position": 1,
+      "widthPx": 62,
+      "heightPx": 62
+    }
+  ],
+  "interruption": "Retarget the current position. Derive translation, shape and color from it on every frame.",
+  "reducedMotion": "Snap to the requested state, including when the preference changes during travel."
 }
