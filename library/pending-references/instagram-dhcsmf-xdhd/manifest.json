@@ -1,0 +1,29 @@
+{
+  "id": "instagram-dhcsmf-xdhd",
+  "title": "Instagram reference: DhcSMF-xDhd",
+  "category": "Pending References",
+  "added": "2026-12-30",
+  "kind": "study",
+  "status": "pending",
+  "description": "Reference queued for actual visual motion inspection and classification.",
+  "tags": [
+    "instagram",
+    "pending reference"
+  ],
+  "techniques": [
+    "unknown"
+  ],
+  "stack": [
+    "unknown"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "unknown",
+      "time": "unknown"
+    }
+  ],
+  "duration": 0,
+  "color": "#666666",
+  "validation": "The required GPT-6.3 Astra session could not access playback because browser and execution tools were unavailable. No technique, timing, or implementation claimed."
+}
