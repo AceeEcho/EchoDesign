@@ -18,7 +18,12 @@
 </div></header>
 <main class="wrap">
 <div class="heading"><h1>Motion library</h1><span class="count"></span><div class="right">
-<label class="sort"><span data-i="sort"></span><select aria-label="Sort library"><option>Newest</option><option>Oldest</option><option>A–Z</option><option>Duration</option></select><span data-i="down"></span></label>
+<label class="sort"><span data-i="sort"></span><select id="sort" aria-label="Sort library">
+  <option value="newest">Newest</option>
+  <option value="oldest">Oldest</option>
+  <option value="title">A–Z</option>
+  <option value="duration">Duration</option>
+</select><span data-i="down"></span></label>
 <div class="views"><button class="icon on" aria-label="Grid view" id="grid" aria-pressed="true"><span data-i="grid"></span></button><button class="icon" aria-label="List view" id="list" aria-pressed="false"><span data-i="list"></span></button></div></div></div>
 <div class="filters" aria-label="Categories"></div>
 <section id="collection" aria-label="Entries"></section>

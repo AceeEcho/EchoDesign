@@ -6,6 +6,10 @@ export const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const str=x=>typeof x==='string' && x.trim().length>0
 const list=x=>Array.isArray(x)&&x.length>0&&x.every(str)
 function requireThat(value,reason){if(!value)throw Error(reason)}
+function validDate(value){
+  const date=new Date(value)
+  return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===value
+}
 function files(dir){
   return readdirSync(dir,{withFileTypes:true}).flatMap(d=>{
     const path=join(dir,d.name)
@@ -14,7 +18,31 @@ function files(dir){
     return d.isDirectory()?files(path):[path]
   })
 }
-export function collect(base='.') {
+// Each index run groups newly seen IDs into one batch. Keep this history
+// separate from the generated index so a clean rebuild preserves same-day ties.
+function orderEntries(base,items) {
+  const file=join(base,'registry/batches.json')
+  const batches=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):[]
+  requireThat(Array.isArray(batches),'Invalid registry batches')
+  const batchById=new Map()
+  for(const [batch,ids] of batches.entries()){
+    requireThat(Array.isArray(ids)&&ids.length>0,'Invalid registry batch')
+    for(const id of ids){
+      requireThat(str(id)&&slug.test(id)&&!batchById.has(id),'Invalid or repeated batch ID: '+id)
+      batchById.set(id,batch)
+    }
+  }
+  const batchOf=item=>batchById.get(item.id)??batches.length
+  items.sort((a,b)=>b.added.localeCompare(a.added)
+    || batchOf(b)-batchOf(a)
+    || (a.order??Infinity)-(b.order??Infinity)
+    || a.id.localeCompare(b.id,'en'))
+  const additions=items.filter(item=>!batchById.has(item.id))
+  if(additions.length)batches.push(additions.map(item=>item.id))
+  return {items,batches}
+}
+
+function catalog(base) {
   const library=join(base,'library'),items=[],ids=new Set()
   for(const file of files(library).filter(p=>p.endsWith('manifest.json')).sort()){
     const m=JSON.parse(readFileSync(file,'utf8'))
@@ -22,7 +50,8 @@ export function collect(base='.') {
     check(['id','title','category','kind','status','description','added'].every(k=>str(m[k])),'missing metadata')
     check(slug.test(m.id)&&!ids.has(m.id),'invalid or duplicate id')
     ids.add(m.id)
-    check(/^\d{4}-\d\d-\d\d$/.test(m.added)&&Number.isFinite(Date.parse(m.added)),'added date')
+    check(validDate(m.added),'added date')
+    check(m.order===undefined||Number.isFinite(m.order),'order must be a number')
     check(['original','study','variant'].includes(m.kind),'kind')
     check(['ready','refine','pending'].includes(m.status),'status')
     check(list(m.tags)&&list(m.techniques)&&list(m.stack),'tags, techniques and stack must be lists')
@@ -66,11 +95,19 @@ export function collect(base='.') {
       visited.add(p)
     }
   }
-  return items.sort((a,b)=>a.added===b.added?(a.order??100)-(b.order??100)||a.id.localeCompare(b.id,'en'):b.added.localeCompare(a.added))
+  return orderEntries(base,items)
+}
+export function collect(base='.') {
+  return catalog(base).items
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
-  const entries=collect(),file='registry/index.json',json=JSON.stringify(entries,null,2)+'\n'
-  if(process.argv.includes('--check'))requireThat(readFileSync(file,'utf8')===json,'Rebuild with npm run index')
-  else {mkdirSync('registry',{recursive:true});writeFileSync(file,json)}
-  console.log(entries.length+' entries validated')
+  const {items,batches}=catalog('.')
+  const check=process.argv.includes('--check')
+  if(!check)mkdirSync('registry',{recursive:true})
+  for(const [file,data] of [['registry/batches.json',batches],['registry/index.json',items]]){
+    const json=JSON.stringify(data,null,2)+'\n'
+    if(check)requireThat(existsSync(file)&&readFileSync(file,'utf8')===json,'Rebuild with npm run index')
+    else writeFileSync(file,json)
+  }
+  console.log(items.length+' entries validated')
 }
