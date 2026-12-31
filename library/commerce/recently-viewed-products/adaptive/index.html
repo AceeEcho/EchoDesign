@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recently viewed products</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111217;color:#15171b;font:15px/1.25 Arial,sans-serif;padding:8px}
+main{width:min(420px,100%);min-width:0;position:relative;min-height:270px;background:#fffcfd;border-radius:18px;padding:22px;box-shadow:0 9px 25px #0003}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:-.04em}
+h2{font-size:15px}
+small{display:block;font-size:13px;color:#515159}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #888993;background:transparent;border-radius:8px;min-height:44px;padding:0 11px}
+input,select{width:100%}
+input::placeholder{color:#61616b}
+button,select,label:has(input[type=radio]){cursor:pointer;touch-action:manipulation}
+button{font-weight:600;transition:transform calc(var(--time)*.5) ease-out}
+button:enabled:active{transform:scale(.94)}
+button:disabled{cursor:default}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid #1950bc;outline-offset:2px}
+.primary{width:100%;border:0;background:#15171b;color:white}
+.primary[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden;padding:0;white-space:nowrap}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:375px),(max-height:290px){
+ body{font-size:14px}
+ main{min-height:204px;padding:12px;border-radius:14px}
+ h1{font-size:18px}
+ small{font-size:12px}
+ button,input,select{min-height:38px;padding:0 8px}
+}
+@media(max-height:225px){body{padding:4px}main{padding:9px;min-height:192px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+main{overflow:hidden;min-height:275px}
+input{margin:10px 0 19px}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:7px}
+.products button{font-size:clamp(11px,3.5vw,13px);border:none;padding:0;text-align:left;align-self:start}
+i,.photo{display:block;border-radius:8px;margin-bottom:7px;height:clamp(52px,20vw,83px)}
+small{font-weight:400}
+article{position:absolute;inset:0;background:#fffcfd;padding:20px;animation:open var(--time) cubic-bezier(.2,.7,.3,1)}
+@keyframes open{0%{opacity:0;translate:0 4%}50%{opacity:1}100%{translate:0 0}}
+.photo{height:49%;padding:6px}
+#back{border:0;background:#fff;font-size:14px}
+.primary{position:absolute;bottom:18px;left:5%;width:90%}
+@media(max-height:290px),(max-width:375px){main{min-height:204px}input{margin:5px 0 9px}article{padding:12px}.primary{bottom:10px}i{height:57px}.products{gap:6px}.photo{height:46%}}
+@media(max-height:290px){
+ main{min-height:min(202px,calc(100dvh - 16px));padding:9px 12px}
+ input{margin:4px 0 6px}
+ .products{margin-top:4px}
+ .products button{font-size:11px}
+ i{height:49px;margin-bottom:4px}
+ article{padding:10px}
+ .photo{height:44%}
+}
+</style>
+</head>
+<body>
+<main aria-label="Recently viewed products">
+<section>
+  <h1>Shop</h1>
+  <input type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
+  <h2>Recently viewed</h2>
+  <div class="products" aria-live="polite"></div>
+</section>
+<article hidden>
+  <div class="photo"><button id="back">‹ Back</button></div>
+  <h1></h1><small></small>
+  <button class="primary" aria-live="polite">Add to cart</button>
+</article>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const color=params.get('color')
+const accent=/^[a-f0-9]{6}$/i.test(color)?'#'+color:'#178258'
+const ms=params.get('duration')
+const duration=ms&&Number.isFinite(Number(ms))?Math.min(20000,Math.max(100,Number(ms))):267
+const $=s=>document.querySelector(s)
+const root=document.documentElement.style
+const channel=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>channel(parseInt(hex,16)/255))
+const light=.2126*r+.7152*g+.0722*b
+root.setProperty('--ink',light>.179?'#000':'#fff')
+root.setProperty('--accent',accent)
+root.setProperty('--mark',light<.17?accent:'color-mix(in srgb,'+accent+' 42%,black)')
+root.setProperty('--time',duration+'ms')
+
+const catalog=[
+  ['Chocolate Whey','$54.99','#68442e'],
+  ['Matcha Plant','$59.99','#91b673'],
+  ['Strawberry','$54.99','#ed8ea2'],
+  ['Vanilla Whey','$54.99','#e9dcb7'],
+  ['Salted Caramel','$57.99','#d69b53']
+]
+let recent=catalog.slice(0,3),selected
+const cart=new Set()
+const shop=$('section'),detail=$('article'),query=$('input'),add=$('.primary')
+function list(){
+  const term=query.value.trim().toLowerCase()
+  const rows=term?catalog.filter(([name])=>name.toLowerCase().includes(term)).slice(0,3):recent
+  $('h2').textContent=term?'Search results':'Recently viewed'
+  $('.products').replaceChildren(...rows.map(item=>{
+    const [name,price,color]=item
+    const tile=document.createElement('button')
+    tile.innerHTML='<i style="background:'+color+'"></i>'+name+'<small>'+price+'</small>'
+    tile.onclick=()=>openProduct(item)
+    return tile
+  }))
+  if(!rows.length)$('.products').textContent='No matches'
+}
+function updateCart(){
+  const active=cart.has(selected)
+  add.textContent=active?'✓ Added':'Add to cart'
+  add.setAttribute('aria-pressed',String(active))
+  add.title=active?'Remove from cart':''
+}
+function openProduct(item){
+  selected=item
+  recent=[item,...recent.filter(x=>x!==item)].slice(0,3)
+  $('article h1').textContent=item[0]
+  $('article small').textContent=item[1]+' · 30 servings'
+  $('.photo').style.background=item[2]
+  updateCart()
+  shop.inert=true
+  detail.hidden=false
+  $('#back').focus()
+}
+add.onclick=()=>{
+  if(cart.has(selected))cart.delete(selected)
+  else cart.add(selected)
+  updateCart()
+}
+$('#back').onclick=()=>{
+  detail.hidden=true
+  shop.inert=false
+  query.value=''
+  list()
+  $('.products button').focus()
+}
+query.oninput=list
+list()
+</script>
+</body>
+</html>

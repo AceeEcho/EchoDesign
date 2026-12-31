@@ -1,0 +1,96 @@
+{
+  "duration": 333,
+  "easing": "cubic-bezier(.18,.52,.42,1)",
+  "phases": [
+    "Move the foreground and expose the menu from the left.",
+    "Ease both layers to rest with the page still at full scale.",
+    "Select Projects to slide the highlight and change the page title."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:01.933–00:03.100",
+    "measure": "page left edge as fraction of screen width",
+    "estimatedSamples": [
+      {
+        "frame": 60,
+        "time": "00:02.000",
+        "value": 0
+      },
+      {
+        "frame": 61,
+        "time": "00:02.033",
+        "value": 0.18
+      },
+      {
+        "frame": 63,
+        "time": "00:02.100",
+        "value": 0.43
+      },
+      {
+        "frame": 65,
+        "time": "00:02.167",
+        "value": 0.57
+      },
+      {
+        "frame": 70,
+        "time": "00:02.333",
+        "value": 0.68
+      }
+    ],
+    "selection": {
+      "change": "Home to Projects",
+      "frames": [
+        78,
+        82,
+        86
+      ]
+    },
+    "earlierClosedFrame": 52
+  },
+  "selectionEasing": "ease-in-out",
+  "selectionDuration": 266,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "fraction of inner screen width",
+    "frames": [
+      60,
+      61,
+      63,
+      65,
+      70
+    ],
+    "values": [
+      0,
+      0.179,
+      0.429,
+      0.571,
+      0.68
+    ],
+    "selection": {
+      "measure": "fraction of marker travel",
+      "frames": [
+        78,
+        82,
+        86
+      ],
+      "values": [
+        0,
+        0.501,
+        1
+      ]
+    }
+  }
+}

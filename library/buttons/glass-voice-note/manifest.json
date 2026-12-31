@@ -1,0 +1,38 @@
+{
+  "id": "glass-voice-note",
+  "title": "Voice Note",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 4,
+  "kind": "study",
+  "status": "refine",
+  "description": "Open a pink waveform, time a silent note and send its length locally.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "microphone",
+    "voice note",
+    "recording",
+    "wave envelope"
+  ],
+  "techniques": [
+    "voice note",
+    "recording",
+    "wave envelope"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:11.067–00:15.033"
+    }
+  ],
+  "duration": 370,
+  "color": "#bd0a53",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. The mic opened a timer, paused its waveform offscreen, resumed on visibility, discarded on Escape and sent a one-second note locally. The receipt reset the mic. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. The recording gesture and exact wave phase remain uncertain. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

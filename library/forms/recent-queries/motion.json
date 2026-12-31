@@ -1,0 +1,48 @@
+{
+  "duration": 310,
+  "easing": "Estimated ease-in-out on each row, staggered by 28% of the duration.",
+  "phases": [
+    "empty list",
+    "first hint",
+    "first row",
+    "second row",
+    "all three"
+  ],
+  "reference": {
+    "interval": "00:14.633–00:16.033",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 442,
+        "time": "00:14.733",
+        "observed": "empty list"
+      },
+      {
+        "frame": 444,
+        "time": "00:14.800",
+        "observed": "first hint"
+      },
+      {
+        "frame": 446,
+        "time": "00:14.867",
+        "observed": "first row"
+      },
+      {
+        "frame": 448,
+        "time": "00:14.933",
+        "observed": "second row"
+      },
+      {
+        "frame": 452,
+        "time": "00:15.067",
+        "observed": "all three"
+      }
+    ]
+  },
+  "trigger": "Focus the search field to reveal recent examples",
+  "reducedMotion": "Apply state immediately."
+}

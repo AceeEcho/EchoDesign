@@ -1,0 +1,55 @@
+{
+  "sourceWindow": "00:18.633–00:22.267",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "366 × 130 at (360, 520)",
+  "durationMs": 360,
+  "easing": "Staggered ease-out with slight overshoot, then simultaneous retraction.",
+  "phases": [
+    "Share contracts into Close, with four round icons rising left to right through the upper edge.",
+    "Outer icons settle lower than the middle pair, centered around x = 0.15, 0.38, 0.62 and 0.85.",
+    "The plane is tapped.",
+    "The choices converge into a mound before the label vanishes and a blue wipe reveals Air sent."
+  ],
+  "keyframes": [
+    {
+      "seconds": 18.9,
+      "observation": "press"
+    },
+    {
+      "seconds": 19,
+      "observation": "left shoulder"
+    },
+    {
+      "seconds": 19.1,
+      "observation": "three icons rising"
+    },
+    {
+      "seconds": 19.3,
+      "observation": "arc"
+    },
+    {
+      "seconds": 20,
+      "observation": "plane"
+    },
+    {
+      "seconds": 20.3,
+      "observation": "merging"
+    },
+    {
+      "seconds": 20.4,
+      "observation": "mound"
+    },
+    {
+      "seconds": 20.7,
+      "observation": "wipe"
+    },
+    {
+      "seconds": 20.9,
+      "observation": "Air sent"
+    }
+  ]
+}

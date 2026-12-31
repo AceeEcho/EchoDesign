@@ -1,0 +1,37 @@
+{
+  "id": "inbox-hover",
+  "title": "Inbox highlight",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 7,
+  "kind": "study",
+  "status": "refine",
+  "description": "Track the pointer across inbox rows without leaving a fading trail.",
+  "tags": [
+    "navigation",
+    "inbox",
+    "hover",
+    "instant highlight",
+    "list"
+  ],
+  "techniques": [
+    "hover",
+    "instant highlight",
+    "list"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:10.433–00:12.300"
+    }
+  ],
+  "duration": 120,
+  "color": "#d6dbe6",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Hovered first → fifth → third → first without selection. Clicking selected and cleared the first message. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 1977 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The highlight snaps with the pointer. The separate selected state is inferred. Compared with saved timing notes only. Physical touch and other engines untested."
+}

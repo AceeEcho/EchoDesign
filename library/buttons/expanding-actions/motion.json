@@ -1,0 +1,20 @@
+{
+  "easing": "Estimated ease-out with CSS cubic-bezier(.2,.78,.24,1) and phase-specific transitions",
+  "duration": 215,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      856,
+      917
+    ]
+  },
+  "phases": [
+    "Four icons sit under Croissant.",
+    "At f868 Add is partly extended and darkening.",
+    "By f872 its width is about 1.8 diameters.",
+    "Around f888 Share grows as Add retracts and at f904 Save takes over."
+  ],
+  "input": "Move, focus or tap to reveal a label. Each press independently toggles a local Add, Share, Save or Like flag. A small check marks each active flag. Tap again to clear. The reel demonstrates hovering only. Nothing is sent or downloaded."
+}

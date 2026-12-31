@@ -1,0 +1,37 @@
+{
+  "id": "morphing-controls",
+  "title": "Morphing controls",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 7,
+  "kind": "study",
+  "status": "refine",
+  "description": "Toggle three independent icons between menu and close, play and pause, or plus and check.",
+  "tags": [
+    "café",
+    "buttons",
+    "stroke morph",
+    "split polygon",
+    "icon toggle"
+  ],
+  "techniques": [
+    "stroke morph",
+    "split polygon",
+    "icon toggle"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:24.833–00:27.800"
+    }
+  ],
+  "duration": 250,
+  "color": "#1b1a24",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Menu → close, play → pause, add → check. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. The middle menu stroke faded from 74% at 83 ms to 26% at 167 ms and disappeared by 262 ms. All three controls reversed independently. The in-between vertices around f792–814 are estimates. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

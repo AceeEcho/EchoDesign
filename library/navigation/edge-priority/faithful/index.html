@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Last place in the menu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 5.72dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .switch,
+    footer button {
+      background: #22242e;
+      color: #fff;
+      border: 1px solid #606371;
+      font-size: max(0.85em, 13px);
+      min-height: 2.5em;
+      padding: 0.45em 1.15em;
+      border-radius: 2em;
+      transition: background var(--t) ease-out;
+    }
+    .switch[aria-pressed='true'],
+    footer button:active {
+      background: var(--a);
+      color: var(--ink);
+    }
+    section {
+      width: 13.5em;
+      padding: 0.38em;
+    }
+    section button {
+      display: flex;
+      align-items: center;
+      gap: 0.65em;
+      width: 100%;
+      font-weight: 500;
+      min-height: 2em;
+      height: 2em;
+      border: none;
+      background: none;
+      transition:
+        translate calc(0.52 * var(--t)) var(--ease),
+        filter calc(0.4 * var(--t)),
+        color calc(0.4 * var(--t));
+    }
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      width: 1em;
+    }
+    section button:nth-child(4) {
+      background: color-mix(in srgb, var(--a) 12%, white);
+      color: var(--text);
+      font-weight: bold;
+      z-index: 1;
+      position: relative;
+    }
+    section button[aria-current]::after {
+      content: '✓';
+      margin-left: auto;
+    }
+    .on section button:nth-child(4) {
+      translate: 0 200%;
+    }
+    .on section button:nth-child(n + 5) {
+      translate: 0 -100%;
+    }
+    .on section button:not(:first-child, :nth-child(4), :hover, :focus, [aria-current]) {
+      color: #56565e;
+      filter: blur(0.055em);
+      transition-delay: 0s, calc(0.55 * var(--t)), calc(0.55 * var(--t));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Last place in the menu">
+    <section>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11L12 3L21 11V21H15V14H9V21H3Z" />
+        </svg>
+        Home
+      </button>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21" />
+        </svg>
+        Search
+      </button>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 13L6 5H18L22 13V20H2ZM2 13H8L10 16H14L16 13H22" />
+        </svg>
+        Inbox
+      </button>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1L3 14H10L9 23L21 9H14Z" /></svg>
+        Upgrade
+      </button>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M9 3H15L16 6L20 7L22 12L20 17L16 18L15 21H9L8 18L4 17L2 12L4 7L8 6ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12"
+          />
+        </svg>
+        Settings
+      </button>
+      <button>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M9 9C9 4 18 7 14 11L12 13V14M12 16V18"
+          />
+        </svg>
+        Help
+      </button>
+    </section>
+    <button class="switch" aria-pressed="false">Move upgrade last</button>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const accent = '#385ed4'
+    const duration = 420
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+    const change = $('.switch')
+    change.onclick = () => {
+      const on = $('main').classList.toggle('on')
+      change.setAttribute('aria-pressed', on)
+      change.textContent = on ? 'Move upgrade back' : 'Move upgrade last'
+    }
+    const links = document.querySelectorAll('section button')
+    for (const item of links)
+      item.onclick = () => {
+        for (const other of links) other.removeAttribute('aria-current')
+        item.setAttribute('aria-current', 'page')
+      }
+  </script>
+</html>

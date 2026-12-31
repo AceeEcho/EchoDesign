@@ -1,0 +1,35 @@
+{
+  "id": "single-action",
+  "title": "One primary action",
+  "category": "Layouts",
+  "added": "2026-12-31",
+  "order": 14,
+  "kind": "study",
+  "status": "refine",
+  "description": "Occam’s razor — Simplify or restore the page.",
+  "tags": [
+    "layouts",
+    "occam’s razor",
+    "content reduction",
+    "action recentering"
+  ],
+  "techniques": [
+    "content reduction",
+    "action recentering"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:17.100–00:18.067"
+    }
+  ],
+  "duration": 250,
+  "color": "#6a44c7",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Two paths → one centered action → restore. The hidden demo became inert. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

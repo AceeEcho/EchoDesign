@@ -1,0 +1,21 @@
+{
+  "easing": "Estimated ease-out with CSS cubic-bezier(.2,.78,.24,1) and phase-specific transitions",
+  "duration": 150,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      1638,
+      1679
+    ]
+  },
+  "phases": [
+    "At f1647 a white pill spans about 80% of the frame.",
+    "At f1653 the field rises slightly and the insertion caret appears.",
+    "Roughly three frames separate successive letters of Part 2.",
+    "The send arrow stays put.",
+    "No submission is shown."
+  ],
+  "input": "Focus or tap and type normally, up to 80 characters. Enter or the arrow places a trimmed, nonempty comment below the input. Clear with ×. The preview retains only the latest local note. Submission and clearing are inferred. Nothing is posted."
+}

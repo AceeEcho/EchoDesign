@@ -1,0 +1,39 @@
+{
+  "id": "glass-slide-pay",
+  "title": "Slide to Pay",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 3,
+  "kind": "variant",
+  "parent": "slide-lock",
+  "status": "refine",
+  "description": "Drag the arrow into its socket and release to confirm a local $48 payment.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "drag",
+    "slide",
+    "release threshold",
+    "liquid track"
+  ],
+  "techniques": [
+    "slide",
+    "release threshold",
+    "liquid track"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:07.500–00:11.067"
+    }
+  ],
+  "duration": 340,
+  "color": "#00855b",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. Release at the end produced Paid · $48. A short drag, reversal, touch cancellation and Left during a keyboard hold returned to zero. The receipt reset the arrow. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. The handle hides on confirmation instead of reproducing the entire shrink. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

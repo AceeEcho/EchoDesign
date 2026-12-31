@@ -1,0 +1,11 @@
+{
+  "easing": "Approximate 100 ms ease-out per change.",
+  "durationMs": 100,
+  "phases": [
+    "Follow the thumb immediately",
+    "Slide the digit strip to the selected stop",
+    "Hold until the next input"
+  ],
+  "sourceWindow": "00:34.600–00:36.067",
+  "samples": "At 34.73 s the value is 1. It rolls up through 2 at 34.80 and 3 near 34.87 to 4 by 34.93. Reverse at 35.97–36.07 rolls down through 3 toward 2. No pointer visible."
+}

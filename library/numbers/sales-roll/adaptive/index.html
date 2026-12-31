@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolling sales chart</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+button{width:100%;background:#fcfbfd;display:block;text-align:left;border-radius:1.1em;overflow:hidden;padding:1em 0 0}
+header,.total{padding:0 5%}
+b{font-size:.78em;border-radius:3em;background:#d9f8de;color:#176531;padding:.24em .66em;opacity:0}
+.total{display:flex;line-height:1.1;font-size:clamp(32px,15vw,90px);font-weight:700;letter-spacing:-.04em;overflow:hidden;height:1.1em;mask-image:linear-gradient(transparent,black 12% 88%,transparent)}
+.total span{flex:none;width:.55em;text-align:center}
+svg{width:100%;height:auto}
+</style>
+</head>
+<body>
+<main><button aria-pressed="false" aria-label="Sold this month, $12,480. Toggle total"><header>Sold this month <b>+292%</b></header><div class="total" aria-hidden="true">$</div><svg viewBox="0 0 300 50" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="var(--accent)" stop-opacity=".27"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs><path fill="url(#fade)"/><path fill="none" stroke="var(--accent)" stroke-width="2.4"/><circle r="4" fill="var(--accent)" stroke="white" stroke-width="2"/></svg></button><span class="sr" role="status">$12,480</span></main>
+<script>
+const params=new URLSearchParams(location.search)
+const color=params.get('color')
+const speed=params.get('duration')
+const accent=/^[a-f\d]{6}$/i.test(color||'')?'#'+color:'#344af0'
+const duration=speed?.trim()&&Number.isFinite(Number(speed))?Math.max(100,Math.min(20000,Number(speed))):800
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const button=$('button'),numbers=['12480','48920']
+const wheels=Array.from(numbers[0],(d,i)=>{
+ if(i===2)$('.total').append(',')
+ const wheel=document.createElement('span')
+ $('.total').append(wheel)
+ const start=Number(d),steps=(+numbers[1][i]-start+10)%10+(i>1?10:0)
+ wheel.innerText=Array.from({length:steps+1},(_,j)=>(start+j)%10).join('\n')
+ return {wheel,steps}
+})
+const clamp=x=>Math.max(0,Math.min(x,1))
+let progress=0,frame,high=false
+function draw(p){
+ progress=p
+ wheels.forEach(({wheel,steps},i)=>{
+ const t=clamp((p-.045*i)/(.36+.1*i))
+ wheel.style.transform='translateY('+(-1.1*steps*(1-(1-t)**2))+'em)'
+ })
+ const t=clamp((p-.35)/.65)
+ const y=[40,39,41,39,40,41,39,40,39].map((v,i)=>v+( [40,36,38,31,32,24,24,15,10][i]-v)*t*t*(3-2*t))
+ let path='M0 '+y[0]
+ for(let i=1;i<9;i++)path+=' C'+(i*36-18)+' '+y[i-1]+' '+(i*36-18)+' '+y[i]+' '+i*36+' '+y[i]
+ const [area,line]=all('path')
+ line.setAttribute('d',path)
+ area.setAttribute('d',path+' V50 H0 Z')
+ $('circle').setAttribute('cx',288)
+ $('circle').setAttribute('cy',y[8])
+ $('b').style.opacity=clamp((p-.65)*4)
+}
+button.onclick=()=>{
+ high=!high
+ button.setAttribute('aria-pressed',high)
+ const value=high?'$48,920':'$12,480'
+ button.setAttribute('aria-label','Sold this month, '+value+'. Toggle total')
+ $('[role=status]').textContent=value
+ cancelAnimationFrame(frame)
+ const from=progress,start=performance.now()
+ function tick(now){
+ const next=time()?clamp(from+(high?1:-1)*(now-start)/time()):Number(high)
+ draw(next)
+ if(next!==Number(high))frame=requestAnimationFrame(tick)
+ }
+ tick(start)
+}
+draw(0)
+</script>
+</body>
+</html>

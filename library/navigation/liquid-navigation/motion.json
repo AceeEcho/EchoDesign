@@ -1,0 +1,74 @@
+{
+  "duration": 1400,
+  "easing": "Smoothstep, p = t²(3 − 2t). Add a half-sine width pulse proportional to the square root of travel distance.",
+  "phases": [
+    "Hold a compact rounded highlight behind the current text.",
+    "Stretch the caps apart and pinch both edges toward the center.",
+    "Close the distance between caps and smooth the waist at rest."
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "intervalSeconds": [
+      0,
+      7
+    ],
+    "row": 3,
+    "columns": [
+      "frame",
+      "leftX",
+      "rightX"
+    ],
+    "samples": [
+      [
+        0,
+        154,
+        269
+      ],
+      [
+        38,
+        278,
+        377
+      ],
+      [
+        45,
+        279,
+        393
+      ],
+      [
+        55,
+        300,
+        439
+      ],
+      [
+        65,
+        348,
+        483
+      ],
+      [
+        80,
+        402,
+        501
+      ],
+      [
+        125,
+        526,
+        625
+      ],
+      [
+        165,
+        308,
+        479
+      ],
+      [
+        200,
+        154,
+        255
+      ]
+    ],
+    "precision": "Approximate source observations. Duration and easing are fitted per action."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "glass-live-search",
+  "title": "Live Search",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 7,
+  "kind": "variant",
+  "parent": "search-type",
+  "status": "refine",
+  "description": "Type to lift a live match count, then fold it into a search receipt.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "search",
+    "live filtering",
+    "detached chip",
+    "liquid merge"
+  ],
+  "techniques": [
+    "live filtering",
+    "detached chip",
+    "liquid merge"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:22.267–00:26.100"
+    }
+  ],
+  "duration": 420,
+  "color": "#008f7c",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. Liquid glass produced 3 matches and 3 found. Editing, clearing, Solar, a long unmatched query, Enter and Escape gave 1, 0 or a closed field as appropriate. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. The recording does not establish a search delay. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

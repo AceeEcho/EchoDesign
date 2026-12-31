@@ -1,0 +1,33 @@
+{
+  "id": "progress-run",
+  "title": "Progress",
+  "category": "Loaders",
+  "added": "2026-12-31",
+  "order": 13,
+  "kind": "variant",
+  "parent": "number-progress",
+  "status": "refine",
+  "description": "Run a percentage above a thin horizontal track.",
+  "tags": [
+    "progress fill",
+    "loaders",
+    "progress"
+  ],
+  "techniques": [
+    "progress fill"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhkzxZGSnQz/",
+      "creator": "@kawai_design_ig",
+      "time": "00:00.000–00:10.000"
+    }
+  ],
+  "color": "#315bea",
+  "duration": 2000,
+  "validation": "Offline Chrome 159, Faithful and Adaptive. Gallery action, notes, reference payload and custom accent checked. Standalone keyboard at 740×425 and reduced-motion emulated touch at 220×212. Play, pause, reset, offscreen suspension and resume tested. Pointer test at 262×146 ended at “Replay · 100%” after 10.3 s away with no ongoing animations. Adaptive duration bounds and fallback checked. At 1 s the fill reads 50%, between source f30 and f40. Grid poses compared visually. Small source cells limit timing and shape accuracy. No hardware touch test."
+}

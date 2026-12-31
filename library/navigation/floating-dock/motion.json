@@ -1,0 +1,72 @@
+{
+  "duration": 267,
+  "easing": "CSS ease-out on distance-based targets.",
+  "phases": [
+    "Calculate proximity to each icon from horizontal pointer position or focus.",
+    "Lift the nearest key, tint nearby strokes and reveal its label.",
+    "On exit restore the selected key, keeping hover independent from selection."
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "intervalSeconds": [
+      0,
+      7
+    ],
+    "row": 5,
+    "columns": [
+      "frame",
+      "nearestLabel"
+    ],
+    "samples": [
+      [
+        0,
+        "Home"
+      ],
+      [
+        18,
+        "Work"
+      ],
+      [
+        36,
+        "About"
+      ],
+      [
+        50,
+        "Contact"
+      ],
+      [
+        64,
+        "Saved"
+      ],
+      [
+        90,
+        "Stars"
+      ],
+      [
+        127,
+        "Saved"
+      ],
+      [
+        144,
+        "Contact"
+      ],
+      [
+        155,
+        "About"
+      ],
+      [
+        170,
+        "Work"
+      ],
+      [
+        200,
+        "Home"
+      ]
+    ],
+    "precision": "Approximate source observations. Duration and easing are fitted per action."
+  }
+}

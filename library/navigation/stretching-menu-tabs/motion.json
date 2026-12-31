@@ -1,0 +1,21 @@
+{
+  "easing": "Estimated ease-out mask stretch and cubic-bezier(.2,.78,.24,1) strip travel",
+  "duration": 270,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      282,
+      349
+    ]
+  },
+  "phases": [
+    "The lower 630 × 274 px card has a four-part track.",
+    "At f289 Coffee is selected.",
+    "By f291 the pill bridges Coffee and Bakery and the yellow tile is entering from the right.",
+    "The title returns around f293 and the pill settles by f297.",
+    "Lunch and Juice repeat rightward."
+  ],
+  "input": "Choose any of four categories by click, tap, Enter, Space or Left/Right. Selection wraps with arrows. Reverse travel and nonadjacent selections are inferred."
+}

@@ -1,0 +1,23 @@
+{
+  "easing": "Native scroll. Press and release ease out",
+  "phases": [
+    "Scroll content independently of the price strip",
+    "Compress the button toward its center on press",
+    "Restore width and show Added on release"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:00.000–00:03.867",
+    "frames": [
+      0,
+      115
+    ],
+    "observations": "At f17 the beige panel spans about 88% of the card. Its bottom rises from y862 to about y819 by f33 and is gone by f44. The CTA stays near y919 (90% down the card), about 45% wide. Through f53 the rows slow to rest. At f73 the button is about 97 px wide, f76–79 about 92 px, f84 about 94 px and f85 about 96 px and green."
+  },
+  "durationMs": 167,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

@@ -1,0 +1,37 @@
+{
+  "id": "bag-press",
+  "title": "Bag press",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 1,
+  "kind": "study",
+  "status": "refine",
+  "description": "Press the bag button to compress the whole surface, then release to add one item.",
+  "tags": [
+    "buttons",
+    "bag",
+    "press",
+    "press feedback",
+    "uniform scale"
+  ],
+  "techniques": [
+    "press feedback",
+    "uniform scale"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:00.033–00:01.967"
+    }
+  ],
+  "duration": 100,
+  "color": "#16151c",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Bag 0 → 1 on one press. Four presses after reset produced four items and Empty cleared them. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2044 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. A held press reached the labeled 0.97 scale. The local count is an addition. Compared with saved timing notes only. Physical touch and other engines untested."
+}

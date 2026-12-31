@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comment pill</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+section{background:none;padding:.5em}
+h2{text-align:center;color:white;font-size:2.1em;margin-bottom:1em}
+.line{background:white;padding:.45em;border-radius:5em;transition:transform var(--d) var(--ease)}
+.line:not(.note):focus-within{transform:translateY(-.35em)}
+input{background:none;border:0;padding:.65em 1em;flex:1;min-width:0;caret-color:var(--accent);border-radius:4em;font-size:max(16px,1em)}
+input::placeholder{color:#676a74}
+button{display:grid;place-items:center;width:2.6em;min-width:40px;min-height:40px;aspect-ratio:1;padding:0}
+svg{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.note{background:#272831;color:white;margin-top:.7em;border-radius:1em;padding-left:1em}
+.note button{background:#40414a}
+output{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main><section><h2>Part 2</h2><div class="line"><input aria-label="Comment" placeholder="Add a comment…" maxlength="80" autocomplete="off"><button class="heavy" aria-label="Add local comment"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></div><div class="line note" hidden><output></output><button aria-label="Clear comment">×</button></div></section></main>
+<script>
+const params=new URLSearchParams(location.search)
+const color=params.get('color')
+const speed=params.get('duration')
+const accent=/^[a-f\d]{6}$/i.test(color||'')?'#'+color:'#344af0'
+const duration=speed?.trim()&&Number.isFinite(Number(speed))?Math.max(100,Math.min(20000,Number(speed))):150
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const input=$('input'),note=$('.note')
+function add(){
+ if(input.value.trim()){
+ $('output').textContent=input.value.trim()
+ note.hidden=false
+ input.value=''
+ }
+ input.focus()
+}
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add()}
+$('.heavy').onclick=add
+$('.note button').onclick=()=>{note.hidden=true;$('output').textContent='';input.focus()}
+</script>
+</body>
+</html>

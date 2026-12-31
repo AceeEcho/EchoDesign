@@ -1,0 +1,48 @@
+{
+  "duration": 370,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "blank fields",
+    "time zone changing",
+    "language changing",
+    "currency changing",
+    "three checks"
+  ],
+  "reference": {
+    "interval": "00:05.867–00:06.800",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 179,
+        "time": "00:05.967",
+        "observed": "blank fields"
+      },
+      {
+        "frame": 181,
+        "time": "00:06.033",
+        "observed": "time zone changing"
+      },
+      {
+        "frame": 185,
+        "time": "00:06.167",
+        "observed": "language changing"
+      },
+      {
+        "frame": 188,
+        "time": "00:06.267",
+        "observed": "currency changing"
+      },
+      {
+        "frame": 192,
+        "time": "00:06.400",
+        "observed": "three checks"
+      }
+    ]
+  },
+  "trigger": "Use suggestions",
+  "reducedMotion": "Apply state immediately."
+}

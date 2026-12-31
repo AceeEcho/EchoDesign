@@ -1,0 +1,11 @@
+{
+  "easing": "The 200, 400 and 600 ms samples suggest an 800 ms crossing. The fitted cubic-bezier(.48,0,.52,1) is an estimate.",
+  "durationMs": 800,
+  "phases": [
+    "Start with dense samples",
+    "Cross the middle with wide spacing",
+    "Collect samples at the far end"
+  ],
+  "sourceWindow": "00:23.300–00:25.267",
+  "samples": "At 23.60 s the square sits left. At 23.80 it has covered about 10%, near 24.00 about half and near 24.20 about 90%. Dots bunch at both ends through 25.00. No return shown."
+}

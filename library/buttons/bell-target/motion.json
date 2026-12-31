@@ -1,0 +1,10 @@
+{
+  "easing": "Badge clearing looks immediate. A 120 ms tint is added for press feedback.",
+  "durationMs": 120,
+  "phases": [
+    "Accept a press across the full boundary",
+    "Remove the dot and keep it cleared"
+  ],
+  "sourceWindow": "00:14.433–00:16.733",
+  "samples": "The badge is present at 14.50 s. A touch near the lower edge around 14.83 clears it by 14.93. Later off-center taps through 16.5 keep the dot absent."
+}

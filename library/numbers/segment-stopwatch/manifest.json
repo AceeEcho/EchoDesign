@@ -1,0 +1,37 @@
+{
+  "id": "segment-stopwatch",
+  "title": "Segment stopwatch",
+  "category": "Numbers",
+  "added": "2026-12-31",
+  "order": 22,
+  "kind": "variant",
+  "parent": "number-stopwatch",
+  "status": "refine",
+  "description": "Elapsed time — Start, pause, resume or reset the clock.",
+  "tags": [
+    "numbers",
+    "elapsed time",
+    "seven-segment display",
+    "elapsed time"
+  ],
+  "techniques": [
+    "seven-segment display",
+    "elapsed time"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:00.000–00:28.200"
+    }
+  ],
+  "duration": 100,
+  "color": "#f32244",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Start → pause → resume → 24.90 → reset to 00.00. Frame requests stopped on pause, gallery hide, finish and reset. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Compared the terminal hold to frame 747. No fresh overlay or physical touch test. See analysis for differences."
+}

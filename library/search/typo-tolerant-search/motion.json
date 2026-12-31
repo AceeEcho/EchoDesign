@@ -1,0 +1,23 @@
+{
+  "easing": "Ease out on list and result entry",
+  "phases": [
+    "Reveal matches below the field",
+    "Highlight a suggestion and dismiss on selection",
+    "Fade in three products without rewriting the query"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:17.033–00:23.133",
+    "frames": [
+      511,
+      693
+    ],
+    "observations": "At f550 the field reads snee. A three-row popup spans the field by f554 and remains through sneekers at f588. The first row is peach under the pointer. At f599–600 the menu fades. Three equal tiles are faint at f601, halfway in around f603 and clear by f606. The query stays as typed."
+  },
+  "durationMs": 233,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

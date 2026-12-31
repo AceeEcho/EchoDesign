@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects accordion</title>
+<style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --accent: #8ecff4;
+  --ink: color-mix(in srgb, var(--accent) 55%, white);
+  --tint: color-mix(in srgb, var(--ink) 14%, #111c26);
+  --time: 267ms;
+  --glide: cubic-bezier(.34,.80,.58,1);
+  --row: clamp(44px, 8.6vh, 59px);
+  --head: clamp(58px, 14vh, 98px);
+  --rail: max(58px, 22%);
+  --pad: clamp(6px, 2vw, 14px);
+  font: 500 clamp(15px, 2.85vh, 18px)/1.25 "Segoe UI", system-ui, sans-serif;
+  background: #111217;
+  color: #f5f9ff;
+}
+body { margin: 0; display: grid; grid-template: 100% / 100%; place-items: center; height: 100dvh }
+main {
+  position: relative;
+  isolation: isolate;
+  width: min(100% - 12px, clamp(302px, 57vh, 398px));
+  height: min(100% - 12px, 690px);
+  overflow: clip;
+  border-radius: clamp(18px, 4.5vh, 44px);
+  background: #0a101a;
+  border: 2px solid color-mix(in srgb, var(--accent) 80%, #7293af);
+  box-shadow: 0 14px 42px #0004;
+}
+button {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:hover { background: #e3f4ff0b }
+button:active { background: #e3f4ff1c }
+button:focus-visible { outline: 3px solid white; outline-offset: -3px; background: #223449 }
+svg { width: 1.25rem; height: 1.25rem; flex: none; color: #bfccd9 }
+nav {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #131c25;
+  overflow: hidden auto;
+  scroll-padding-block: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #46596a transparent;
+  overscroll-behavior: contain;
+  padding: 0 var(--pad) 12px;
+}
+.brand { height: var(--head); display: flex; align-items: center; gap: 10px; padding-left: 8px; white-space: nowrap }
+.brand strong { display: grid; font-weight: 650 }
+small { font-size: .75rem; font-weight: 400; color: #bcc9d6 }
+.logo {
+  width: clamp(30px, 7vh, 44px);
+  aspect-ratio: 1;
+  flex: none;
+  background: linear-gradient(130deg, var(--accent), #3579ad);
+  border-radius: 50%;
+}
+.links { position: relative; isolation: isolate }
+.links button {
+  height: var(--row);
+  width: 100%;
+  padding-inline: 10px;
+  gap: 12px;
+  justify-content: flex-start;
+  white-space: nowrap;
+  color: #d8e1ec;
+}
+.links button[aria-current], .links button[aria-expanded=true] { color: white; font-weight: 600 }
+[aria-current] svg, [aria-expanded=true] svg { color: var(--ink) }
+@media(max-width: 310px) {
+  :root { --pad: 5px; font-size: 14px }
+  .links button { gap: 7px; padding-inline: 6px }
+}
+@media(prefers-reduced-motion: reduce) {
+  * { transition: none !important }
+}
+nav { width: 100% }
+#projects svg:last-child { margin-left: auto; transition: transform var(--time) var(--glide) }
+.open #projects svg:last-child { transform: rotate(90deg) }
+#projects[aria-expanded=true] { background: #1a2936 }
+#children { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--time) var(--glide) }
+.open #children { grid-template-rows: 1fr }
+.clip { overflow: hidden }
+.sub { margin-left: 20px; padding-left: 12px; border-left: 1px solid #364451; font-size: .94rem }
+.sub button { height: max(44px, calc(var(--row) * .86)) }
+.links button { transition: background-color calc(var(--time) * .8), box-shadow calc(var(--time) * .8) }
+.links button[aria-current] { background-color: var(--tint); box-shadow: inset 3px 0 var(--ink) }
+</style>
+</head>
+<body>
+<main>
+  <nav id="menu" aria-label="Sections">
+    <div class="brand"><span class="logo"></span><strong>Studio<small>Pro plan</small></strong></div>
+    <div class="links">
+
+      <button data-name="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v10h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+      <button data-name="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h17M9 16v-5m5 5V5m5 11V9"/></svg><span>Dashboard</span></button>
+      <button id="projects" aria-expanded="false" aria-controls="children" data-name="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6a1 1 0 0 1 1-1h6l2 2h10a1 1 0 0 1 1 1v11H2z"/></svg><span>Projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div id="children" inert>
+        <div class="clip"><div class="sub">
+        <button data-name="Mobile app">Mobile app</button>
+        <button data-name="Website">Website</button>
+        <button data-name="Brand kit">Brand kit</button>
+        </div></div>
+      </div>
+      <button data-name="Inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11a7 7 0 1 1 14 0v4l2 3H3l2-3zm5 10h4"/></svg><span>Inbox</span></button>
+      <button data-name="Team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0"/></svg><span>Team</span></button>
+      <button data-name="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0"/></svg><span>Settings</span></button>
+    </div>
+  </nav>
+</main>
+<script>
+const main = document.querySelector('main')
+const routes = main.querySelectorAll('[data-name]')
+const projects = main.querySelector('#projects')
+const children = main.querySelector('#children')
+let current = null
+
+function showSelection() {
+  main.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  if (!current) return
+  const folded = children.inert && children.contains(current)
+  const active = folded ? projects : current
+  active.setAttribute('aria-current', 'page')
+  projects.setAttribute('aria-label', folded ? 'Projects, ' + current.dataset.name : 'Projects')
+}
+
+function setOpen(open) {
+  main.classList.toggle('open', open)
+  children.inert = !open
+  projects.setAttribute('aria-expanded', open)
+  showSelection()
+}
+
+for (const button of routes) {
+  button.onclick = () => {
+    if (button === projects) return setOpen(children.inert)
+    current = button
+    showSelection()
+  }
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && main.classList.contains('open')) {
+    event.preventDefault()
+    setOpen(false)
+    projects.focus()
+  }
+})
+</script>
+</body>
+</html>

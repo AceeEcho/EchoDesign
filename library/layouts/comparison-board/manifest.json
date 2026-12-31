@@ -1,0 +1,35 @@
+{
+  "id": "comparison-board",
+  "title": "Comparison board",
+  "category": "Layouts",
+  "added": "2026-12-31",
+  "order": 23,
+  "kind": "study",
+  "status": "refine",
+  "description": "Side-by-side comparison — Show or hide the board and switch between two example pairs.",
+  "tags": [
+    "layouts",
+    "side-by-side comparison",
+    "paired examples",
+    "caption tab"
+  ],
+  "techniques": [
+    "paired examples",
+    "caption tab"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:00.000–00:24.900"
+    }
+  ],
+  "duration": 100,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Hide → show restored the board. The selected pair survived hiding. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Compared state changes to recorded cuts. No fresh overlay or physical touch test. See analysis for differences."
+}

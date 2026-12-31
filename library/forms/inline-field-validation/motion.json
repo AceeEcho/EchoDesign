@@ -1,0 +1,23 @@
+{
+  "easing": "Short ease out on validity feedback",
+  "phases": [
+    "Check each field independently",
+    "Replace the short password warning with a check",
+    "Enable when valid and confirm only on activation"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:28.000–00:32.800",
+    "frames": [
+      840,
+      983
+    ],
+    "observations": "Three equal inputs stack over a muted action. Email has a check by f879. Five password dots at f894 lead to a red warning by f897. At f914 the warning remains. At f920–922 eight dots produce a green check. The last check fades in at f948–950 and the button darkens. At f963–964 it changes to Account created."
+  },
+  "durationMs": 100,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

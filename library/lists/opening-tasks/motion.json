@@ -1,0 +1,19 @@
+{
+  "easing": "Direct pointer tracking with cubic-bezier(.19,.8,.25,1) neighbor settling",
+  "duration": 230,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      1170,
+      1227
+    ]
+  },
+  "phases": [
+    "On the right, Open doors lifts from slot 4 around f1180, brightens and tilts counterclockwise about 2°.",
+    "It passes Fill fridge by f1192, Bake bread by f1201 and Grind beans near f1213.",
+    "By f1219 it sits flush in slot 1."
+  ],
+  "input": "Drag the dotted handle vertically to reorder. Release commits and pointer cancellation or Escape restores the previous order. Focus a handle and use arrows, Home or End. Enter or Space picks up and drops for a cancellable keyboard move. Movement stops at the ends."
+}

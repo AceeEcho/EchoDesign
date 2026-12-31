@@ -1,0 +1,39 @@
+{
+  "id": "bell-target",
+  "title": "Bell tap target",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 9,
+  "kind": "study",
+  "status": "refine",
+  "description": "Dismiss a notification dot by tapping anywhere in the outlined target.",
+  "tags": [
+    "buttons",
+    "bell",
+    "target",
+    "hit area",
+    "notification",
+    "touch"
+  ],
+  "techniques": [
+    "hit area",
+    "notification",
+    "touch"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:14.433–00:16.733"
+    }
+  ],
+  "duration": 120,
+  "color": "#d72b52",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Pressed near the lower left of the bell. One unread → all read → New message restored one. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2410 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The dot clears immediately. The target is 46 px versus the estimated 44 px. Compared with saved timing notes only. Physical touch and other engines untested."
+}

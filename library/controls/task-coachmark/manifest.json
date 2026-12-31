@@ -1,0 +1,35 @@
+{
+  "id": "task-coachmark",
+  "title": "First task hint",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 17,
+  "kind": "study",
+  "status": "refine",
+  "description": "Paradox of the active user — Show or hide the hint.",
+  "tags": [
+    "controls",
+    "paradox of the active user",
+    "anchored hint",
+    "inline onboarding"
+  ],
+  "techniques": [
+    "anchored hint",
+    "inline onboarding"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:20.333–00:22.167"
+    }
+  ],
+  "duration": 150,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Hint shown and hidden. Cancel, Add and Remove worked, including a 40-character task. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

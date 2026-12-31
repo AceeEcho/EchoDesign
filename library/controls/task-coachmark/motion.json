@@ -1,0 +1,42 @@
+{
+  "duration": 150,
+  "easing": "Estimated ease-in-out on hint opacity and position.",
+  "phases": [
+    "bare plus",
+    "faint hint",
+    "dark pointer",
+    "clear text"
+  ],
+  "reference": {
+    "interval": "00:20.333–00:22.167",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 613,
+        "time": "00:20.433",
+        "observed": "bare plus"
+      },
+      {
+        "frame": 615,
+        "time": "00:20.500",
+        "observed": "faint hint"
+      },
+      {
+        "frame": 617,
+        "time": "00:20.567",
+        "observed": "dark pointer"
+      },
+      {
+        "frame": 619,
+        "time": "00:20.633",
+        "observed": "clear text"
+      }
+    ]
+  },
+  "trigger": "Show hint",
+  "reducedMotion": "Apply state immediately."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "primary-action-hierarchy",
+  "title": "One primary action",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 22,
+  "kind": "study",
+  "status": "refine",
+  "description": "Try a plan, compare prices or open sales details from a single action hierarchy.",
+  "tags": [
+    "pricing",
+    "trial",
+    "secondary action"
+  ],
+  "techniques": [
+    "button hierarchy",
+    "press feedback"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:03.867–00:08.400"
+    }
+  ],
+  "duration": 167,
+  "color": "#178258",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. Trial started toggled on, off and on. Both secondary panels opened and closed. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared button compression with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

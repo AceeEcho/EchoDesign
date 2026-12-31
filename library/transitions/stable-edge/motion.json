@@ -1,0 +1,11 @@
+{
+  "easing": "The 160 ms interpolation and comparison switch are inferred.",
+  "durationMs": 160,
+  "phases": [
+    "Keep a compositing hint on the stable surface",
+    "Compare against an illustrative offset",
+    "Restore alignment on demand"
+  ],
+  "sourceWindow": "00:36.100–00:45.567",
+  "samples": "Pointer moves near the corner at 36.37–37.57 s. The improved edge stays on the guide. Enlarged comparison alternates aligned at 38.00 and offset roughly 2% of field width at 38.50, aligned again at 39.00. From 44.50 through 45.50 the marked edge stays fixed."
+}

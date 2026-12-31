@@ -1,0 +1,10 @@
+{
+  "easing": "Estimate 100 ms ease-out each way.",
+  "durationMs": 100,
+  "phases": [
+    "Contract around the center on down",
+    "Return to full width on release or cancellation"
+  ],
+  "sourceWindow": "00:00.033–00:01.967",
+  "samples": "Full at 0.17 s, inset at 0.23–0.40, full again around 0.53. A second pointer press near 1.10 repeats the small contraction. The overlay specifies 0.97."
+}

@@ -1,0 +1,42 @@
+{
+  "duration": 260,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "bottom legend",
+    "labels in flight",
+    "upper name near dot",
+    "names aligned"
+  ],
+  "reference": {
+    "interval": "00:22.167–00:23.233",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 668,
+        "time": "00:22.267",
+        "observed": "bottom legend"
+      },
+      {
+        "frame": 670,
+        "time": "00:22.333",
+        "observed": "labels in flight"
+      },
+      {
+        "frame": 672,
+        "time": "00:22.400",
+        "observed": "upper name near dot"
+      },
+      {
+        "frame": 675,
+        "time": "00:22.500",
+        "observed": "names aligned"
+      }
+    ]
+  },
+  "trigger": "Label lines",
+  "reducedMotion": "Apply state immediately."
+}

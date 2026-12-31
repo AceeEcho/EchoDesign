@@ -1,0 +1,36 @@
+{
+  "id": "line-endpoints",
+  "title": "Direct line labels",
+  "category": "Charts",
+  "added": "2026-12-31",
+  "order": 18,
+  "kind": "study",
+  "status": "refine",
+  "description": "Cognitive load — Move the legend to the line ends and back.",
+  "tags": [
+    "charts",
+    "cognitive load",
+    "legend relocation",
+    "endpoint labeling"
+  ],
+  "techniques": [
+    "legend relocation",
+    "endpoint labeling"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:22.167–00:23.233"
+    }
+  ],
+  "duration": 260,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Legend moved to the dots and back. Android emphasis toggled independently. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

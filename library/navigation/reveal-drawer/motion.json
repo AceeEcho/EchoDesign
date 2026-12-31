@@ -1,0 +1,96 @@
+{
+  "duration": 333,
+  "easing": "cubic-bezier(.24,.36,.38,1)",
+  "phases": [
+    "Uncover the stationary list by shifting and shrinking the foreground.",
+    "Settle with the top and bottom equally inset.",
+    "Select Projects while the page is still recessed."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:03.200–00:04.333",
+    "measure": "page left edge as fraction of screen width",
+    "estimatedSamples": [
+      {
+        "frame": 97,
+        "time": "00:03.233",
+        "value": 0
+      },
+      {
+        "frame": 99,
+        "time": "00:03.300",
+        "value": 0.22
+      },
+      {
+        "frame": 101,
+        "time": "00:03.367",
+        "value": 0.43
+      },
+      {
+        "frame": 103,
+        "time": "00:03.433",
+        "value": 0.53
+      },
+      {
+        "frame": 107,
+        "time": "00:03.567",
+        "value": 0.61
+      }
+    ],
+    "selection": {
+      "change": "Home to Projects",
+      "frames": [
+        115,
+        119,
+        123
+      ]
+    },
+    "earlierClosedFrame": 89
+  },
+  "selectionEasing": "ease-in-out",
+  "selectionDuration": 266,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "fraction of inner screen width",
+    "frames": [
+      97,
+      99,
+      101,
+      103,
+      107
+    ],
+    "values": [
+      0,
+      0.223,
+      0.423,
+      0.539,
+      0.61
+    ],
+    "selection": {
+      "measure": "fraction of marker travel",
+      "frames": [
+        115,
+        119,
+        123
+      ],
+      "values": [
+        0,
+        0.501,
+        1
+      ]
+    }
+  }
+}

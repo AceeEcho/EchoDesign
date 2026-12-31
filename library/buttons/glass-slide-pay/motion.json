@@ -1,0 +1,51 @@
+{
+  "sourceWindow": "00:07.500–00:11.067",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "610 × 128 at (360, 478)",
+  "durationMs": 340,
+  "easing": "Direct drag, cubic ease-out on a missed release, eased confirmation.",
+  "phases": [
+    "The ring pulls right and leads the round handle.",
+    "A green swelling follows the handle while the price fades.",
+    "Release to confirm appears left of the arrow at the far end.",
+    "After release the arrow shrinks into green, then the track contracts to about 55% width."
+  ],
+  "keyframes": [
+    {
+      "seconds": 8,
+      "observation": "arrow left"
+    },
+    {
+      "seconds": 8.2,
+      "observation": "pull"
+    },
+    {
+      "seconds": 8.4,
+      "observation": "near half"
+    },
+    {
+      "seconds": 8.6,
+      "observation": "release hint"
+    },
+    {
+      "seconds": 8.8,
+      "observation": "docked"
+    },
+    {
+      "seconds": 9,
+      "observation": "arrow shrinks"
+    },
+    {
+      "seconds": 9.2,
+      "observation": "check"
+    },
+    {
+      "seconds": 9.4,
+      "observation": "Paid"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "easing": "Reversible CSS cubic-bezier(.23,.66,.35,1)",
+  "duration": 520,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      1262,
+      1353
+    ]
+  },
+  "phases": [
+    "At f1276 the dark drawer covers about 10% of the lower card.",
+    "At f1280 it reaches 26%, then reverses before fully opening.",
+    "It is almost gone by f1292.",
+    "The blue trace changes slope on the same input.",
+    "A second partial peak occurs near f1314."
+  ],
+  "input": "Toggle the menu rapidly or let it finish. Escape closes it. Choose Menu, Basket or Visit us to change the local panel. Completed navigation is inferred. The plot samples actual position for a short interval following input and then stops. Reduced motion draws the result directly."
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Address autocomplete</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111217;color:#15171b;font:15px/1.25 Arial,sans-serif;padding:8px}
+main{width:min(420px,100%);min-width:0;position:relative;min-height:270px;background:#fffcfd;border-radius:18px;padding:22px;box-shadow:0 9px 25px #0003}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:-.04em}
+h2{font-size:15px}
+small{display:block;font-size:13px;color:#515159}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #888993;background:transparent;border-radius:8px;min-height:44px;padding:0 11px}
+input,select{width:100%}
+input::placeholder{color:#61616b}
+button,select,label:has(input[type=radio]){cursor:pointer;touch-action:manipulation}
+button{font-weight:600;transition:transform calc(var(--time)*.5) ease-out}
+button:enabled:active{transform:scale(.94)}
+button:disabled{cursor:default}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid #1950bc;outline-offset:2px}
+.primary{width:100%;border:0;background:#15171b;color:white}
+.primary[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden;padding:0;white-space:nowrap}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:375px),(max-height:290px){
+ body{font-size:14px}
+ main{min-height:204px;padding:12px;border-radius:14px}
+ h1{font-size:18px}
+ small{font-size:12px}
+ button,input,select{min-height:38px;padding:0 8px}
+}
+@media(max-height:225px){body{padding:4px}main{padding:9px;min-height:192px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+#menu{position:absolute;top:calc(100% + 3px);left:0;right:0;z-index:2;background:#fffcfd;border-radius:8px;border:1px solid #dedce1;box-shadow:0 6px 16px #20193320;padding:4px 0;animation:reveal calc(var(--time)*.45) ease-out}
+[role=option]{min-height:44px;display:flex;align-items:center;gap:9px;cursor:pointer;padding:0 10px;font-size:14px}
+[role=option][aria-selected=true]{background:#f8eae1}
+@media(max-height:290px){[role=option]{min-height:37px;font-size:13px}}
+.cell{position:relative}
+.cell input{padding-right:28px}
+.cell.valid input{border-color:var(--mark)}
+.cell.valid::after{content:'✓';font-size:17px;font-weight:700;position:absolute;right:9px;bottom:0;height:100%;display:grid;align-items:center;pointer-events:none;color:var(--mark);animation:reveal var(--time) ease-out}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.street{grid-column:1/-1;position:relative;z-index:1}
+label{display:block;font-weight:700;margin-bottom:4px}
+[role=option]::before{content:"";width:6px;height:6px;background:#a7464b;border-radius:50%}
+.cell.valid input{animation:edge calc(var(--time)*.14) ease-out var(--delay) backwards}
+.cell.valid::after{animation-duration:calc(var(--time)*.14);animation-delay:var(--delay);animation-fill-mode:backwards}
+@keyframes edge{from{border-color:#888993}}
+@media(max-height:290px),(max-width:375px){main{gap:6px}label{margin-bottom:2px}}
+@media(max-width:320px){input{font-size:13px;padding-left:6px}}
+@media(max-height:225px){main{padding:8px;gap:4px}input{min-height:36px}}
+</style>
+</head>
+<body>
+<main aria-label="Address autocomplete">
+<div class="street">
+  <label for="query">Street address</label>
+  <div class="cell"><input id="query" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="menu" aria-expanded="false"></div>
+  <div id="menu" hidden role="listbox" aria-label="Street suggestions"></div>
+</div>
+<div><label for="part0">City</label><div class="cell"><input id="part0" autocomplete="off"></div></div>
+<div><label for="part1">Province</label><div class="cell"><input id="part1" autocomplete="off"></div></div>
+<div><label for="part2">Postal code</label><div class="cell"><input id="part2" autocomplete="off"></div></div>
+<span class="sr" aria-live="polite"></span>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const color=params.get('color')
+const accent=/^[a-f0-9]{6}$/i.test(color)?'#'+color:'#178258'
+const ms=params.get('duration')
+const duration=ms&&Number.isFinite(Number(ms))?Math.min(20000,Math.max(100,Number(ms))):933
+const $=s=>document.querySelector(s)
+const root=document.documentElement.style
+const channel=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>channel(parseInt(hex,16)/255))
+const light=.2126*r+.7152*g+.0722*b
+root.setProperty('--ink',light>.179?'#000':'#fff')
+root.setProperty('--accent',accent)
+root.setProperty('--mark',light<.17?accent:'color-mix(in srgb,'+accent+' 42%,black)')
+root.setProperty('--time',duration+'ms')
+
+const field=$('#query'),menu=$('#menu')
+let current=-1,items=[]
+function closeList(){
+  menu.hidden=true
+  field.setAttribute('aria-expanded','false')
+  field.removeAttribute('aria-activedescendant')
+  current=-1
+}
+function highlight(index){
+  current=index
+  for(const [i,row] of [...menu.querySelectorAll('[role=option]')].entries()){
+    row.setAttribute('aria-selected',String(i===index))
+    if(i===index)field.setAttribute('aria-activedescendant',row.id)
+  }
+}
+function showList(){
+  closeList()
+  items=matches(field.value.trim().toLowerCase())
+  menu.replaceChildren()
+  if(!items.length)return
+  items.forEach((item,i)=>{
+    const row=document.createElement('div')
+    row.id='option'+i
+    row.setAttribute('role','option')
+    row.textContent=item.label
+    row.onpointermove=()=>highlight(i)
+    row.onpointerdown=e=>e.preventDefault()
+    row.onclick=()=>{closeList();choose(item)}
+    menu.append(row)
+  })
+  field.setAttribute('aria-expanded','true')
+  menu.hidden=false
+}
+field.addEventListener('input',showList)
+field.onblur=closeList
+field.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();closeList()}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault()
+    if(menu.hidden)showList()
+    if(items.length)highlight(current<0?(e.key==='ArrowDown'?0:items.length-1):(current+(e.key==='ArrowDown'?1:-1)+items.length)%items.length)
+  }
+  if(e.key==='Enter'&&!menu.hidden){
+    e.preventDefault()
+    const selected=items[Math.max(0,current)]
+    closeList()
+    choose(selected)
+  }
+}
+const samples=[
+  ['123 King St W','Toronto','Ontario','M5H 1A1'],
+  ['123 King St E','Toronto','Ontario','M5C 1G6'],
+  ['123 Kingston Rd','Toronto','Ontario','M4L 1T1']
+]
+const fields=[...document.querySelectorAll('input')]
+function matches(q){
+  if(q.length<2)return []
+  return samples.filter(row=>row[0].toLowerCase().startsWith(q)).map(row=>({label:row[0]+', Toronto, ON',row}))
+}
+fields.forEach((input,i)=>{
+  input.parentNode.style.setProperty('--delay','calc(var(--time)*'+[.20,.39,.61,.82][i]+')')
+  input.addEventListener('input',()=>{
+    input.parentNode.classList.remove('valid')
+    $('.sr').textContent=''
+  })
+})
+function choose(item){
+  fields.forEach((input,i)=>{
+    input.value=item.row[i]
+    input.parentNode.classList.remove('valid')
+  })
+  void field.offsetWidth
+  fields.forEach(input=>input.parentNode.classList.add('valid'))
+  $('.sr').textContent='Filled '+item.row.join(', ')
+}
+</script>
+</body>
+</html>

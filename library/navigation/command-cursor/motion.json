@@ -1,0 +1,10 @@
+{
+  "easing": "Zero delay on arrow navigation. Duration applies only to the added press feedback.",
+  "durationMs": 120,
+  "phases": [
+    "Replace the highlighted row immediately",
+    "Compress the dot only on activation"
+  ],
+  "sourceWindow": "00:08.967–00:10.367",
+  "samples": "Down indicators accompany row three at 9.17 s and row four at 9.27. Up moves through row three by 9.57, two at 9.67 and one at 9.77. No trailing fade."
+}

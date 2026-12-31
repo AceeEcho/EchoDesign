@@ -1,0 +1,96 @@
+{
+  "duration": 300,
+  "easing": "cubic-bezier(.12,.56,.50,1)",
+  "phases": [
+    "Move the primary glow to Projects.",
+    "Slide its pages out from behind the rail with Mobile app selected initially.",
+    "Move a separate highlight to Website on activation."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:08.200–00:09.300",
+    "measure": "combined width as fraction of screen width",
+    "estimatedSamples": [
+      {
+        "frame": 248,
+        "time": "00:08.267",
+        "value": 0.22
+      },
+      {
+        "frame": 249,
+        "time": "00:08.300",
+        "value": 0.41
+      },
+      {
+        "frame": 251,
+        "time": "00:08.367",
+        "value": 0.59
+      },
+      {
+        "frame": 253,
+        "time": "00:08.433",
+        "value": 0.71
+      },
+      {
+        "frame": 257,
+        "time": "00:08.567",
+        "value": 0.77
+      }
+    ],
+    "selection": {
+      "change": "Mobile app to Website",
+      "frames": [
+        265,
+        269,
+        272
+      ]
+    },
+    "earlierClosedFrame": 238
+  },
+  "selectionEasing": "ease-in-out",
+  "selectionDuration": 240,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "fraction of inner screen width",
+    "frames": [
+      248,
+      249,
+      251,
+      253,
+      257
+    ],
+    "values": [
+      0.22,
+      0.403,
+      0.594,
+      0.699,
+      0.77
+    ],
+    "selection": {
+      "measure": "fraction of marker travel",
+      "frames": [
+        265,
+        269,
+        272
+      ],
+      "values": [
+        0,
+        0.595,
+        0.999
+      ]
+    }
+  }
+}

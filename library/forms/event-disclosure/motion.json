@@ -1,0 +1,42 @@
+{
+  "duration": 260,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "full sheet",
+    "extra rows receding",
+    "compact outline",
+    "link clear"
+  ],
+  "reference": {
+    "interval": "00:09.433–00:10.767",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 287,
+        "time": "00:09.567",
+        "observed": "full sheet"
+      },
+      {
+        "frame": 289,
+        "time": "00:09.633",
+        "observed": "extra rows receding"
+      },
+      {
+        "frame": 292,
+        "time": "00:09.733",
+        "observed": "compact outline"
+      },
+      {
+        "frame": 298,
+        "time": "00:09.933",
+        "observed": "link clear"
+      }
+    ]
+  },
+  "trigger": "Use Fewer options and More options to collapse and expand",
+  "reducedMotion": "Apply state immediately."
+}

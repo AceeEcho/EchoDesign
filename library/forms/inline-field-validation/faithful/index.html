@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field-by-field validation</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111217;color:#15171b;font:15px/1.25 Arial,sans-serif;padding:8px}
+main{width:min(420px,100%);min-width:0;position:relative;min-height:270px;background:#fffcfd;border-radius:18px;padding:22px;box-shadow:0 9px 25px #0003}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:-.04em}
+h2{font-size:15px}
+small{display:block;font-size:13px;color:#515159}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #888993;background:transparent;border-radius:8px;min-height:44px;padding:0 11px}
+input,select{width:100%}
+input::placeholder{color:#61616b}
+button,select,label:has(input[type=radio]){cursor:pointer;touch-action:manipulation}
+button{font-weight:600;transition:transform calc(var(--time)*.5) ease-out}
+button:enabled:active{transform:scale(.94)}
+button:disabled{cursor:default}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid #1950bc;outline-offset:2px}
+.primary{width:100%;border:0;background:#15171b;color:white}
+.primary[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden;padding:0;white-space:nowrap}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:375px),(max-height:290px){
+ body{font-size:14px}
+ main{min-height:204px;padding:12px;border-radius:14px}
+ h1{font-size:18px}
+ small{font-size:12px}
+ button,input,select{min-height:38px;padding:0 8px}
+}
+@media(max-height:225px){body{padding:4px}main{padding:9px;min-height:192px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+.cell{position:relative}
+.cell input{padding-right:28px}
+.cell.valid input{border-color:var(--mark)}
+.cell.valid::after{content:'✓';font-size:17px;font-weight:700;position:absolute;right:9px;bottom:0;height:100%;display:grid;align-items:center;pointer-events:none;color:var(--mark);animation:reveal var(--time) ease-out}
+.field{padding-bottom:20px;position:relative}
+small{position:absolute;bottom:2px;font-size:12px;font-weight:600;color:#a22137}
+.cell.invalid input{border-color:#b42b3d}
+.valid+small{color:var(--mark)}
+.primary:disabled{background:#c6c8d1;color:#45454c}
+.primary{transition:transform calc(var(--time)*.5) ease-out}
+.primary[aria-pressed=true]{transition-property:transform}
+@media(max-height:290px),(max-width:375px){.field{padding-bottom:16px}small{bottom:0}main{padding:10px}input,button{min-height:35px}}
+@media(max-height:225px){main{padding:7px 10px}}
+</style>
+</head>
+<body>
+<main aria-label="Field-by-field validation">
+<div class="field">
+  <div class="cell"><input aria-label="Sample email" placeholder="Email" type="email" autocomplete="off" aria-describedby="hint0"></div>
+  <small id="hint0" aria-live="polite"></small>
+</div>
+<div class="field">
+  <div class="cell"><input aria-label="Sample password" placeholder="Password" type="password" autocomplete="new-password" aria-describedby="hint1"></div>
+  <small id="hint1" aria-live="polite"></small>
+</div>
+<div class="field">
+  <div class="cell"><input aria-label="Sample postal code" placeholder="Postal code" type="text" autocomplete="off" aria-describedby="hint2"></div>
+  <small id="hint2" aria-live="polite"></small>
+</div>
+<button class="primary" disabled aria-live="polite">Create account</button>
+</main>
+<script>
+const accent='#178258',duration=100
+const $=s=>document.querySelector(s)
+const root=document.documentElement.style
+const channel=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>channel(parseInt(hex,16)/255))
+const light=.2126*r+.7152*g+.0722*b
+root.setProperty('--ink',light>.179?'#000':'#fff')
+root.setProperty('--accent',accent)
+root.setProperty('--mark',light<.17?accent:'color-mix(in srgb,'+accent+' 42%,black)')
+root.setProperty('--time',duration+'ms')
+
+function confirmation(button,done){
+  const initial=button.textContent
+  const set=active=>{
+    button.setAttribute('aria-pressed',String(active))
+    button.textContent=active?'✓ '+done:initial
+    button.title=active?'Activate to undo':''
+  }
+  button.onclick=()=>set(button.getAttribute('aria-pressed')!=='true')
+  set(false)
+  return set
+}
+const submit=$('button')
+const confirmAccount=confirmation(submit,'Account created')
+const fields=[...document.querySelectorAll('input')]
+const rules=[/^[^\s@]+@[^\s@]+\.[^\s@]+$/, /^.{8,}$/u, /^[a-z]\d[a-z] ?\d[a-z]\d$/i]
+const errors=['Use an email like a@example.com','Use at least 8 characters','Use the format A1A 1A1']
+const valid=(field,i)=>rules[i].test(field.value)
+fields.forEach((field,i)=>{
+  function check(){
+    const ok=valid(field,i)
+    field.parentNode.className=ok?'cell valid':'cell invalid'
+    field.setAttribute('aria-invalid',String(!ok))
+    $('#hint'+i).textContent=ok?(i===1?'✓ Strong enough':''):errors[i]
+  }
+  field.onblur=check
+  field.oninput=()=>{
+    confirmAccount(false)
+    if(field.hasAttribute('aria-invalid')||valid(field,i))check()
+    submit.disabled=!fields.every(valid)
+  }
+})
+</script>
+</body>
+</html>

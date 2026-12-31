@@ -1,0 +1,10 @@
+{
+  "easing": "No hover interpolation. Duration affects the added press response only.",
+  "durationMs": 120,
+  "phases": [
+    "Highlight the current row only",
+    "Clear immediately on exit"
+  ],
+  "sourceWindow": "00:10.433–00:12.300",
+  "samples": "The pointer travels from the first row at 10.63 s through the second and fourth by 10.83 to the fifth by 10.93. It pauses, then returns to row one by 12.00. One highlight follows without drift."
+}

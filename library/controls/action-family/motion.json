@@ -1,0 +1,42 @@
+{
+  "duration": 190,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "mixed styles",
+    "borders converge",
+    "fill fades",
+    "uniform grid"
+  ],
+  "reference": {
+    "interval": "00:13.500–00:14.633",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 408,
+        "time": "00:13.600",
+        "observed": "mixed styles"
+      },
+      {
+        "frame": 410,
+        "time": "00:13.667",
+        "observed": "borders converge"
+      },
+      {
+        "frame": 412,
+        "time": "00:13.733",
+        "observed": "fill fades"
+      },
+      {
+        "frame": 416,
+        "time": "00:13.867",
+        "observed": "uniform grid"
+      }
+    ]
+  },
+  "trigger": "Match buttons",
+  "reducedMotion": "Apply state immediately."
+}

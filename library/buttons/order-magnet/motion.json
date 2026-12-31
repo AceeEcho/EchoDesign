@@ -1,0 +1,19 @@
+{
+  "easing": "Estimated ease-out with CSS cubic-bezier(.2,.78,.24,1) and phase-specific transitions",
+  "duration": 185,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      582,
+      646
+    ]
+  },
+  "phases": [
+    "The lower pill is about 46% of the 630 px panel.",
+    "Its center moves from about (0.39,0.72) at f591 through (0.51,0.80) at f607 to (0.80,0.58) at f627 as the cursor circles clockwise.",
+    "No click or full return is shown."
+  ],
+  "input": "Move a pointer within the card, or touch and drag the button. Release after dragging to recenter. Use arrows while focused to move and Escape to recenter. Click, tap or use Enter or Space for one local order. Return and count are inferred."
+}

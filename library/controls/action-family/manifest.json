@@ -1,0 +1,35 @@
+{
+  "id": "action-family",
+  "title": "Matching actions",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 11,
+  "kind": "study",
+  "status": "refine",
+  "description": "Law of similarity — Match or restore the four surfaces.",
+  "tags": [
+    "controls",
+    "law of similarity",
+    "shape alignment",
+    "style normalization"
+  ],
+  "techniques": [
+    "shape alignment",
+    "style normalization"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:13.500–00:14.633"
+    }
+  ],
+  "duration": 190,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Mixed → matching → mixed. Tool selection followed Archive and Edit. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

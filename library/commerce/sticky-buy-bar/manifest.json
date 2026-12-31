@@ -1,0 +1,33 @@
+{
+  "id": "sticky-buy-bar",
+  "title": "Pinned buy bar",
+  "category": "Commerce",
+  "added": "2026-12-31",
+  "order": 21,
+  "kind": "study",
+  "status": "refine",
+  "description": "Scroll through product details while the price and Add to cart stay within reach.",
+  "tags": [
+    "product",
+    "scroll",
+    "cart"
+  ],
+  "techniques": [
+    "sticky positioning",
+    "press feedback"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:00.000–00:03.867"
+    }
+  ],
+  "duration": 167,
+  "color": "#178258",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. Wheel, emulated swipe and End scrolled the product. The pinned button stayed level and toggled Added on, off and on. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared pinning and press scale with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

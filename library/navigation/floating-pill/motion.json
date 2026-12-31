@@ -1,0 +1,72 @@
+{
+  "duration": 1267,
+  "easing": "Smoothstep, p = t²(3 − 2t).",
+  "phases": [
+    "Start the raised pill and short dash together under the old label.",
+    "Ease the whole surface across fixed text without changing its width.",
+    "Decelerate at the new center and hold."
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "intervalSeconds": [
+      0,
+      7
+    ],
+    "row": 1,
+    "columns": [
+      "frame",
+      "dashCenterX"
+    ],
+    "samples": [
+      [
+        0,
+        215
+      ],
+      [
+        30,
+        327
+      ],
+      [
+        38,
+        327
+      ],
+      [
+        50,
+        359
+      ],
+      [
+        60,
+        409
+      ],
+      [
+        70,
+        446
+      ],
+      [
+        75,
+        452
+      ],
+      [
+        125,
+        452
+      ],
+      [
+        140,
+        433
+      ],
+      [
+        195,
+        203
+      ],
+      [
+        209,
+        204
+      ]
+    ],
+    "precision": "Approximate source observations. Duration and easing are fitted per action."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "duration": 430,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "empty card",
+    "green disk",
+    "short tick",
+    "full tick and amount",
+    "action fading in",
+    "settled"
+  ],
+  "reference": {
+    "interval": "00:24.100–00:24.900",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 726,
+        "time": "00:24.200",
+        "observed": "empty card"
+      },
+      {
+        "frame": 728,
+        "time": "00:24.267",
+        "observed": "green disk"
+      },
+      {
+        "frame": 730,
+        "time": "00:24.333",
+        "observed": "short tick"
+      },
+      {
+        "frame": 732,
+        "time": "00:24.400",
+        "observed": "full tick and amount"
+      },
+      {
+        "frame": 735,
+        "time": "00:24.500",
+        "observed": "action fading in"
+      },
+      {
+        "frame": 739,
+        "time": "00:24.633",
+        "observed": "settled"
+      }
+    ]
+  },
+  "trigger": "Confirm a fictional payment to reveal a receipt",
+  "reducedMotion": "Apply state immediately."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "projects-accordion",
+  "title": "Projects accordion",
+  "workspace": true,
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 60,
+  "kind": "study",
+  "status": "refine",
+  "description": "Expand Projects in place, select a project and collapse the group without losing that choice.",
+  "tags": [
+    "side navigation",
+    "sidebar",
+    "menu",
+    "Instagram",
+    "accordion",
+    "disclosure",
+    "height animation"
+  ],
+  "techniques": [
+    "accordion",
+    "disclosure",
+    "height animation"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Df5TYQDoAQ3/",
+      "creator": "@aletmp.design",
+      "time": "00:06.933–00:08.033"
+    }
+  ],
+  "duration": 267,
+  "color": "#8ecff4",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. Expanding Projects moved Inbox about 56 source pixels. Mobile app remained selected after folding and reopening. Mouse, keyboard focus, Enter, Space, emulated taps and rapid reversals passed. Selection persisted for 12.6 s standalone. Checked 280 × 228 to 900 × 760 and mobile and desktop gallery views. Reduced motion settled immediately. Compared geometry with saved 30 fps estimates only. No fresh footage comparison or hardware touch test."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "basket-undo",
+  "title": "Restore in place",
+  "category": "Lists",
+  "added": "2026-12-31",
+  "order": 13,
+  "kind": "study",
+  "status": "refine",
+  "workspace": true,
+  "description": "Remove any item, then undo to open its original gap and slide it back into place.",
+  "tags": [
+    "café",
+    "lists",
+    "left exit",
+    "gap closure",
+    "undo highlight"
+  ],
+  "techniques": [
+    "left exit",
+    "gap closure",
+    "undo highlight"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:46.633–00:50.500"
+    }
+  ],
+  "duration": 420,
+  "color": "#344af0",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Remove Croissant → four rows → Undo restores slot two. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. The row translated −104% by 135 ms. At 268 ms the slot was still 20 px high and it closed by 439 ms. The sequence follows f1420–1428 with estimated delays. Removing and restoring all five rows preserved order. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

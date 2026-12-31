@@ -1,0 +1,52 @@
+{
+  "sourceWindow": "00:00.000–00:03.867",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "586 × 130 at (360, 532)",
+  "durationMs": 2100,
+  "easing": "Rounded lift with an eased separation, linear wipe and late ease-out contraction.",
+  "phases": [
+    "Tap near 0.2 s.",
+    "A violet glow raises the middle rim at 0.4 s.",
+    "A shoulder about 320 px wide is visible by 0.57 s, followed by a detached chip at 0.8 s and a passing glint near 1.2 s.",
+    "The address fades before indigo sweeps from right to left.",
+    "The copy glyph slides to center and becomes a check before the pill narrows."
+  ],
+  "keyframes": [
+    {
+      "seconds": 0.2,
+      "observation": "press"
+    },
+    {
+      "seconds": 0.57,
+      "observation": "joined"
+    },
+    {
+      "seconds": 0.8,
+      "observation": "separate"
+    },
+    {
+      "seconds": 1.5,
+      "observation": "wipe starts"
+    },
+    {
+      "seconds": 1.7,
+      "observation": "full width indigo"
+    },
+    {
+      "seconds": 2,
+      "observation": "check"
+    },
+    {
+      "seconds": 2.3,
+      "observation": "Copied"
+    },
+    {
+      "seconds": 2.8,
+      "observation": "three beads"
+    }
+  ]
+}

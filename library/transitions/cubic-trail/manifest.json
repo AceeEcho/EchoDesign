@@ -1,0 +1,36 @@
+{
+  "id": "cubic-trail",
+  "title": "Cubic trail",
+  "category": "Transitions",
+  "added": "2026-12-31",
+  "order": 13,
+  "kind": "study",
+  "status": "refine",
+  "description": "Send a yellow square along a rail and read its speed from evenly timed dots.",
+  "tags": [
+    "transitions",
+    "cubic",
+    "trail",
+    "cubic easing",
+    "position trail"
+  ],
+  "techniques": [
+    "cubic easing",
+    "position trail"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:23.300–00:25.267"
+    }
+  ],
+  "duration": 800,
+  "color": "#f0d756",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Left → right → left. A full crossing produced 25 dots. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2077 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The fit targets roughly 10%, 50% and 90% travel at 200, 400 and 600 ms. The reverse is inferred. Compared with saved timing notes only. Physical touch and other engines untested."
+}

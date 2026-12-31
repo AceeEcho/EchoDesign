@@ -1,0 +1,23 @@
+{
+  "easing": "Ease out on press and release",
+  "phases": [
+    "Keep secondary and tertiary actions in place",
+    "Compress the primary by roughly 6%",
+    "Restore the primary with Trial started"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:03.867–00:08.400",
+    "frames": [
+      116,
+      251
+    ],
+    "observations": "At f144 the action stack is dark, outlined and underlined. The primary is centered about 39% down the card. Its width falls from about 186 px at f156 to 175 px by f161, holds through f166, then returns to 183 px by f169. Green Trial started appears at f170. The two lower actions stay put."
+  },
+  "durationMs": 167,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

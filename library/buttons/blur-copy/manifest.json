@@ -1,0 +1,39 @@
+{
+  "id": "blur-copy",
+  "title": "Blur copy",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 14,
+  "kind": "variant",
+  "parent": "copy-roll",
+  "status": "refine",
+  "description": "Blur overlapping outlines as a copy icon turns into a check.",
+  "tags": [
+    "buttons",
+    "blur",
+    "copy",
+    "crossfade",
+    "confirmation"
+  ],
+  "techniques": [
+    "crossfade",
+    "blur",
+    "confirmation"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:25.333–00:27.567"
+    }
+  ],
+  "duration": 240,
+  "color": "#29ab76",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Copy → local confirmation → cleared buffer. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2344 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. Two layers trade opacity with the labeled 2 px maximum blur. The buffer is local. Compared with saved timing notes only. Physical touch and other engines untested."
+}

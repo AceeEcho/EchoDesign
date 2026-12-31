@@ -1,0 +1,42 @@
+{
+  "duration": 230,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "empty boxes",
+    "touch on suggestion",
+    "six digits",
+    "suggestion fades"
+  ],
+  "reference": {
+    "interval": "00:18.067–00:18.933",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 545,
+        "time": "00:18.167",
+        "observed": "empty boxes"
+      },
+      {
+        "frame": 547,
+        "time": "00:18.233",
+        "observed": "touch on suggestion"
+      },
+      {
+        "frame": 549,
+        "time": "00:18.300",
+        "observed": "six digits"
+      },
+      {
+        "frame": 554,
+        "time": "00:18.467",
+        "observed": "suggestion fades"
+      }
+    ]
+  },
+  "trigger": "Choose the fixed example or enter digits individually using the keypad or physical number keys",
+  "reducedMotion": "Apply state immediately."
+}

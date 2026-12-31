@@ -1,0 +1,42 @@
+{
+  "duration": 420,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "fourth row",
+    "between rows",
+    "sixth row",
+    "middle fades"
+  ],
+  "reference": {
+    "interval": "00:07.933–00:09.433",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 241,
+        "time": "00:08.033",
+        "observed": "fourth row"
+      },
+      {
+        "frame": 243,
+        "time": "00:08.100",
+        "observed": "between rows"
+      },
+      {
+        "frame": 247,
+        "time": "00:08.233",
+        "observed": "sixth row"
+      },
+      {
+        "frame": 254,
+        "time": "00:08.467",
+        "observed": "middle fades"
+      }
+    ]
+  },
+  "trigger": "Move upgrade last",
+  "reducedMotion": "Apply state immediately."
+}

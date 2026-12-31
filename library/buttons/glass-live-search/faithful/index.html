@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live Search</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;place-items:center;overflow:hidden;background:#101115;color:#f7fbff;
+ font:500 clamp(14px,5.1vw,20px)/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;min-width:0}
+button{border-radius:999px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px #101115}
+[hidden]{display:none!important}
+svg{width:1.22em;height:1.22em;flex:none;pointer-events:none}
+main{position:relative;width:min(88vw,376px);height:clamp(54px,19vw,82px);border-radius:999px;
+ transition:width calc(var(--t)*.69) cubic-bezier(.25,.8,.28,1)}
+.layer{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;align-items:center;justify-content:center;gap:.55em;white-space:nowrap}
+.skin{pointer-events:none;overflow:visible;filter:drop-shadow(0 9px 3px #0009) drop-shadow(0 2px 1px #000)}
+.glass{background:linear-gradient(175deg,#333740,#171c23 70%,#0d1217);box-shadow:inset 0 1px 1px #ffffff70,inset 0 0 0 2px #c4ddff21,0 3px 2px #000a,0 9px 14px #0005;border-radius:999px}
+.hint{position:absolute;bottom:calc(100% + .9em);left:50%;translate:-50%;font-size:.78em;color:var(--light);white-space:nowrap;letter-spacing:.035em;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main.done{width:min(79vw,214px)}
+#result{font-weight:600;z-index:3;display:none}
+.done #result{display:flex}
+.done .control{display:none}
+.done #wash{animation:flood calc(var(--t)*.46) ease-out both}
+.done #result svg{stroke-dasharray:26;animation:tick calc(var(--t)*.29) calc(var(--t)*.28) ease-out both}
+.done #result span{animation:reveal calc(var(--t)*.42) calc(var(--t)*.49) ease-out both}
+@keyframes flood{from{transform:translateX(110%);filter:blur(6px)}to{transform:translateX(0);filter:blur(0)}}
+@keyframes tick{from{stroke-dashoffset:26}to{stroke-dashoffset:0}}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0);filter:blur(4px)}to{clip-path:inset(0);filter:blur(0)}}
+.beads{position:absolute;right:0;top:0;pointer-events:none}
+.beads i{position:absolute;width:.6em;aspect-ratio:1;border-radius:50%;opacity:0;
+ background:radial-gradient(circle at 31% 24%,white 8%,transparent 23%),radial-gradient(closest-side,#0009,var(--ink) 70%,var(--light));
+ animation:float calc(var(--t)*2.6) calc(var(--t)*.65) ease-out}
+.beads i:nth-child(2){margin:.52em 0 0 -.62em;width:.37em;animation-delay:calc(var(--t)*.8)}
+.beads i:nth-child(3){margin:.68em 0 0 .4em;width:.3em;animation-delay:calc(var(--t)*.88)}
+@keyframes float{0%{opacity:0;transform:scale(.1)}22%,64%{opacity:1;transform:translateY(-1.55em)}100%{opacity:0;transform:translateY(-2em) scale(.55)}}
+.chip{position:absolute;display:none;left:50%;bottom:calc(100% + 1.45em);translate:-50%;height:3.2em;padding:0 1.55em;overflow:hidden;font-size:.8em;white-space:nowrap;pointer-events:none}
+.chip:before{content:"";width:.62em;height:.62em;background:radial-gradient(circle at 32% 23%,white 7%,var(--accent) 40%,var(--light));border-radius:50%;margin-right:.6em}
+.chip:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,#fff4,transparent 65%);animation:glint calc(var(--t)*.24) calc(var(--t)*.35) both}
+@keyframes glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes lift{from{opacity:0;transform:translateY(3.5em) scale(.83)}70%{opacity:1;transform:translateY(-.25em)}to{transform:none}}
+main:not(.active):not(.done){width:clamp(54px,19vw,82px)}
+.control{padding:0 4%;gap:0!important}
+.control button{width:44px;height:44px;flex:none}
+input{width:100%;height:max(44px,55%);caret-color:var(--light);border-radius:6px}
+input:focus-visible{outline:2px solid var(--light);outline-offset:2px;box-shadow:none}
+#clear{color:#c6d1dd}
+#clear svg{background:#ffffff12;border-radius:50%;padding:3px}
+.chip{left:min(71%,100% - 4.8em);padding:0 1.1em;height:2.7em}
+.chip:not(:empty){display:flex;animation:lift calc(var(--t)*.58) both}
+.done .chip:not(:empty){opacity:0;animation:merge calc(var(--t)*.35) both}
+@keyframes merge{from{opacity:1}to{transform:translateY(3.4em) scale(.68);opacity:0}}
+.done #wash{animation-delay:calc(var(--t)*.24)}
+.done #result svg{animation-delay:calc(var(--t)*.44)}
+.done #result span{animation-delay:calc(var(--t)*.62)}
+@media(max-width:200px){.control button{width:32px}}
+@media(max-height:245px){main{top:7vh}.chip{bottom:calc(100% + .94em)}}
+@media(max-width:210px){body{font-size:12px}main{width:92vw;height:46px}}
+@media(max-width:175px){body{font-size:10px}main{scale:.8;width:118vw}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+ <svg class="skin layer" aria-hidden="true">
+  <defs>
+   <linearGradient id="smoke" x2="0" y2="1">
+    <stop stop-color="#2c3038"/><stop offset=".22" stop-color="#1a1e24"/>
+    <stop offset=".59" stop-color="#0a0f12"/><stop offset=".88" stop-color="#100f15"/><stop offset="1" stop-color="#24232d"/>
+   </linearGradient>
+   <linearGradient id="rim" x2="0" y2="1">
+    <stop stop-color="white" stop-opacity=".34"/><stop offset=".4" stop-color="#c5d8ff" stop-opacity=".12"/>
+    <stop offset=".86" stop-color="white" stop-opacity=".08"/><stop offset="1" stop-color="white" stop-opacity=".26"/>
+   </linearGradient>
+   <linearGradient id="tint" x2="1" y2=".35">
+    <stop stop-color="var(--ink)"/><stop offset=".53" stop-color="var(--shade)"/><stop offset="1" stop-color="var(--ink)"/>
+   </linearGradient>
+   <radialGradient id="halo"><stop stop-color="var(--accent)" stop-opacity=".40"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+   <clipPath id="mask"><path id="outline"/></clipPath>
+  </defs>
+  <g clip-path="url(#mask)">
+   <rect x="-10%" y="-50%" width="120%" height="200%" fill="url(#smoke)"/>
+
+   <rect id="wash" visibility="hidden" x="0" y="-50%" width="100%" height="200%" fill="url(#tint)"/>
+   <ellipse id="shine" rx="19%" ry="86%" fill="url(#halo)" opacity="0"/>
+   <use href="#outline" fill="none" stroke="#d1e2ff" stroke-opacity=".07" stroke-width="7"/>
+  </g>
+  <use href="#outline" fill="none" stroke="url(#rim)" stroke-width="1.6"/>
+ </svg>
+ <div role="search" class="control row layer">
+  <button id="search" aria-label="Open search" class="row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0"/></svg></button>
+  <input aria-label="Search samples" enterkeyhint="search" hidden>
+  <button id="clear" type="button" aria-label="Clear search" class="row" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ </div>
+ <div class="chip glass row" aria-live="polite"></div>
+ <button id="result" class="layer row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 13l6 6L22 5"/></svg><span></span><div class="beads" aria-hidden="true"><i></i><i></i><i></i></div></button>
+ <span role="status" class="sr"></span>
+</main>
+<script>
+const $=selector=>document.querySelector(selector)
+const pod=$('main'), announce=$('[role=status]')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n))
+const accent='#008f7c', duration=420
+pod.style.setProperty('--accent',accent)
+pod.style.setProperty('--t',duration+'ms')
+pod.style.setProperty('--light','color-mix(in srgb,'+accent+' 48%,white)')
+// Keep the white labels legible even with pale custom accents.
+const [red,green,blue]=accent.slice(1).match(/../g).map(pair=>parseInt(pair,16))
+const peak=Math.hypot(.46*red,.85*green,.27*blue)
+const strength=Math.min(.86,110/Math.max(1,peak))
+const tint=scale=>'color-mix(in srgb,'+accent+' '+(strength*scale*100)+'%,#080d19)'
+pod.style.setProperty('--ink',tint(.84))
+pod.style.setProperty('--shade',tint(1))
+
+// Trace the top and bottom separately so a moving pressure point can lift either rim.
+let pressure=.5, rise=0, spread=.14, lower=0
+function shape(){
+ const w=pod.clientWidth,h=pod.clientHeight,r=h/2-1
+ // Taper the moving crest before the end caps so the rim stays continuous.
+ const edge=(x,amount)=>clamp(Math.min(x-r-1,w-r-1-x)/(w*.065))*amount*Math.exp(-Math.pow((x/w-pressure)/spread,4))
+ let d='M1 '+h/2+'A'+r+' '+r+' 0 0 1 '+(r+1)+' 1'
+ for(let x=r+1;x<w-r-1;x+=3)d+='L'+x+' '+(1-edge(x,rise))
+ d+='L'+(w-r-1)+' 1a'+r+' '+r+' 0 0 1 0 '+(2*r)
+ for(let x=w-r-1;x>r+1;x-=3)d+='L'+x+' '+(h-1+edge(x,lower))
+ $('#outline').setAttribute('d',d+'L'+(r+1)+' '+(h-1)+'A'+r+' '+r+' 0 0 1 1 '+h/2+'Z')
+ $('#shine').setAttribute('cx',w*pressure)
+ $('#shine').setAttribute('cy',h/2-rise*.6)
+}
+function bow(x,up,down=up,width=.14,light=0){
+ pressure=x
+ rise=reduce.matches?0:up
+ lower=reduce.matches?0:down
+ spread=width
+ $('#shine').setAttribute('opacity',light)
+ shape()
+}
+new ResizeObserver(shape).observe(pod)
+shape()
+let frame
+function stopEffect(){cancelAnimationFrame(frame)}
+function effect(ms,paint){
+ stopEffect()
+ if(reduce.matches){paint(1);return}
+ const start=performance.now()
+ function step(now){
+  const t=clamp((now-start)/ms)
+  paint(t)
+  if(t<1)frame=requestAnimationFrame(step)
+ }
+ step(start)
+}
+const result=$('#result')
+function confirmLocal(label,reset){
+ stopEffect()
+ bow(.5,0)
+ result.querySelector('span').textContent=label
+ result.setAttribute('aria-label',label+'. '+reset)
+ announce.textContent=label
+ const focused=pod.contains(document.activeElement)
+ pod.classList.add('done')
+ $('#wash').setAttribute('visibility','visible')
+ if(focused)result.focus({preventScroll:true})
+}
+function restore(target){
+ pod.classList.remove('done')
+ $('#wash').setAttribute('visibility','hidden')
+ announce.textContent=''
+ target.focus({preventScroll:true})
+}
+const input=$('input'),lens=$('#search'),clear=$('#clear'),chip=$('.chip')
+const records=['Liquid glass lens','Liquid glass icons','Liquid glass card','Smoked glass','Solar','Lunar']
+function count(){
+ const query=input.value.trim().toLowerCase()
+ return query?records.filter(name=>name.toLowerCase().includes(query)).length:0
+}
+function update(){
+ const n=count()
+ clear.hidden=!input.value
+ const show=!!input.value.trim()
+ if(!chip.textContent&&show)effect(duration*.53,t=>bow(.7,Math.sin(Math.PI*t)*19,0,.18,.38))
+ chip.textContent=show?n+(n===1?' match':' matches'):''
+ if(!show){stopEffect();bow(.5,0)}
+}
+function edit(){
+ input.hidden=false
+ pod.classList.add('active')
+ lens.setAttribute('aria-label','Submit search')
+ update()
+ input.focus()
+}
+lens.onclick=()=>{
+ if(!input.value.trim()){edit();return}
+ pod.classList.remove('active')
+ confirmLocal(count()+' found','Edit search')
+ effect(duration*.39,t=>bow(.7,Math.sin(Math.PI*t)*23,0,.2,1-t))
+}
+clear.onclick=()=>{input.value='';update();input.focus()}
+input.oninput=update
+$('.control').onkeydown=e=>{
+ if(e.key==='Enter'&&e.target===input&&!e.isComposing){e.preventDefault();lens.click()}
+ if(e.key==='Escape'){
+  input.value=''
+  update()
+  input.hidden=true
+  pod.classList.remove('active')
+  lens.setAttribute('aria-label','Open search')
+  lens.focus()
+ }
+}
+result.onclick=()=>{restore(lens);edit()}
+</script>
+</body>
+</html>

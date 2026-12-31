@@ -1,0 +1,88 @@
+{
+  "duration": 267,
+  "easing": "cubic-bezier(.40,.50,.64,1)",
+  "phases": [
+    "Select a destination and announce only that page.",
+    "Glide the glowing square between icons and show the title of the nearest row.",
+    "Settle on the chosen icon."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:04.433–00:05.533",
+    "measure": "nearest row to highlight, Home = 0",
+    "estimatedSamples": [
+      {
+        "frame": 137,
+        "time": "00:04.567",
+        "value": 0
+      },
+      {
+        "frame": 139,
+        "time": "00:04.633",
+        "value": 1
+      },
+      {
+        "frame": 141,
+        "time": "00:04.700",
+        "value": 2
+      },
+      {
+        "frame": 145,
+        "time": "00:04.833",
+        "value": 3
+      }
+    ],
+    "selection": {
+      "change": "Home to Inbox",
+      "frames": [
+        137,
+        141,
+        145
+      ]
+    }
+  },
+  "selectionEasing": "cubic-bezier(.40,.50,.64,1)",
+  "selectionDuration": 267,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "continuous row index",
+    "frames": [
+      137,
+      139,
+      141,
+      145
+    ],
+    "values": [
+      0,
+      0.999,
+      2.005,
+      3
+    ],
+    "selection": {
+      "measure": "fraction of marker travel",
+      "frames": [
+        137,
+        141,
+        145
+      ],
+      "values": [
+        0,
+        0.668,
+        1
+      ]
+    }
+  }
+}

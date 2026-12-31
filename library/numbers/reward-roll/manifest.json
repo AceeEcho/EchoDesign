@@ -1,0 +1,39 @@
+{
+  "id": "reward-roll",
+  "title": "Reward roll",
+  "category": "Numbers",
+  "added": "2026-12-31",
+  "order": 19,
+  "kind": "variant",
+  "parent": "number-push-up",
+  "status": "refine",
+  "description": "Roll the reward multiplier vertically as the slider crosses each stop.",
+  "tags": [
+    "numbers",
+    "reward",
+    "roll",
+    "slider",
+    "digit roll",
+    "clipping"
+  ],
+  "techniques": [
+    "slider",
+    "digit roll",
+    "clipping"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:34.600–00:36.067"
+    }
+  ],
+  "duration": 100,
+  "color": "#db303b",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Dragged 1 → 5 → 3, stepped to 2, checked Home and End limits and canceled an emulated touch drag at 5. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 1577 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The 42 px steps use estimated 100 ms travel. A direct End jump exercises a longer path than the recorded single steps. Compared with saved timing notes only. Physical touch and other engines untested."
+}

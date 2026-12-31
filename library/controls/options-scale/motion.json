@@ -1,0 +1,10 @@
+{
+  "easing": "Estimated ease-out with 140 ms entry and 70 ms exit.",
+  "durationMs": 140,
+  "phases": [
+    "Fade in while scaling .95 to 1",
+    "Reverse on dismissal"
+  ],
+  "sourceWindow": "00:02.033–00:03.767",
+  "samples": "Pointer hits the chevron at 2.30 s. Rows are translucent at 2.33, almost solid at 2.40 and stable by 2.47. An outside press at 3.00 clears them by 3.07. The label specifies scale .95 and opacity 0."
+}

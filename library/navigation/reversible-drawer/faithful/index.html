@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interruptible drawer</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+section{padding:0;overflow:hidden}
+.top{height:8.6em;display:flex;align-items:center;padding:1em;gap:1em;background:#eef1f4;position:relative}
+.image{width:28%;height:100%;flex:none;border-radius:.18em;display:grid;place-items:center;font-size:3em;background:#ffebba}
+.copy{max-width:49%;display:grid;gap:.45em}
+nav{position:absolute;inset:0 auto 0 0;width:40%;background:var(--accent);color:var(--on);display:grid;transform:translateX(-100%);transition:transform var(--d) cubic-bezier(.23,.66,.35,1)}
+nav button{min-height:0;padding:.25em .9em;text-align:left;background:none;border-radius:0}
+nav button:focus-visible,.toggle:focus-visible{outline-offset:-4px;outline-color:var(--on)}
+.toggle{position:absolute;right:.75em;top:.75em;width:3em;height:3em;padding:0;background:var(--accent);color:var(--on);border-radius:.8em}
+i{display:block;width:42%;height:2px;margin:.26em auto;background:currentColor;transition:transform var(--d)}
+.open nav{transform:translateX(0)}
+.open i:first-child{transform:translateY(calc(.13em + 1px)) rotate(45deg)}
+.open i+i{transform:translateY(calc(-.13em - 1px)) rotate(-45deg)}
+svg{width:100%;height:auto}
+main{font-size:min(1em,calc((100dvh - 16px)/13.6))}
+</style>
+</head>
+<body>
+<main><section><div class="top"><div class="image">🥐</div><div class="copy"><h2>Croissant</h2><small>All butter, baked at 7 this morning. Two left today.</small></div><nav inert><button>Menu</button><button>Basket</button><button>Visit us</button></nav><button class="toggle" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></div><svg viewBox="0 0 300 44" aria-label="Drawer position history"><path fill="none" stroke="var(--blue)" stroke-width="2.5"/><circle r="3.8" fill="var(--blue)" stroke="white"/></svg></section></main>
+<script>
+const accent='#1b1a24',duration=520
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const toggle=$('.toggle'),nav=$('nav')
+let open=false,frame,last,until=0
+const plot=[[7,38]]
+function trace(now){
+ const x=plot.at(-1)[0]+(reduced.matches?10:Math.min(12,Math.max(0,now-last)*90/duration))
+ last=now
+ const bounds=nav.getBoundingClientRect()
+ const y=38-30*(bounds.right-$('.top').getBoundingClientRect().left)/bounds.width
+ plot.push([x,y])
+ if(x>293)for(const point of plot)point[0]-=x-293
+ while(plot.length>1&&plot[1][0]<0)plot.shift()
+ $('path').setAttribute('d','M'+plot.join(' L'))
+ $('circle').setAttribute('cx',plot.at(-1)[0])
+ $('circle').setAttribute('cy',y)
+ if(now<until&&!reduced.matches)frame=requestAnimationFrame(trace)
+}
+function show(value){
+ open=value
+ nav.inert=!value
+ toggle.setAttribute('aria-expanded',value)
+ $('.top').classList.toggle('open',value)
+ cancelAnimationFrame(frame)
+ last=performance.now()
+ until=last+(time()?time()+40:0)
+ trace(last)
+}
+toggle.onclick=()=>show(!open)
+document.onkeydown=e=>{if(e.key==='Escape'&&open){show(false);toggle.focus()}}
+all('nav button').forEach((b,i)=>b.onclick=()=>{
+ $('.image').textContent=['🥐','🛍️','☕'][i]
+ $('h2').textContent=['Croissant','Basket','Visit us'][i]
+ $('small').textContent=['All butter, baked at 7 this morning. Two left today.','Your basket is empty.','Open daily from 7 am.'][i]
+ show(false)
+ toggle.focus()
+})
+last=performance.now()
+trace(last)
+</script>
+</body>
+</html>

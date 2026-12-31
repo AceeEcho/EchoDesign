@@ -1,0 +1,23 @@
+{
+  "easing": "Ease out on press and release",
+  "phases": [
+    "Display the full sum before activation",
+    "Compress the checkout control",
+    "Restore width with Order placed and preserve all amounts"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:08.500–00:13.233",
+    "frames": [
+      255,
+      396
+    ],
+    "observations": "At f276–303 the right column shows $54.99, $12.00, $8.71 and $75.70. The same total is on the dark button at about 83% of card height. Its width falls from about 187 px at f309 to 176 px at f313–315, grows at f317–318, and is full and green at f319. The rows persist."
+  },
+  "durationMs": 167,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

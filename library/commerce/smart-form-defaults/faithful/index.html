@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart order defaults</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111217;color:#15171b;font:15px/1.25 Arial,sans-serif;padding:8px}
+main{width:min(420px,100%);min-width:0;position:relative;min-height:270px;background:#fffcfd;border-radius:18px;padding:22px;box-shadow:0 9px 25px #0003}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:-.04em}
+h2{font-size:15px}
+small{display:block;font-size:13px;color:#515159}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #888993;background:transparent;border-radius:8px;min-height:44px;padding:0 11px}
+input,select{width:100%}
+input::placeholder{color:#61616b}
+button,select,label:has(input[type=radio]){cursor:pointer;touch-action:manipulation}
+button{font-weight:600;transition:transform calc(var(--time)*.5) ease-out}
+button:enabled:active{transform:scale(.94)}
+button:disabled{cursor:default}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid #1950bc;outline-offset:2px}
+.primary{width:100%;border:0;background:#15171b;color:white}
+.primary[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden;padding:0;white-space:nowrap}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:375px),(max-height:290px){
+ body{font-size:14px}
+ main{min-height:204px;padding:12px;border-radius:14px}
+ h1{font-size:18px}
+ small{font-size:12px}
+ button,input,select{min-height:38px;padding:0 8px}
+}
+@media(max-height:225px){body{padding:4px}main{padding:9px;min-height:192px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+main{display:grid;gap:8px;font-size:14px}
+label{font-weight:bold}
+.stepper{display:flex;align-items:center;border-radius:30px;border:1px solid #aaaab0}
+.stepper button{border:0;min-width:44px;border-radius:50%;font-size:18px}
+.stepper button:disabled{color:#71717a}
+output{min-width:25px;text-align:center;font-weight:bold}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0}
+.plans label{position:relative;border:1px solid #898994;border-radius:9px;padding:10px}
+label:has(:checked){background:#fdf0e7;border-color:#bb5916;box-shadow:inset 0 0 0 1px #bb5916}
+small{font-weight:400}
+span{position:absolute;right:5px;top:-9px;border-radius:10px;background:#aa490c;color:white;font-size:10px;padding:2px 6px}
+@media(max-height:290px),(max-width:375px){main{gap:4px;padding:9px}select,.stepper button,.primary{min-height:36px}.plans label{padding:6px 8px}.plans{margin:4px 0 1px}}
+@media(max-height:225px){main{gap:2px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<main aria-label="Smart order defaults">
+<label for="country">Country</label>
+<select id="country">
+  <option>Australia</option><option selected>Canada</option>
+  <option>United Kingdom</option><option>United States</option>
+</select>
+<div class="row">
+  <b>Quantity</b>
+  <div class="stepper">
+    <button aria-label="Decrease quantity" disabled>−</button>
+    <output aria-label="Quantity">1</output>
+    <button aria-label="Increase quantity">+</button>
+  </div>
+</div>
+<div class="plans" role="radiogroup" aria-label="Plan">
+  <label><input class="sr" type="radio" name="plan" value="Monthly" checked>Monthly<small>Save 10%</small><span>Recommended</span></label>
+  <label><input class="sr" type="radio" name="plan" value="One-time">One-time<small>Full price</small></label>
+</div>
+<button class="primary" aria-live="polite">Continue</button>
+</main>
+<script>
+const accent='#178258',duration=167
+const $=s=>document.querySelector(s)
+const root=document.documentElement.style
+const channel=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>channel(parseInt(hex,16)/255))
+const light=.2126*r+.7152*g+.0722*b
+root.setProperty('--ink',light>.179?'#000':'#fff')
+root.setProperty('--accent',accent)
+root.setProperty('--mark',light<.17?accent:'color-mix(in srgb,'+accent+' 42%,black)')
+root.setProperty('--time',duration+'ms')
+
+function confirmation(button,done){
+  const initial=button.textContent
+  const set=active=>{
+    button.setAttribute('aria-pressed',String(active))
+    button.textContent=active?'✓ '+done:initial
+    button.title=active?'Activate to undo':''
+  }
+  button.onclick=()=>set(button.getAttribute('aria-pressed')!=='true')
+  set(false)
+  return set
+}
+const apply=confirmation($('.primary'),'Added to cart')
+const [minus,plus]=document.querySelectorAll('.stepper button')
+let quantity=1
+function change(step){
+  quantity=Math.max(1,Math.min(99,quantity+step))
+  $('output').value=quantity
+  minus.disabled=quantity===1
+  plus.disabled=quantity===99
+  apply(false)
+}
+minus.onclick=()=>change(-1)
+plus.onclick=()=>change(1)
+$('main').onchange=()=>apply(false)
+</script>
+</body>
+</html>

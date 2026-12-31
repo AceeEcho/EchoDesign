@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Delivery path</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 6.15dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .switch,
+    footer button {
+      background: #22242e;
+      color: #fff;
+      border: 1px solid #606371;
+      font-size: max(0.85em, 13px);
+      min-height: 2.5em;
+      padding: 0.45em 1.15em;
+      border-radius: 2em;
+      transition: background var(--t) ease-out;
+    }
+    .switch[aria-pressed='true'],
+    footer button:active {
+      background: var(--a);
+      color: var(--ink);
+    }
+    section {
+      padding: 1.05em 0.52em 1.6em;
+    }
+    h1,
+    p {
+      margin-left: 0.5em;
+    }
+    p {
+      margin-top: 0.22em;
+      color: #56565a;
+      font-size: 0.94em;
+    }
+    div {
+      position: relative;
+      display: flex;
+      margin-top: 1.55em;
+    }
+    aside {
+      position: absolute;
+      top: 0.92em;
+      left: 12.5%;
+      width: 75%;
+      height: 0.33em;
+      background: #ceced6;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path var(--t) linear(0, 0.667 50%, 1);
+    }
+    i {
+      display: block;
+      height: 100%;
+      background: var(--a);
+      transition: width var(--t) var(--ease);
+    }
+    .on aside {
+      clip-path: inset(0);
+    }
+    section button {
+      width: 25%;
+      display: grid;
+      justify-items: center;
+      gap: 0.48em;
+      background: none;
+      border: 0;
+      padding: 0;
+      font-weight: 400;
+      position: relative;
+      font-size: 0.83em;
+    }
+    span {
+      width: 2.6em;
+      height: 2.6em;
+      border: 1px solid #b0b1ba;
+      color: #60616b;
+      border-radius: 50%;
+      background: white;
+      display: grid;
+      place-items: center;
+      transition: background var(--t) var(--ease);
+    }
+    svg {
+      width: 1.24em;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+    }
+    .done span {
+      background: var(--a);
+      border-color: var(--text);
+      color: var(--ink);
+    }
+    button[aria-current] {
+      font-weight: bold;
+    }
+
+    @media (max-width: 230px) {
+      section button {
+        font-size: 0.78em;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Delivery path">
+    <section>
+      <h1>Order #4821</h1>
+      <p>Arriving Thursday</p>
+      <div>
+        <aside><i></i></aside>
+        <button>
+          <span></span>
+          Ordered
+        </button>
+        <button>
+          <span></span>
+          Packed
+        </button>
+        <button>
+          <span></span>
+          Shipped
+        </button>
+        <button>
+          <span></span>
+          Delivered
+        </button>
+      </div>
+    </section>
+    <button class="switch" aria-pressed="false">Connect steps</button>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const accent = '#385ed4'
+    const duration = 267
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+    const change = $('.switch')
+    change.onclick = () => {
+      const on = $('main').classList.toggle('on')
+      change.setAttribute('aria-pressed', on)
+      change.textContent = on ? 'Separate steps' : 'Connect steps'
+    }
+    const stages = [...document.querySelectorAll('section button')]
+    function select(index) {
+      $('i').style.width = (index * 100) / 3 + '%'
+      $('p').textContent = index === 3 ? 'Delivered Thursday' : 'Arriving Thursday'
+      stages.forEach((b, i) => {
+        b.classList.toggle('done', i <= index)
+        if (i === index) b.setAttribute('aria-current', 'step')
+        else b.removeAttribute('aria-current')
+        const path =
+          i < index || index === 3
+            ? 'M4 12L10 18L20 6'
+            : i === 2
+              ? 'M2 15V5H15V15H2M15 8H19L22 12V16H15M8 17A2 2 0 1 1 4 17A2 2 0 1 1 8 17M21 17A2 2 0 1 1 17 17A2 2 0 1 1 21 17'
+              : 'M2 7L12 2L22 7V17L12 22L2 17ZM2 7L12 12L22 7M12 12V22'
+        b.querySelector('span').innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>'
+      })
+    }
+    stages.forEach((b, i) => (b.onclick = () => select(i)))
+    select(2)
+  </script>
+</html>

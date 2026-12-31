@@ -1,0 +1,74 @@
+{
+  "duration": 1167,
+  "easing": "Smoothstep, p = t²(3 − 2t).",
+  "phases": [
+    "Keep the icon and accessible name present in every button.",
+    "Trade width between old and new buttons while crossfading their dark fills.",
+    "Reveal the full incoming label and hold the enlarged button."
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "intervalSeconds": [
+      0,
+      7
+    ],
+    "row": 4,
+    "columns": [
+      "frame",
+      "leftX",
+      "rightX"
+    ],
+    "samples": [
+      [
+        0,
+        156,
+        339
+      ],
+      [
+        8,
+        337,
+        434
+      ],
+      [
+        16,
+        306,
+        435
+      ],
+      [
+        18,
+        298,
+        435
+      ],
+      [
+        26,
+        268,
+        435
+      ],
+      [
+        35,
+        252,
+        435
+      ],
+      [
+        78,
+        348,
+        531
+      ],
+      [
+        125,
+        442,
+        626
+      ],
+      [
+        202,
+        156,
+        340
+      ]
+    ],
+    "precision": "Approximate source observations. Duration and easing are fitted per action."
+  }
+}

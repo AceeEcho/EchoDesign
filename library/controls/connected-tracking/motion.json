@@ -1,0 +1,42 @@
+{
+  "duration": 267,
+  "easing": "Estimated two-stage linear reveal, reaching two thirds at half time.",
+  "phases": [
+    "isolated nodes",
+    "short stroke",
+    "reaches truck",
+    "gray tail"
+  ],
+  "reference": {
+    "interval": "00:18.933–00:20.333",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 571,
+        "time": "00:19.033",
+        "observed": "isolated nodes"
+      },
+      {
+        "frame": 573,
+        "time": "00:19.100",
+        "observed": "short stroke"
+      },
+      {
+        "frame": 575,
+        "time": "00:19.167",
+        "observed": "reaches truck"
+      },
+      {
+        "frame": 579,
+        "time": "00:19.300",
+        "observed": "gray tail"
+      }
+    ]
+  },
+  "trigger": "Connect steps",
+  "reducedMotion": "Apply state immediately."
+}

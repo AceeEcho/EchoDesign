@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared card spotlight</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+section{background:#14141e;padding:.8em;display:flex;gap:.55em}
+button{isolation:isolate;position:relative;flex:1;min-width:0;background:#1d1e29;color:white;border-radius:.8em;box-shadow:inset 0 0 0 1px #ffffff20;text-align:left;display:flex;flex-direction:column;gap:.4em;padding:1em;height:11.6em;justify-content:center}
+span{font-size:1.75em;margin-bottom:.32em}
+small{color:#e4e4ec}
+button:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity var(--d);background:radial-gradient(circle 7.5em at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--accent) 40%,transparent),transparent),radial-gradient(circle 7.5em at var(--x,50%) var(--y,50%),var(--accent),transparent) border-box;border:1px solid transparent;background-clip:padding-box,border-box}
+button:after{content:"";position:absolute;inset:1px;z-index:-1;border-radius:inherit;background:#141421a6}
+.lit button:before,button:focus-visible:before{opacity:1}
+button[aria-pressed=true] span:after{content:'✓';position:absolute;right:.55em;top:.65em;font-size:.75em}
+@media(max-width:380px){button{padding:.55em}section{gap:.35em}}
+@media(prefers-reduced-motion:reduce){button:before{background-position:center;--x:50%!important;--y:50%!important}.lit button:not(:hover):before{opacity:0}}
+main{font-size:min(1em,calc((100dvh - 16px)/13.2))}
+</style>
+</head>
+<body>
+<main><section><button aria-pressed="false"><span>🛍️</span><strong>Pickup</strong><small>Ready in six minutes</small></button><button aria-pressed="false"><span>🛵</span><strong>Delivery</strong><small>Free over fifteen dollars</small></button><button aria-pressed="false"><span>🎁</span><strong>Rewards</strong><small>Every tenth coffee is free</small></button></section></main>
+<script>
+const accent='#596aff',duration=160
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const group=$('section'),cards=all('button')
+function light(x,y){
+ for(const b of cards){
+ const r=b.getBoundingClientRect()
+ b.style.setProperty('--x',x-r.left+'px')
+ b.style.setProperty('--y',y-r.top+'px')
+ }
+ group.classList.add('lit')
+}
+group.onpointermove=group.onpointerdown=e=>light(e.clientX,e.clientY)
+group.onpointerleave=group.onpointercancel=group.onfocusout=()=>group.classList.remove('lit')
+cards.forEach(b=>{
+ b.onfocus=()=>{if(b.matches(':focus-visible')){const r=b.getBoundingClientRect();light(r.left+r.width/2,r.top+r.height/2)}}
+ b.onclick=()=>{const chosen=b.getAttribute('aria-pressed')!=='true';cards.forEach(t=>t.setAttribute('aria-pressed',t===b&&chosen))}
+})
+</script>
+</body>
+</html>

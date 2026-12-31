@@ -1,0 +1,40 @@
+{
+  "id": "overlay-drawer",
+  "title": "Overlay drawer",
+  "workspace": true,
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 10,
+  "kind": "study",
+  "status": "refine",
+  "description": "Open the menu over a dimmed page. Choose Projects, then tap the shaded edge to see the page.",
+  "tags": [
+    "side navigation",
+    "sidebar",
+    "menu",
+    "Instagram",
+    "overlay",
+    "scrim",
+    "sliding drawer"
+  ],
+  "techniques": [
+    "overlay",
+    "scrim",
+    "sliding drawer"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Df5TYQDoAQ3/",
+      "creator": "@aletmp.design",
+      "time": "00:00.700–00:01.833"
+    }
+  ],
+  "duration": 333,
+  "color": "#8ecff4",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. The sheet covered 73.7% at frame 32 and settled at 74%. Projects stayed selected after closing and reopening. Tapping the shade dismissed the menu. Mouse, keyboard focus, Enter, Space, emulated taps and rapid reversals passed. Selection persisted for 12.6 s standalone. Checked 280 × 228 to 900 × 760 and mobile and desktop gallery views. Reduced motion settled immediately. Compared geometry with saved 30 fps estimates only. No fresh footage comparison or hardware touch test."
+}

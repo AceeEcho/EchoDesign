@@ -1,0 +1,42 @@
+{
+  "duration": 240,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "eight stamps",
+    "ninth translucent",
+    "ninth full",
+    "remaining count visible"
+  ],
+  "reference": {
+    "interval": "00:12.100–00:13.500",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 366,
+        "time": "00:12.200",
+        "observed": "eight stamps"
+      },
+      {
+        "frame": 368,
+        "time": "00:12.267",
+        "observed": "ninth translucent"
+      },
+      {
+        "frame": 370,
+        "time": "00:12.333",
+        "observed": "ninth full"
+      },
+      {
+        "frame": 372,
+        "time": "00:12.400",
+        "observed": "remaining count visible"
+      }
+    ]
+  },
+  "trigger": "Tap a cup or empty spot to set the count through that position",
+  "reducedMotion": "Apply state immediately."
+}

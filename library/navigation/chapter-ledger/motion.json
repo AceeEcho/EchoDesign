@@ -1,0 +1,48 @@
+{
+  "duration": 100,
+  "easing": "Discrete content changes. Short ease-out feedback on the controls.",
+  "phases": [
+    "first title",
+    "second title",
+    "first title on right",
+    "last title",
+    "completed list"
+  ],
+  "reference": {
+    "interval": "00:00.000–00:28.200",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 0,
+        "time": "00:00.000",
+        "observed": "first title"
+      },
+      {
+        "frame": 55,
+        "time": "00:01.833",
+        "observed": "second title"
+      },
+      {
+        "frame": 405,
+        "time": "00:13.500",
+        "observed": "first title on right"
+      },
+      {
+        "frame": 723,
+        "time": "00:24.100",
+        "observed": "last title"
+      },
+      {
+        "frame": 845,
+        "time": "00:28.167",
+        "observed": "completed list"
+      }
+    ]
+  },
+  "trigger": "Use Next and Back to move one chapter at a time",
+  "reducedMotion": "Apply state immediately."
+}

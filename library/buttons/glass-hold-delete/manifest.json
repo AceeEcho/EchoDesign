@@ -1,0 +1,39 @@
+{
+  "id": "glass-hold-delete",
+  "title": "Hold to Delete",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 2,
+  "kind": "variant",
+  "parent": "trace-confirm",
+  "status": "refine",
+  "description": "Hold to advance a crimson edge. Release early to cancel or restore the deleted sample.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "hold",
+    "press and hold",
+    "liquid progress",
+    "edge glow"
+  ],
+  "techniques": [
+    "press and hold",
+    "liquid progress",
+    "edge glow"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:03.867–00:07.500"
+    }
+  ],
+  "duration": 320,
+  "color": "#a10e30",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. A full hold produced Deleted. Early release, moving outside, Escape and touch cancellation left the sample intact. A separate activation restored it. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. The fixed hold threshold is an estimate. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

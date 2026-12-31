@@ -1,0 +1,42 @@
+{
+  "duration": 350,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "ten tools",
+    "secondary tiles move",
+    "large pair",
+    "small icons return"
+  ],
+  "reference": {
+    "interval": "00:16.033–00:17.100",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 484,
+        "time": "00:16.133",
+        "observed": "ten tools"
+      },
+      {
+        "frame": 486,
+        "time": "00:16.200",
+        "observed": "secondary tiles move"
+      },
+      {
+        "frame": 488,
+        "time": "00:16.267",
+        "observed": "large pair"
+      },
+      {
+        "frame": 493,
+        "time": "00:16.433",
+        "observed": "small icons return"
+      }
+    ]
+  },
+  "trigger": "Prioritize tools",
+  "reducedMotion": "Apply state immediately."
+}

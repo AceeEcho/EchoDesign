@@ -1,0 +1,38 @@
+{
+  "id": "elastic-volume",
+  "title": "Elastic Volume",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 5,
+  "kind": "study",
+  "status": "refine",
+  "description": "Set a local level on a blue track that stretches at its limits.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "volume",
+    "range slider",
+    "elastic bounds",
+    "fill"
+  ],
+  "techniques": [
+    "range slider",
+    "elastic bounds",
+    "fill"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:15.033–00:18.633"
+    }
+  ],
+  "duration": 260,
+  "color": "#2767d9",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. The 56% range tracked 0 → 35 → 100. Escape and touch cancellation restored 56. Home, End and arrow keys respected both bounds. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. The fill follows the input directly without the apparent lag in the recording. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Direct line labels</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 5.7dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .switch,
+    footer button {
+      background: #22242e;
+      color: #fff;
+      border: 1px solid #606371;
+      font-size: max(0.85em, 13px);
+      min-height: 2.5em;
+      padding: 0.45em 1.15em;
+      border-radius: 2em;
+      transition: background var(--t) ease-out;
+    }
+    .switch[aria-pressed='true'],
+    footer button:active {
+      background: var(--a);
+      color: var(--ink);
+    }
+    section {
+      position: relative;
+      padding: 0;
+      height: 12.8em;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+    g,
+    section button {
+      color: var(--text);
+    }
+    g:nth-child(2),
+    section button:nth-of-type(2) {
+      color: #15151a;
+    }
+    g:nth-child(3),
+    section button:nth-of-type(3) {
+      color: #64646a;
+    }
+    polyline {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      transition: stroke-width var(--t);
+    }
+    circle {
+      fill: currentColor;
+    }
+    g.active polyline {
+      stroke-width: 4;
+    }
+    section button {
+      position: absolute;
+      left: var(--x);
+      top: 88%;
+      transform: translateY(-50%);
+      background: none;
+      padding: 0 0.22em;
+      border: 0;
+      font-size: 0.84em;
+      transition:
+        top var(--t) var(--ease),
+        left var(--t) var(--ease);
+    }
+    section button:before {
+      content: '';
+      position: absolute;
+      background: currentColor;
+      width: 0.72em;
+      height: 0.72em;
+      left: -0.85em;
+      top: 34%;
+      border-radius: 0.1em;
+      transition: opacity calc(0.55 * var(--t));
+    }
+    .on section button {
+      left: 76%;
+      top: var(--y);
+    }
+    .on section button:before {
+      opacity: 0;
+    }
+    section button[aria-pressed='true'] {
+      text-decoration: underline;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Direct line labels">
+    <section>
+      <svg viewBox="0 0 250 125" aria-label="Web rises above iOS, Android remains third" role="img">
+        <g>
+          <polyline points="12,76 47,64 82,57 117,43 152,33 187,21" />
+          <circle cx="187" cy="21" r="3" />
+        </g>
+        <g>
+          <polyline points="12,51 47,55 82,47 117,52 152,48 187,53" />
+          <circle cx="187" cy="53" r="3" />
+        </g>
+        <g>
+          <polyline points="12,88 47,82 82,85 117,80 152,83 187,86" />
+          <circle cx="187" cy="86" r="3" />
+        </g>
+      </svg>
+      <button style="--x: 6%; --y: 12%" aria-pressed="false">Web</button>
+      <button style="--x: 35%; --y: 30%" aria-pressed="false">iOS</button>
+      <button style="--x: 62%; --y: 49%" aria-pressed="false">Android</button>
+    </section>
+    <button class="switch" aria-pressed="false">Label lines</button>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const query = new URLSearchParams(location.search)
+    const value = query.get('color') || ''
+    const ms = Number(query.get('duration') || 260)
+    const duration = Number.isFinite(ms) ? Math.max(100, Math.min(20000, ms)) : 260
+    const accent = /^[a-f0-9]{6}$/i.test(value) ? '#' + value : '#385ed4'
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+    const change = $('.switch')
+    change.onclick = () => {
+      const on = $('main').classList.toggle('on')
+      change.setAttribute('aria-pressed', on)
+      change.textContent = on ? 'Bottom legend' : 'Label lines'
+    }
+    const names = [...document.querySelectorAll('section button')]
+    const lines = document.querySelectorAll('g')
+    names.forEach(
+      (name, i) =>
+        (name.onclick = () => {
+          const active = name.getAttribute('aria-pressed') === 'false'
+          names.forEach((button, k) => {
+            button.setAttribute('aria-pressed', active && i === k)
+            lines[k].classList.toggle('active', active && i === k)
+          })
+        }),
+    )
+  </script>
+</html>

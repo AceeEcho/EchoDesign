@@ -1,0 +1,33 @@
+{
+  "id": "finish-burst",
+  "title": "Confetti",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 60,
+  "kind": "variant",
+  "parent": "claim-confetti",
+  "status": "refine",
+  "description": "Scatter blue and dark strips around Finish.",
+  "tags": [
+    "confetti spray",
+    "buttons",
+    "confetti"
+  ],
+  "techniques": [
+    "confetti spray"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhkzxZGSnQz/",
+      "creator": "@kawai_design_ig",
+      "time": "00:00.000–00:10.000"
+    }
+  ],
+  "color": "#315bea",
+  "duration": 1650,
+  "validation": "Offline Chrome 159, Faithful and Adaptive. Gallery action, notes, reference payload and custom accent checked. Standalone keyboard at 740×425 and reduced-motion emulated touch at 220×212. Keyboard sequence “Activations 1” then “Activations 2”. Pointer test at 262×146 ended at “Activations 1” after 10.3 s away with no ongoing animations. Adaptive duration bounds and fallback checked. A finite spray replaces the continuous field of strips. Grid poses compared visually. Small source cells limit timing and shape accuracy. No hardware touch test."
+}

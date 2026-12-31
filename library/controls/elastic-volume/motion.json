@@ -1,0 +1,59 @@
+{
+  "sourceWindow": "00:15.033–00:18.633",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "540 × 114 at (360, 478)",
+  "durationMs": 260,
+  "easing": "Direct tracking with a short eased stretch and return at the limits.",
+  "phases": [
+    "The pointer starts on a luminous vertical split.",
+    "Blue retreats with a slight lag, the speaker gains a cross near zero and Muted flashes above.",
+    "The pointer travels beyond both ends.",
+    "The capsule stretches by roughly 5% near maximum before snapping back and shedding blue beads."
+  ],
+  "keyframes": [
+    {
+      "seconds": 15.2,
+      "observation": "56%"
+    },
+    {
+      "seconds": 15.6,
+      "observation": "50%"
+    },
+    {
+      "seconds": 15.8,
+      "observation": "20%"
+    },
+    {
+      "seconds": 16,
+      "observation": "1%"
+    },
+    {
+      "seconds": 16.2,
+      "observation": "0%"
+    },
+    {
+      "seconds": 16.6,
+      "observation": "4%"
+    },
+    {
+      "seconds": 16.8,
+      "observation": "35%"
+    },
+    {
+      "seconds": 17,
+      "observation": "85%"
+    },
+    {
+      "seconds": 17.2,
+      "observation": "100%"
+    },
+    {
+      "seconds": 17.6,
+      "observation": "resting width"
+    }
+  ]
+}

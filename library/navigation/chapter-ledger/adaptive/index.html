@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chapter index</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 4.9dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .switch,
+    footer button {
+      background: #22242e;
+      color: #fff;
+      border: 1px solid #606371;
+      font-size: max(0.85em, 13px);
+      min-height: 2.5em;
+      padding: 0.45em 1.15em;
+      border-radius: 2em;
+      transition: background var(--t) ease-out;
+    }
+    .switch[aria-pressed='true'],
+    footer button:active {
+      background: var(--a);
+      color: var(--ink);
+    }
+    body {
+      font-size: clamp(11px, min(4.4vw, 4.9dvh), 21px);
+    }
+    section {
+      width: 21.5em;
+      padding: 0;
+      background: none;
+      color: white;
+      box-shadow: none;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.35em;
+    }
+    ol {
+      column-count: 2;
+      column-gap: 2.6em;
+      margin: 0.62em 0 0.18em;
+      padding-left: 1.6em;
+      font-size: 0.93em;
+      font-weight: bold;
+    }
+    li {
+      line-height: 1.31;
+      white-space: nowrap;
+    }
+    li span {
+      visibility: hidden;
+    }
+    li.past span,
+    li[aria-current] span {
+      visibility: visible;
+    }
+    li[aria-current] span {
+      color: var(--bright);
+    }
+    footer {
+      display: flex;
+      gap: 0.55em;
+    }
+    main {
+      padding-block: 0.22em;
+    }
+    li[aria-current] {
+      text-decoration: underline;
+      text-underline-offset: 0.12em;
+    }
+    @media (max-width: 245px) {
+      ol {
+        column-gap: 2em;
+        font-size: 0.85em;
+      }
+    }
+    footer button {
+      padding-inline: min(1.15em, 4vw);
+    }
+    footer button:focus-visible {
+      outline-color: white;
+      box-shadow: 0 0 0 1px #111217;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Chapter index">
+    <section>
+      <h1>20 design principles</h1>
+      <ol>
+        <li><span>Aesthetic usability</span></li>
+        <li><span>Law of proximity</span></li>
+        <li><span>Von Restorff</span></li>
+        <li><span>Zeigarnik</span></li>
+        <li><span>Tesler’s law</span></li>
+        <li><span>Law of Prägnanz</span></li>
+        <li><span>Serial position</span></li>
+        <li><span>Disclosure</span></li>
+        <li><span>Common region</span></li>
+        <li><span>Goal-gradient</span></li>
+        <li><span>Law of similarity</span></li>
+        <li><span>Recognition</span></li>
+        <li><span>Pareto principle</span></li>
+        <li><span>Occam’s razor</span></li>
+        <li><span>Parkinson’s law</span></li>
+        <li><span>Connectedness</span></li>
+        <li><span>Active user</span></li>
+        <li><span>Cognitive load</span></li>
+        <li><span>Default</span></li>
+        <li><span>Peak-end rule</span></li>
+      </ol>
+    </section>
+    <footer>
+      <button id="back">Back</button>
+      <button id="next">Next</button>
+      <button id="reset">Reset</button>
+    </footer>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const query = new URLSearchParams(location.search)
+    const value = query.get('color') || ''
+    const ms = Number(query.get('duration') || 100)
+    const duration = Number.isFinite(ms) ? Math.max(100, Math.min(20000, ms)) : 100
+    const accent = /^[a-f0-9]{6}$/i.test(value) ? '#' + value : '#ff8e32'
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty(
+      '--bright',
+      luminance < 0.15 ? 'color-mix(in srgb,' + accent + ' 45%,white)' : accent,
+    )
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+
+    const chapters = [...document.querySelectorAll('li')]
+    const total = chapters.length
+    function render() {
+      chapters.forEach((item, i) => {
+        item.classList.toggle('past', i < index)
+        if (i === index) item.setAttribute('aria-current', 'step')
+        else item.removeAttribute('aria-current')
+      })
+    }
+    let index = 0
+    function step(n) {
+      index = n
+      $('#back').disabled = !index
+      $('#next').disabled = index === total - 1
+      render()
+    }
+    $('#back').onclick = () => step(index - 1)
+    $('#next').onclick = () => step(index + 1)
+    $('#reset').onclick = () => step(0)
+    step(0)
+  </script>
+</html>

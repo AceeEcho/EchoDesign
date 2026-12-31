@@ -1,0 +1,36 @@
+{
+  "id": "corner-feedback",
+  "title": "Corner feedback",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 4,
+  "kind": "study",
+  "status": "refine",
+  "description": "Open a feedback form with its upper left corner pinned beneath the trigger.",
+  "tags": [
+    "controls",
+    "corner",
+    "feedback",
+    "transform origin",
+    "popover"
+  ],
+  "techniques": [
+    "transform origin",
+    "popover"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:05.500–00:07.200"
+    }
+  ],
+  "duration": 180,
+  "color": "#265acf",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Closed → editable → saved locally at the 240-character limit. Reopening retained the draft and clearing it worked. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 1810 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. Top-left origin is fixed. Initial scale and draft behavior are inferred. Compared with saved timing notes only. Physical touch and other engines untested."
+}

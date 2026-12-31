@@ -1,0 +1,21 @@
+{
+  "easing": "Estimated ease-out with CSS cubic-bezier(.2,.78,.24,1) and phase-specific transitions",
+  "duration": 420,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      1399,
+      1515
+    ]
+  },
+  "phases": [
+    "Croissant shifts left at f1420 and is gone at f1424.",
+    "Lower rows rise by f1428.",
+    "Undo near f1460 first opens slot two, then Croissant enters from the left at f1472.",
+    "A blue outline peaks near f1492 and fades.",
+    "The right basket remains five rows tall."
+  ],
+  "input": "Use a trash button to remove a row. Undo restores the last removed item in its original position. A stack permits multiple deletions and restores, including an empty basket. Undo stays available. Repeated operations and indefinite retention are inferred."
+}

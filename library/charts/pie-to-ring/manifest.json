@@ -1,0 +1,36 @@
+{
+  "id": "pie-to-ring",
+  "title": "Pie to ring",
+  "category": "Charts",
+  "added": "2026-12-31",
+  "order": 6,
+  "kind": "study",
+  "status": "refine",
+  "description": "Law of Prägnanz — Toggle the projection.",
+  "tags": [
+    "charts",
+    "law of prägnanz",
+    "projection change",
+    "radial cutout"
+  ],
+  "techniques": [
+    "projection change",
+    "radial cutout"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:06.800–00:07.933"
+    }
+  ],
+  "duration": 210,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Exploded pie → ring → pie with four unchanged shares. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

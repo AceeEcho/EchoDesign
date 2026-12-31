@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confetti</title>
+<style>
+*{box-sizing:border-box}
+:root{font:700 clamp(14px,min(6.65vw,9vh),25px)/1.15 Arial,sans-serif;background:#0c0d10;--k:#192434;--a:#315bea;--fg:white;--p:#dbe4ef;color:var(--k)}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main,button{display:flex;position:relative;align-items:center;justify-content:center}
+button,input{font:inherit;appearance:none;border:none;padding:0;margin:0;background:var(--p);color:inherit;border-radius:.58rem}
+button{min-height:2.8rem;min-width:2.6rem;touch-action:manipulation;user-select:none;cursor:pointer}
+input{width:11.7rem;height:3rem;min-width:0;padding:0 .85rem}
+input:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px;box-shadow:0 0 0 3px #1d397d;z-index:5}
+[hidden]{display:none!important}
+output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+svg{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+i{font-style:normal}
+button,i,span,b,path{transition:transform var(--d) ease,translate var(--d) ease,rotate var(--d) ease,scale var(--d) ease,background-color calc(var(--d)*.55),color calc(var(--d)*.55),opacity calc(var(--d)*.6),width var(--d) ease,height var(--d) ease}
+
+.spark{position:absolute;pointer-events:none;left:49%;top:46%;height:.28rem;width:.15rem;background:var(--a)}
+.spark:nth-of-type(3n){background:#a2badf}
+.spark:nth-of-type(3n+1){background:white}
+button{background:var(--k);color:white;box-shadow:0 0 0 1px #8090ab;width:9rem;height:3.5rem}
+.spark{width:.24rem;height:.63rem}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<main aria-label="Confetti"><button>Finish</button></main>
+<output aria-live="polite"></output>
+<script>
+const $=(s,scope=document)=>scope.querySelector(s)
+const all=s=>[...document.querySelectorAll(s)]
+const main=$('main'),buttons=all('button'),b=buttons[0]
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+const report=text=>{$('output').textContent=text}
+const duration=1650
+main.style.setProperty('--d',duration+'ms')
+
+function burst(){
+  b.querySelectorAll('.spark').forEach(p=>p.remove())
+  if(reduce.matches)return
+  for(let i=0;i<36;i++){
+    const a=i*6.283/36,p=document.createElement('i')
+    p.className='spark'
+    b.append(p)
+    const r=4+Math.random()*3
+    const move=d=>'translate('+Math.cos(a)*d*r+'rem,'+Math.sin(a)*d*r*.65+'rem) rotate('+a*d*150+'deg)'
+    const fx=p.animate([{transform:move(.2)},{transform:move(.8),opacity:1,offset:.55},{transform:move(1),opacity:0}],{duration:duration*(.7+.3*Math.random()),easing:'ease-out'})
+    fx.onfinish=()=>p.remove()
+  }
+}
+let total=0
+b.onclick=()=>{report('Activations '+(++total));burst()}
+</script>
+</html>

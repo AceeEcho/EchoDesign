@@ -1,0 +1,33 @@
+{
+  "id": "live-product-preview",
+  "title": "Live engraving",
+  "category": "Commerce",
+  "added": "2026-12-31",
+  "order": 24,
+  "kind": "study",
+  "status": "refine",
+  "description": "Type an engraving and switch finishes on a bottle as you edit.",
+  "tags": [
+    "engraving",
+    "color",
+    "customization"
+  ],
+  "techniques": [
+    "live preview",
+    "swatch selection"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:13.367–00:16.900"
+    }
+  ],
+  "duration": 100,
+  "color": "#e47327",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. ALEX persisted through orange and blue changes. Eight wide letters fit the bottle. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared finish changes with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

@@ -1,0 +1,96 @@
+{
+  "duration": 267,
+  "easing": "cubic-bezier(.34,.80,.58,1)",
+  "phases": [
+    "Turn the chevron down and tint the parent row.",
+    "Reveal the three children while pushing the lower links down.",
+    "Fade in a selection band beside Mobile app on a separate press."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:06.933–00:08.033",
+    "measure": "approximate downward displacement of Inbox in source pixels",
+    "estimatedSamples": [
+      {
+        "frame": 210,
+        "time": "00:07.000",
+        "value": 0
+      },
+      {
+        "frame": 211,
+        "time": "00:07.033",
+        "value": 16
+      },
+      {
+        "frame": 213,
+        "time": "00:07.100",
+        "value": 38
+      },
+      {
+        "frame": 215,
+        "time": "00:07.167",
+        "value": 52
+      },
+      {
+        "frame": 218,
+        "time": "00:07.267",
+        "value": 56
+      }
+    ],
+    "selection": {
+      "change": "no child to Mobile app",
+      "frames": [
+        229,
+        232,
+        236
+      ]
+    },
+    "earlierClosedFrame": 201
+  },
+  "selectionEasing": "ease",
+  "selectionDuration": 214,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "Inbox displacement scaled to a 254 px screen height",
+    "frames": [
+      210,
+      211,
+      213,
+      215,
+      218
+    ],
+    "values": [
+      0,
+      15.534,
+      39.068,
+      51.594,
+      56.349
+    ],
+    "selection": {
+      "measure": "selection background alpha",
+      "frames": [
+        229,
+        232,
+        236
+      ],
+      "values": [
+        0,
+        0.769,
+        1
+      ]
+    }
+  }
+}

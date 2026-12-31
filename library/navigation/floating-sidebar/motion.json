@@ -1,0 +1,96 @@
+{
+  "duration": 267,
+  "easing": "cubic-bezier(.40,.62,.40,1)",
+  "phases": [
+    "Fade and scale the panel from the upper left below the menu button.",
+    "Stop short of the lower edge and keep the header visible.",
+    "Slide the soft selection band three rows to Inbox."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:09.433–00:10.667",
+    "measure": "visible panel width as fraction of screen width",
+    "estimatedSamples": [
+      {
+        "frame": 285,
+        "time": "00:09.500",
+        "value": 0
+      },
+      {
+        "frame": 286,
+        "time": "00:09.533",
+        "value": 0.42
+      },
+      {
+        "frame": 288,
+        "time": "00:09.600",
+        "value": 0.54
+      },
+      {
+        "frame": 290,
+        "time": "00:09.667",
+        "value": 0.61
+      },
+      {
+        "frame": 293,
+        "time": "00:09.767",
+        "value": 0.63
+      }
+    ],
+    "selection": {
+      "change": "Home to Inbox",
+      "frames": [
+        302,
+        306,
+        310
+      ]
+    },
+    "earlierClosedFrame": 275
+  },
+  "selectionEasing": "ease-in-out",
+  "selectionDuration": 267,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "fraction of inner screen width",
+    "frames": [
+      285,
+      286,
+      288,
+      290,
+      293
+    ],
+    "values": [
+      0,
+      0.42,
+      0.539,
+      0.609,
+      0.63
+    ],
+    "selection": {
+      "measure": "fraction of marker travel",
+      "frames": [
+        302,
+        306,
+        310
+      ],
+      "values": [
+        0,
+        0.499,
+        1
+      ]
+    }
+  }
+}

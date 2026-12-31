@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staggered index</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+main{width:min(100%,34em)}
+section{display:flex;align-items:center;background:color-mix(in srgb,var(--accent) 52%,white);padding:.7em;overflow:hidden}
+button{background:none;border-radius:.34em;padding:0}
+.count{width:100%;font-size:9em;letter-spacing:-.09em;font-weight:700;transition:width calc(.3*var(--d)) var(--ease);flex:none}
+.topics{position:relative;flex:0 0 62%;max-height:calc(100dvh - 3em);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.open .count{width:38%;font-size:6.6em;text-align:left}
+.topics button{position:relative;display:flex;gap:.5em;align-items:center;width:100%;height:var(--row);font-size:.88em;min-height:0;opacity:0;translate:0 .6em;transition:opacity calc(var(--d)*.2),translate calc(var(--d)*.2)}
+.topics button:focus-visible{outline-offset:-3px;transition:none!important}
+b{font-size:.8em;width:1.7em;line-height:1.7;background:#fffc;border-radius:.4em}
+.open .topics button{opacity:1;translate:0;transition-delay:calc(var(--i)*var(--d)*.06)}
+i{position:absolute;inset:0 0 auto;height:var(--row);font-size:.88em;background:#ffffff72;border-radius:.42em;transition:translate calc(var(--d)*.35) var(--ease);opacity:0}
+.open i{opacity:1}
+main{--row:max(26px,2.16em);font-size:min(1em,max(12px,3.65vh))}
+@media(max-height:420px),(max-width:380px){.open .count{font-size:5em}}
+@media(max-width:330px){.open .count{font-size:4em}.topics button,i{font-size:.84em}}
+</style>
+</head>
+<body>
+<main><section><button class="count" aria-label="Topics" aria-expanded="false">13</button><div class="topics" inert><i></i><button style="--i:0" aria-pressed="true"><b>1</b>Button press</button><button style="--i:1" aria-pressed="false"><b>2</b>Tab indicator</button><button style="--i:2" aria-pressed="false"><b>3</b>Number counter</button><button style="--i:3" aria-pressed="false"><b>4</b>Expanding cards</button><button style="--i:4" aria-pressed="false"><b>5</b>Magnetic buttons</button><button style="--i:5" aria-pressed="false"><b>6</b>Mouse spotlight</button><button style="--i:6" aria-pressed="false"><b>7</b>Icon morphing</button><button style="--i:7" aria-pressed="false"><b>8</b>Expanding buttons</button><button style="--i:8" aria-pressed="false"><b>9</b>Slide direction</button><button style="--i:9" aria-pressed="false"><b>10</b>Animated sorting</button><button style="--i:10" aria-pressed="false"><b>11</b>Drag and drop</button><button style="--i:11" aria-pressed="false"><b>12</b>Interruptible animations</button><button style="--i:12" aria-pressed="false"><b>13</b>Animated undo</button></div></section></main>
+<script>
+const accent='#bfa6e7',duration=900
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const count=$('.count'),rows=all('.topics button'),topics=$('.topics')
+count.onclick=()=>{
+ const open=$('section').classList.toggle('open')
+ count.setAttribute('aria-expanded',open)
+ topics.inert=!open
+}
+rows.forEach((r,i)=>{
+ r.onclick=()=>{
+ rows.forEach(t=>t.setAttribute('aria-pressed',t===r))
+ $('i').style.translate='0 '+100*i+'%'
+ }
+ r.onkeydown=e=>{
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return
+ e.preventDefault()
+ const next=rows[(i+13+(e.key==='ArrowDown'?1:-1))%13]
+ next.focus()
+ next.click()
+ }
+})
+</script>
+</body>
+</html>

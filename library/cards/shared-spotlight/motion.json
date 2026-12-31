@@ -1,0 +1,20 @@
+{
+  "easing": "Pointer position with an estimated CSS ease fade on entry and exit",
+  "duration": 160,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      670,
+      721
+    ]
+  },
+  "phases": [
+    "Three equal panels occupy the dark lower strip.",
+    "From f674 to f714 the blue pool tracks the cursor across Pickup, Delivery and Rewards.",
+    "At f686 and f700 the neighboring rim lights before the pointer enters.",
+    "Geometry stays fixed."
+  ],
+  "input": "Move to illuminate any part of the group, focus a card or hold a touch. Activate to select or clear a local option. The persistent check is inferred. The effect spans the gaps between cards."
+}

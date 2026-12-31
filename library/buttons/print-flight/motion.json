@@ -1,0 +1,11 @@
+{
+  "easing": "Estimated 500 ms flight with a 1.3 peak and final tuck.",
+  "durationMs": 500,
+  "phases": [
+    "Lift a duplicate while the original stays in place",
+    "Enlarge and deepen its shadow",
+    "Shrink and fade into the cart"
+  ],
+  "sourceWindow": "00:32.467–00:34.433",
+  "samples": "Wave lifts at 32.70 s, widest near 32.83, shrinks toward the badge at 33.03 and count one appears by 33.17. Night follows around 33.90–34.23. The scale label reads 1, 1.3, 1. A final tuck is visible."
+}

@@ -1,0 +1,48 @@
+{
+  "duration": 420,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "five empty rings",
+    "first mark",
+    "second mark",
+    "third mark",
+    "tally visible"
+  ],
+  "reference": {
+    "interval": "00:04.667–00:05.867",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 143,
+        "time": "00:04.767",
+        "observed": "five empty rings"
+      },
+      {
+        "frame": 145,
+        "time": "00:04.833",
+        "observed": "first mark"
+      },
+      {
+        "frame": 149,
+        "time": "00:04.967",
+        "observed": "second mark"
+      },
+      {
+        "frame": 152,
+        "time": "00:05.067",
+        "observed": "third mark"
+      },
+      {
+        "frame": 156,
+        "time": "00:05.200",
+        "observed": "tally visible"
+      }
+    ]
+  },
+  "trigger": "Mark first three",
+  "reducedMotion": "Apply state immediately."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "plan-spotlight",
+  "title": "Featured plan",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 3,
+  "kind": "study",
+  "status": "refine",
+  "description": "Von Restorff effect — Choose a plan to feature it.",
+  "tags": [
+    "controls",
+    "von restorff effect",
+    "selection lift",
+    "contrast"
+  ],
+  "techniques": [
+    "selection lift",
+    "contrast"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:03.233–00:04.667"
+    }
+  ],
+  "duration": 170,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Pro lifted, Team took focus, then selection cleared. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

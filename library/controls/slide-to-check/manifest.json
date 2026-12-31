@@ -1,0 +1,35 @@
+{
+  "id": "slide-to-check",
+  "title": "Slide to Act",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 6,
+  "kind": "variant",
+  "parent": "slide-lock",
+  "status": "refine",
+  "description": "Fold the blue rail into a circled check at its left edge.",
+  "tags": [
+    "rail contraction",
+    "controls",
+    "slide",
+    "to",
+    "act"
+  ],
+  "techniques": [
+    "rail contraction"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhkzxZGSnQz/",
+      "creator": "@kawai_design_ig",
+      "time": "00:00.000–00:10.000"
+    }
+  ],
+  "color": "#315bea",
+  "duration": 1700,
+  "validation": "Offline Chrome 159, Faithful and Adaptive. Gallery action, notes, reference payload and custom accent checked. Standalone keyboard at 740×425 and reduced-motion emulated touch at 220×212. Keyboard sequence “On” then “Off”. Pointer test at 262×146 ended at “On” after 10.3 s away with no ongoing animations. Adaptive duration bounds and fallback checked. Emulated drag canceled without committing, then committed on release. At half duration the rail is nearly folded, closer to f110 than f90. Grid poses compared visually. Small source cells limit timing and shape accuracy. No hardware touch test."
+}

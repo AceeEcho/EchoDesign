@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Featured plan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 7.15dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+
+    section {
+      display: flex;
+      align-items: end;
+      gap: 0.34em;
+      background: none;
+      box-shadow: none;
+      padding: 1em 0;
+    }
+    button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      height: 9em;
+      padding: 0.75em 0.45em 0.55em;
+      border: 0;
+      font-weight: 400;
+      border-radius: 0.7em;
+      transition: all var(--t) var(--ease);
+    }
+    span:nth-child(2) {
+      font-size: 0.83em;
+      margin-top: 0.46em;
+      white-space: nowrap;
+    }
+    strong {
+      font-size: 1.85em;
+      letter-spacing: -0.06em;
+    }
+    b {
+      background: white;
+      border: 1px solid #dddde3;
+      border-radius: 0.5em;
+      width: 100%;
+      text-align: center;
+      margin-top: auto;
+      padding: 0.56em 0;
+      font-size: 0.9em;
+    }
+    button[aria-pressed='true'] {
+      height: 9.95em;
+      flex: 1.12;
+      background: var(--a);
+      color: var(--ink);
+      box-shadow: 0 0.4em 1em #0003;
+    }
+    [aria-pressed='true'] b {
+      color: var(--text);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Featured plan">
+    <section>
+      <button aria-label="Choose Basic" aria-pressed="false">
+        <span>Basic</span>
+        <span>
+          <strong>$9</strong>
+          /mo
+        </span>
+        <b>Choose</b>
+      </button>
+      <button aria-label="Choose Pro" aria-pressed="false">
+        <span>Pro</span>
+        <span>
+          <strong>$19</strong>
+          /mo
+        </span>
+        <b>Choose</b>
+      </button>
+      <button aria-label="Choose Team" aria-pressed="false">
+        <span>Team</span>
+        <span>
+          <strong>$49</strong>
+          /mo
+        </span>
+        <b>Choose</b>
+      </button>
+    </section>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const accent = '#385ed4'
+    const duration = 170
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+
+    for (const plan of document.querySelectorAll('button'))
+      plan.onclick = () => {
+        const selected = plan.getAttribute('aria-pressed') === 'true'
+        for (const item of document.querySelectorAll('button'))
+          item.setAttribute('aria-pressed', item === plan && !selected)
+      }
+  </script>
+</html>

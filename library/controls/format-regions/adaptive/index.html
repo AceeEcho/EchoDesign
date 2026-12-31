@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Formatting groups</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 5.75dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .switch,
+    footer button {
+      background: #22242e;
+      color: #fff;
+      border: 1px solid #606371;
+      font-size: max(0.85em, 13px);
+      min-height: 2.5em;
+      padding: 0.45em 1.15em;
+      border-radius: 2em;
+      transition: background var(--t) ease-out;
+    }
+    .switch[aria-pressed='true'],
+    footer button:active {
+      background: var(--a);
+      color: var(--ink);
+    }
+    section {
+      padding: 1em 0.62em;
+    }
+    div {
+      display: flex;
+      gap: 0.12em;
+      border-radius: 0.5em;
+      transition: background var(--t) var(--ease);
+    }
+    div div {
+      flex: 4;
+    }
+    .on div div {
+      background: #e1e3e8;
+    }
+    div div + div {
+      flex: 3;
+    }
+    section button {
+      flex: 1;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-weight: 400;
+      font-size: 1.15em;
+      min-height: 2em;
+    }
+    section button[aria-pressed='true'] {
+      background: var(--a);
+      color: var(--ink);
+    }
+    svg {
+      width: 1em;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+    article {
+      margin: 1em 0.3em 0;
+      padding-top: 0.65em;
+      border-top: 1px solid #d5d5dd;
+      line-height: 1.6;
+      font-size: 0.94em;
+    }
+    h1 {
+      font-size: 1.17em;
+      margin-bottom: 0.25em;
+    }
+    section {
+      padding-block: 0.78em;
+    }
+    article {
+      margin-top: 0.76em;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Formatting groups">
+    <section>
+      <div role="group" aria-label="Formatting">
+        <div>
+          <button aria-label="Bold" aria-pressed="false"><b>B</b></button>
+          <button aria-label="Italic" aria-pressed="false"><i>I</i></button>
+          <button aria-label="Underline" aria-pressed="false"><u>U</u></button>
+          <button aria-label="Strike" aria-pressed="false"><s>S</s></button>
+        </div>
+        <div>
+          <button aria-label="Align left" aria-pressed="false">
+            <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2H19M1 8h11M1 14H19" /></svg>
+          </button>
+          <button aria-label="Align center" aria-pressed="false">
+            <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2H19M4 8h11M1 14H19" /></svg>
+          </button>
+          <button aria-label="Align right" aria-pressed="false">
+            <svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2H19M8 8h11M1 14H19" /></svg>
+          </button>
+        </div>
+      </div>
+      <article>
+        <h1>Weekly notes</h1>
+        • Ship the onboarding hint
+        <br />
+        • Review the pricing page
+        <br />
+        • Plan the next reel
+      </article>
+    </section>
+    <button class="switch" aria-pressed="false">Group tools</button>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const query = new URLSearchParams(location.search)
+    const value = query.get('color') || ''
+    const ms = Number(query.get('duration') || 160)
+    const duration = Number.isFinite(ms) ? Math.max(100, Math.min(20000, ms)) : 160
+    const accent = /^[a-f0-9]{6}$/i.test(value) ? '#' + value : '#385ed4'
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+    const change = $('.switch')
+    change.onclick = () => {
+      const on = $('main').classList.toggle('on')
+      change.setAttribute('aria-pressed', on)
+      change.textContent = on ? 'Separate tools' : 'Group tools'
+    }
+    const tools = [...document.querySelectorAll('section button')]
+    const note = $('article').style
+    const active = (i) => tools[i].getAttribute('aria-pressed') === 'true'
+    tools.forEach(
+      (tool, i) =>
+        (tool.onclick = () => {
+          if (i >= 4) tools.slice(4).forEach((x) => x.setAttribute('aria-pressed', false))
+          tool.setAttribute('aria-pressed', !active(i))
+          note.fontWeight = active(0) ? 'bold' : 'normal'
+          note.fontStyle = active(1) ? 'italic' : 'normal'
+          note.textDecoration = [active(2) ? 'underline' : '', active(3) ? 'line-through' : '']
+            .join(' ')
+            .trim()
+          if (i >= 4) note.textAlign = ['left', 'center', 'right'][i - 4]
+        }),
+    )
+  </script>
+</html>

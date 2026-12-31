@@ -1,0 +1,38 @@
+{
+  "id": "stable-edge",
+  "title": "Stable edge",
+  "category": "Transitions",
+  "added": "2026-12-31",
+  "order": 20,
+  "kind": "study",
+  "status": "refine",
+  "description": "Inspect a rounded blue edge against a fixed guide while toggling a transform hint.",
+  "tags": [
+    "transitions",
+    "stable",
+    "edge",
+    "will-change",
+    "alignment",
+    "transform"
+  ],
+  "techniques": [
+    "will-change",
+    "alignment",
+    "transform"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:36.100–00:45.567"
+    }
+  ],
+  "duration": 160,
+  "color": "#3866db",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Aligned → simulated offset → aligned. Hover alone kept the edge fixed. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 9577 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The 7 px offset illustrates the comparison. No GPU or rasterization behavior was measured. Compared with saved timing notes only. Physical touch and other engines untested."
+}

@@ -1,0 +1,20 @@
+{
+  "easing": "Estimated cubic-bezier(.19,.8,.25,1) row translation",
+  "duration": 390,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      1068,
+      1149
+    ]
+  },
+  "phases": [
+    "A five-row menu about 310 px wide sits on the right.",
+    "The down arrow is pressed around f1085.",
+    "At f1089 rows overlap in transit and by f1097 Salad leads.",
+    "The opposite sort around f1121 puts Cookie at the top by f1133."
+  ],
+  "input": "Price alternates highest first and lowest first. The arrow shows the next direction. The starting order is unsorted. Reload to restore it. The list and spoken summary follow the new order immediately."
+}

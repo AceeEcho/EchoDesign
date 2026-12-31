@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elastic Volume</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;place-items:center;overflow:hidden;background:#101115;color:#f7fbff;
+ font:500 clamp(14px,5.1vw,20px)/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit;background:none;border:0;padding:0;min-width:0}
+button{border-radius:999px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px #101115}
+[hidden]{display:none!important}
+svg{width:1.22em;height:1.22em;flex:none;pointer-events:none}
+main{position:relative;width:min(88vw,376px);height:clamp(54px,19vw,82px);border-radius:999px;
+ transition:width calc(var(--t)*.69) cubic-bezier(.25,.8,.28,1)}
+.layer{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;align-items:center;justify-content:center;gap:.55em;white-space:nowrap}
+.skin{pointer-events:none;overflow:visible;filter:drop-shadow(0 9px 3px #0009) drop-shadow(0 2px 1px #000)}
+.glass{background:linear-gradient(175deg,#333740,#171c23 70%,#0d1217);box-shadow:inset 0 1px 1px #ffffff70,inset 0 0 0 2px #c4ddff21,0 3px 2px #000a,0 9px 14px #0005;border-radius:999px}
+.hint{position:absolute;bottom:calc(100% + .9em);left:50%;translate:-50%;font-size:.78em;color:var(--light);white-space:nowrap;letter-spacing:.035em;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.beads{position:absolute;right:0;top:0;pointer-events:none}
+.beads i{position:absolute;width:.6em;aspect-ratio:1;border-radius:50%;opacity:0;
+ background:radial-gradient(circle at 31% 24%,white 8%,transparent 23%),radial-gradient(closest-side,#0009,var(--ink) 70%,var(--light));
+ animation:float calc(var(--t)*2.6) calc(var(--t)*.65) ease-out}
+.beads i:nth-child(2){margin:.52em 0 0 -.62em;width:.37em;animation-delay:calc(var(--t)*.8)}
+.beads i:nth-child(3){margin:.68em 0 0 .4em;width:.3em;animation-delay:calc(var(--t)*.88)}
+@keyframes float{0%{opacity:0;transform:scale(.1)}22%,64%{opacity:1;transform:translateY(-1.55em)}100%{opacity:0;transform:translateY(-2em) scale(.55)}}
+.readout{justify-content:flex-start;padding:0 10%;font-size:.9em}
+.value{margin-left:auto}
+input{margin:0;cursor:ew-resize;opacity:0;touch-action:none}
+main:has(input:focus-visible){outline:3px solid white;outline-offset:4px}
+main{height:clamp(54px,18vw,78px)}
+@media(max-width:220px){.readout{padding:0 7%}}
+@media(max-width:210px){body{font-size:12px}main{width:92vw;height:46px}}
+@media(max-width:175px){body{font-size:10px}main{scale:.8;width:118vw}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<main>
+ <svg class="skin layer" aria-hidden="true">
+  <defs>
+   <linearGradient id="smoke" x2="0" y2="1">
+    <stop stop-color="#2c3038"/><stop offset=".22" stop-color="#1a1e24"/>
+    <stop offset=".59" stop-color="#0a0f12"/><stop offset=".88" stop-color="#100f15"/><stop offset="1" stop-color="#24232d"/>
+   </linearGradient>
+   <linearGradient id="rim" x2="0" y2="1">
+    <stop stop-color="white" stop-opacity=".34"/><stop offset=".4" stop-color="#c5d8ff" stop-opacity=".12"/>
+    <stop offset=".86" stop-color="white" stop-opacity=".08"/><stop offset="1" stop-color="white" stop-opacity=".26"/>
+   </linearGradient>
+   <linearGradient id="tint" x2="1" y2=".35">
+    <stop stop-color="var(--ink)"/><stop offset=".53" stop-color="var(--shade)"/><stop offset="1" stop-color="var(--ink)"/>
+   </linearGradient>
+   <radialGradient id="halo"><stop stop-color="var(--accent)" stop-opacity=".40"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></radialGradient>
+   <clipPath id="mask"><path id="outline"/></clipPath>
+  </defs>
+  <g clip-path="url(#mask)">
+   <rect x="-10%" y="-50%" width="120%" height="200%" fill="url(#smoke)"/>
+   <rect id="level" x="0" y="-50%" width="0" height="200%" fill="url(#tint)"/>
+   <rect id="line" y="-50%" width="1.5" height="200%" fill="var(--light)" opacity="0"/>
+   <ellipse id="shine" rx="19%" ry="86%" fill="url(#halo)" opacity="0"/>
+   <use href="#outline" fill="none" stroke="#d1e2ff" stroke-opacity=".07" stroke-width="7"/>
+  </g>
+  <use href="#outline" fill="none" stroke="url(#rim)" stroke-width="1.6"/>
+ </svg>
+ <div class="hint"></div>
+ <div class="row layer readout" aria-hidden="true">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 9H6L12 4V20L6 15H2ZM16 8q3 4 0 8M19 5q5 7 0 14"/></svg> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 9H6L12 4V20L6 15H2ZM16 9l6 6m0-6-6 6"/></svg> <span>Volume</span><span class="value"></span>
+ </div>
+ <input class="layer" aria-label="Volume" type="range" min="0" max="100" value="56">
+ <div class="beads"></div>
+
+ <span role="status" class="sr"></span>
+</main>
+<script>
+const $=selector=>document.querySelector(selector)
+const pod=$('main'), announce=$('[role=status]')
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n))
+const accent='#2767d9', duration=260
+pod.style.setProperty('--accent',accent)
+pod.style.setProperty('--t',duration+'ms')
+pod.style.setProperty('--light','color-mix(in srgb,'+accent+' 48%,white)')
+// Keep the white labels legible even with pale custom accents.
+const [red,green,blue]=accent.slice(1).match(/../g).map(pair=>parseInt(pair,16))
+const peak=Math.hypot(.46*red,.85*green,.27*blue)
+const strength=Math.min(.86,110/Math.max(1,peak))
+const tint=scale=>'color-mix(in srgb,'+accent+' '+(strength*scale*100)+'%,#080d19)'
+pod.style.setProperty('--ink',tint(.84))
+pod.style.setProperty('--shade',tint(1))
+
+// Trace the top and bottom separately so a moving pressure point can lift either rim.
+let pressure=.5, rise=0, spread=.14, lower=0
+function shape(){
+ const w=pod.clientWidth,h=pod.clientHeight,r=h/2-1
+ // Taper the moving crest before the end caps so the rim stays continuous.
+ const edge=(x,amount)=>clamp(Math.min(x-r-1,w-r-1-x)/(w*.065))*amount*Math.exp(-Math.pow((x/w-pressure)/spread,4))
+ let d='M1 '+h/2+'A'+r+' '+r+' 0 0 1 '+(r+1)+' 1'
+ for(let x=r+1;x<w-r-1;x+=3)d+='L'+x+' '+(1-edge(x,rise))
+ d+='L'+(w-r-1)+' 1a'+r+' '+r+' 0 0 1 0 '+(2*r)
+ for(let x=w-r-1;x>r+1;x-=3)d+='L'+x+' '+(h-1+edge(x,lower))
+ $('#outline').setAttribute('d',d+'L'+(r+1)+' '+(h-1)+'A'+r+' '+r+' 0 0 1 1 '+h/2+'Z')
+ $('#shine').setAttribute('cx',w*pressure)
+ $('#shine').setAttribute('cy',h/2-rise*.6)
+}
+function bow(x,up,down=up,width=.14,light=0){
+ pressure=x
+ rise=reduce.matches?0:up
+ lower=reduce.matches?0:down
+ spread=width
+ $('#shine').setAttribute('opacity',light)
+ shape()
+}
+new ResizeObserver(shape).observe(pod)
+shape()
+
+
+function fill(value){
+ $('#level').setAttribute('width',value*100+'%')
+ $('#line').setAttribute('x',value*100+'%')
+ $('#line').setAttribute('opacity',value>0&&value<1?1:0)
+}
+const slider=$('input'),hint=$('.hint')
+let drag=null,previous=56,origin=56
+function display(){
+ const n=Number(slider.value)
+ $('.value').textContent=n+'%'
+ slider.setAttribute('aria-valuetext',n+' percent')
+ $('.readout svg:first-child').style.display=n?'':'none'
+ $('.readout svg:nth-child(2)').style.display=n?'none':''
+ fill(n/100)
+ bow(n/100,0,0,.1,n&&n<100?.55:0)
+ const extreme=n===0||n===100
+ hint.textContent=extreme?(n?'Max boost':'Muted'):''
+ if(n!==previous)$('.skin').getAnimations().forEach(a=>a.cancel())
+ if(n!==previous&&extreme){
+  if(!reduce.matches){
+   const side=n?'left':'right'
+   $('.skin').animate([{transform:'scaleX(1)'},{transform:'scaleX(1.05)'},{transform:'scaleX(1)'}],
+    {duration,easing:'ease-out'}).effect.target.style.transformOrigin=side
+  }
+  if(n===100)$('.beads').innerHTML='<i></i><i></i><i></i>'
+ }else if(!extreme)$('.beads').replaceChildren()
+ previous=n
+}
+slider.oninput=display
+function track(e){
+ if(drag!==e.pointerId)return
+ const box=pod.getBoundingClientRect()
+ // Let a fingertip reach either limit just inside the visible rim.
+ slider.value=Math.round(100*clamp((e.clientX-box.left-4)/(box.width-8)))
+ display()
+}
+slider.onpointerdown=e=>{
+ if(e.button||drag!==null)return
+ e.preventDefault()
+ slider.focus()
+ origin=slider.value
+ drag=e.pointerId
+ slider.setPointerCapture(drag)
+ track(e)
+}
+slider.onpointermove=track
+slider.onpointerup=e=>{if(e.pointerId===drag){track(e);drag=null}}
+function cancel(){
+ if(drag===null)return
+ drag=null
+ slider.value=origin
+ display()
+}
+slider.onlostpointercapture=slider.onpointercancel=e=>{if(drag===e.pointerId)cancel()}
+window.onblur=cancel
+slider.onkeydown=e=>{if(e.key==='Escape')cancel()}
+display()
+</script>
+</body>
+</html>

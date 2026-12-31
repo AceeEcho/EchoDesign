@@ -1,0 +1,21 @@
+{
+  "easing": "Smoothstep vertex interpolation",
+  "duration": 250,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      745,
+      834
+    ]
+  },
+  "phases": [
+    "The three squares span about 26% each.",
+    "Lines meet around f792 and cross by f797.",
+    "At f801 the triangle separates into two trapezoids which straighten by f805.",
+    "At f809–814 the plus folds into a check.",
+    "The roughly 300 ms gaps are pointer travel."
+  ],
+  "input": "Each button toggles its own icon and pressed state using click, tap, Enter or Space. Press again to reverse. These are icon states. No media plays, menu routes or transactions are attached."
+}

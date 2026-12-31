@@ -1,0 +1,23 @@
+{
+  "easing": "Ease out with a short upward offset",
+  "phases": [
+    "Press a recent product",
+    "Fade and lift its detail over the shop",
+    "Hold detail until Back and promote the selected product"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:42.867–00:48.367",
+    "frames": [
+      1286,
+      1450
+    ],
+    "observations": "At f1308 the row holds chocolate, matcha and strawberry under the search field. Chocolate compresses by f1335. At f1337–1339 the detail layer rises over the row while becoming opaque. At f1340 the brown block already fills about 88% of the card width. The detail rises another few pixels through f1344 and holds to f1450."
+  },
+  "durationMs": 267,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

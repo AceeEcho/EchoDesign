@@ -1,0 +1,35 @@
+{
+  "id": "shipping-default",
+  "title": "Shipping defaults",
+  "category": "Forms",
+  "added": "2026-12-31",
+  "order": 19,
+  "kind": "study",
+  "status": "refine",
+  "description": "Default effect — Use default picks Standard.",
+  "tags": [
+    "forms",
+    "default effect",
+    "radio preselection",
+    "enabled action"
+  ],
+  "techniques": [
+    "radio preselection",
+    "enabled action"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:23.233–00:24.100"
+    }
+  ],
+  "duration": 230,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Empty → Standard enabled Continue → clear. Express confirmation and Change also worked. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

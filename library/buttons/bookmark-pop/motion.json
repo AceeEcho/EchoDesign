@@ -1,0 +1,19 @@
+{
+  "easing": "Estimated ease-out scale through 1, 0.8, 1.16 and 1 with a separate fill transition",
+  "duration": 300,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      1600,
+      1635
+    ]
+  },
+  "phases": [
+    "The recap has seven labels in the first column and six in the second.",
+    "The gold outline at top right contracts to roughly 80% around f1607, fills by f1609 and overshoots to about 115% at f1611.",
+    "It settles near f1615."
+  ],
+  "input": "Press the bookmark to save or unsave locally. The recap text enters in reading order on save. The save trigger, unsave and repeated reveal are inferred. The sample flag is separate from gallery favorites."
+}

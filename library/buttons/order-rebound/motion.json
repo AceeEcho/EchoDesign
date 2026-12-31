@@ -1,0 +1,20 @@
+{
+  "easing": "Estimated ease-out compression over 27% of the duration and cubic-bezier(.18,1.55,.4,1) spring release over 73%",
+  "duration": 380,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      171,
+      256
+    ]
+  },
+  "phases": [
+    "The right pill spans about 315 × 77 px at f189.",
+    "At f194 it is about 86% as wide.",
+    "It clears rest width near f198 and settles by f202.",
+    "A longer press around f214 stays compressed until release."
+  ],
+  "input": "Hold with a pointer or Space. Release inside, tap or use Enter to increment the local count once. Cancel by leaving before release. The ring in the video marks the recorded pointer, so the preview uses actual press feedback and a persistent count."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "bookmark-swap",
+  "title": "Bookmark swap",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 16,
+  "kind": "study",
+  "status": "refine",
+  "description": "Exchange outlined and checked bookmarks in one fixed slot.",
+  "tags": [
+    "buttons",
+    "bookmark",
+    "swap",
+    "icon swap",
+    "layout stability"
+  ],
+  "techniques": [
+    "icon swap",
+    "layout stability",
+    "bookmark"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:29.600–00:31.100"
+    }
+  ],
+  "duration": 170,
+  "color": "#15151a",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Outline → saved → outline. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 1610 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The two layers share a center. The checkmark and scale are approximations. Compared with saved timing notes only. Physical touch and other engines untested."
+}
