@@ -20,7 +20,8 @@ export function bundle(){
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'self' about:; base-uri 'none'; form-action 'none'">`)
   .replaceAll('/gallery/echo.svg',logo)
   .replace('<link rel="stylesheet" href="/gallery/style.css">',()=>'<style>'+read('gallery/style.css')+'</style>')
-  .replace('<script type="module" src="/gallery/app.js"></script>',()=>'<script type="module">'+embed+read('gallery/app.js')+'</script>')
+  .replace('<script type="module" src="/gallery/app.js"></script>',()=>'<script type="module">'+embed+
+    read('gallery/app.js').replace("import {previews} from './previews.js'",()=>read('gallery/previews.js'))+'</script>')
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   writeFileSync('EchoDesign.html',bundle())

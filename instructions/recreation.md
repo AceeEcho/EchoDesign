@@ -25,6 +25,8 @@ Keep the stable ID, public sources, observed timing and visual identity when ref
 
 ## Package the example
 
+Render on state changes and stop scheduling frames when motion settles. For continuous effects, handle document visibility and the gallery's `{echoVisible: boolean}` message from the embedding window. Cancel offscreen work, pause looping CSS including pseudo-elements, and resume only if the user's own playback setting allows it. Keep standalone previews functional without messages. See Silk field and Phase ring for examples.
+
 Choose the right technology per effect. CSS, SVG, Canvas, React, WebGL, shaders, SwiftUI, Unity and additional stacks are welcome. Keep the root dependency-free. Isolate framework dependencies and lockfiles within the entry. Bundle browser previews inline for a sandboxed iframe with no network, parent access or external scripts. For native work supply a labeled interactive web approximation alongside real native source, and specify which checks ran. Do not pass off a web proxy as a verified native build.
 
 Both HTML files must work directly offline and inside the gallery. With `prefers-reduced-motion: reduce`, minimize animation while preserving every action and final state. Design for small previews and wide expanded views. Pending entries only need a complete manifest and a blocker. Leave no fake implementation.

@@ -62,6 +62,16 @@ let phase = 0
 let position = 0
 let last
 let frame
+
+let inView = true
+function visible() { return inView && !document.hidden }
+document.addEventListener('visibilitychange', refresh)
+window.addEventListener('message', event => {
+  if (event.source !== parent || typeof event.data?.echoVisible !== 'boolean') return
+  if (inView === event.data.echoVisible) return
+  inView = event.data.echoVisible
+  refresh()
+})
 function update() {
   const now = performance.now()
   const delta = (now - last) * 2210 / duration
@@ -75,6 +85,7 @@ function update() {
 }
 function refresh() {
   cancelAnimationFrame(frame)
+  if (!visible()) return
   last = performance.now()
   update()
 }

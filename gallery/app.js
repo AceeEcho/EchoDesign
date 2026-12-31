@@ -1,3 +1,5 @@
+import {previews} from './previews.js'
+
 async function load(path){
  if(typeof bundled!=='undefined')return bundled[path]
  const res=await fetch(path)
@@ -21,6 +23,8 @@ const icons={
 const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(n=>n.innerHTML=icon(n.dataset.i))
 const collection=$('#collection'),query=$('input'),sort=$('#sort'),dialog=$('dialog'),panel=$('#panel')
+const previewsByCard=previews(frame,dialog)
+const tiles=new Map(),searchText=new Map()
 let items=[],category='All',favorites=false,entry,mode,tab,color,duration,version=0
 const saved=new Set(JSON.parse(localStorage.getItem('echo.likes')||'[]'))
 function btn(name,label,action){
@@ -35,8 +39,8 @@ function syncHeart(b,x){
    if(saved.has(x.id))saved.delete(x.id);else saved.add(x.id)
    localStorage.setItem('echo.likes',JSON.stringify([...saved]))
    syncHeart(b,x)
-   if(dialog.open)syncHeart($('#save'),x)
-   if(favorites||dialog.open)render()
+   if(dialog.open&&tiles.has(x))syncHeart(tiles.get(x).querySelector('.foot .icon'),x)
+   if(favorites)render()
  }
 }
 function frame(x,custom=false){
@@ -48,12 +52,23 @@ function frame(x,custom=false){
    const [path,args='']=url.split('?')
    f.srcdoc='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:">'+bundled[path].replace('new URLSearchParams(location.search)','new URLSearchParams('+JSON.stringify(args)+')')
  }
- f.loading=custom?'eager':'lazy'
  return f
+}
+function createTile(x){
+ const tile=el('article','tile'),pic=el('div','picture'),foot=el('div','foot'),name=el('button','',x.title)
+ const open=()=>location.hash=x.id
+ const expand=btn('expand','Inspect '+x.title,open);expand.classList.add('expand')
+ pic.append(expand)
+ if(x.status==='pending')pic.prepend(frame(x))
+ else previewsByCard.watch(pic,x)
+ name.onclick=open;name.append(el('small','',x.category+'  ·  '+(x.status==='ready'?x.stack[0]:x.status==='refine'?'Needs refinement':'Pending')))
+ const heart=btn('heart','Favorite');syncHeart(heart,x)
+ foot.append(name,heart);tile.append(pic,foot)
+ return tile
 }
 function render(){
  const words=query.value.toLowerCase().trim().split(/\s+/)
- const visible=items.filter(x=>(!favorites||saved.has(x.id))&&(category==='All'||category===x.category)&&words.every(w=>JSON.stringify(Object.values(x)).toLowerCase().includes(w)))
+ const visible=items.filter(x=>(!favorites||saved.has(x.id))&&(category==='All'||category===x.category)&&words.every(w=>searchText.get(x).includes(w)))
  // The registry is newest first. Filtering preserves its date and batch order.
  switch(sort.value){
   case 'newest':break
@@ -64,22 +79,25 @@ function render(){
  $('.count').textContent=visible.length
  $('.empty').hidden=visible.length>0
  $('.empty p').textContent=favorites&&!saved.size?'Use the heart on any entry to keep it here.':'Try a different category or search term.'
- $('.filters').replaceChildren()
- for(const c of new Set(['All',...items.map(x=>x.category)])){
-   const b=el('button',c===category?'selected':'',c)
-   b.setAttribute('aria-pressed',c===category)
-   b.onclick=()=>{category=c;render()}
-   $('.filters').append(b)
+ for(const b of $('.filters').children){
+   const selected=b.textContent===category
+   b.classList.toggle('selected',selected)
+   b.setAttribute('aria-pressed',selected)
  }
- collection.replaceChildren()
+ const keep=new Set(visible)
+ for(const [x,tile] of tiles){
+   if(keep.has(x))continue
+   previewsByCard.forget(tile.firstChild)
+   tile.remove()
+   tiles.delete(x)
+ }
+ let next=collection.firstChild
  for(const x of visible){
-   const tile=el('article','tile'),pic=el('div','picture'),foot=el('div','foot'),name=el('button','',x.title)
-   const open=()=>location.hash=x.id
-   const expand=btn('expand','Inspect '+x.title,open);expand.classList.add('expand')
-   pic.append(frame(x),expand)
-   name.onclick=open;name.append(el('small','',x.category+'  ·  '+(x.status==='ready'?x.stack[0]:x.status==='refine'?'Needs refinement':'Pending')))
-   const heart=btn('heart','Favorite');syncHeart(heart,x)
-   foot.append(name,heart);tile.append(pic,foot);collection.append(tile)
+   let tile=tiles.get(x)
+   if(!tile){tile=createTile(x);tiles.set(x,tile)}
+   if(tile===next)next=next.nextSibling
+   else if(tile.isConnected&&collection.moveBefore)collection.moveBefore(tile,next)
+   else collection.insertBefore(tile,next)
  }
 }
 function page(fav){
@@ -159,12 +177,25 @@ function route(){
  $('dialog h2').textContent=entry.title
  syncHeart($('#save'),entry)
  $('.under').hidden=entry.status==='pending';$('#code').hidden=entry.status==='pending'
- tab='inspect';setMode('faithful');if(!dialog.open)dialog.showModal()
+ tab='inspect';setMode('faithful')
+ if(!dialog.open){dialog.showModal();previewsByCard.refresh()}
 }
 $('#close').onclick=()=>dialog.close()
-dialog.onclose=()=>{if(location.hash)history.replaceState(null,'',location.pathname);$('.stage').replaceChildren()}
+dialog.onclose=()=>{
+ if(dialog.open)return
+ if(location.hash)history.replaceState(null,'',location.pathname)
+ $('.stage').replaceChildren()
+ previewsByCard.refresh()
+}
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
 window.onhashchange=route
 try{
- items=await load('/registry/index.json');render();route()
+ items=await load('/registry/index.json')
+ for(const item of items)searchText.set(item,JSON.stringify(Object.values(item)).toLowerCase())
+ for(const c of new Set(['All',...items.map(x=>x.category)])){
+   const b=el('button','',c)
+   b.onclick=()=>{category=c;render()}
+   $('.filters').append(b)
+ }
+ render();route()
 }catch(e){collection.textContent='Library could not load. Run npm run index and refresh.';console.error(e)}
