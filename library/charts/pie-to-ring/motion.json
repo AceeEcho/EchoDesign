@@ -1,0 +1,48 @@
+{
+  "duration": 210,
+  "easing": "Estimated fast projection ease-out, then the aperture opens over the last 35%.",
+  "phases": [
+    "separated wedges",
+    "tilt decreases",
+    "solid disk",
+    "aperture grows",
+    "flat ring"
+  ],
+  "reference": {
+    "interval": "00:06.800–00:07.933",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 207,
+        "time": "00:06.900",
+        "observed": "separated wedges"
+      },
+      {
+        "frame": 209,
+        "time": "00:06.967",
+        "observed": "tilt decreases"
+      },
+      {
+        "frame": 211,
+        "time": "00:07.033",
+        "observed": "solid disk"
+      },
+      {
+        "frame": 213,
+        "time": "00:07.100",
+        "observed": "aperture grows"
+      },
+      {
+        "frame": 215,
+        "time": "00:07.167",
+        "observed": "flat ring"
+      }
+    ]
+  },
+  "trigger": "Flatten chart",
+  "reducedMotion": "Apply state immediately."
+}

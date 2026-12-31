@@ -1,0 +1,19 @@
+{
+  "easing": "Estimated CSS ease with 6% duration between row starts and cubic-bezier(.2,.78,.24,1) highlight travel",
+  "duration": 900,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      55,
+      137
+    ]
+  },
+  "phases": [
+    "A large 13 occupies the left half.",
+    "Three rows are visible near f62, nine by f74 and thirteen by f86.",
+    "A pale band moves down from row 1 near f90 to row 13 by f134."
+  ],
+  "input": "Toggle 13 to reveal or collapse the index. Select any row or use Up and Down to move the highlight. The reel scans automatically. Here the highlight follows selection and the reveal runs only on open. The tinted panel supplies contrast for its translucent stripe."
+}

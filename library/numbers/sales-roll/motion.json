@@ -1,0 +1,20 @@
+{
+  "easing": "Quadratic digit deceleration and delayed smoothstep chart",
+  "duration": 800,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      374,
+      433
+    ]
+  },
+  "phases": [
+    "In the lower card $12,480 holds to f405.",
+    "The first two reels lead at f407, the leftmost reads 4 near f413 and the last wheel settles to 0 near f427.",
+    "The line is nearly flat through f413, then rises about 22% of the card height.",
+    "The +292% badge arrives late around f423."
+  ],
+  "input": "Activate the whole card to switch totals in either direction. The reference does not show a trigger. The target is announced once. Individual digit paths and graph samples interpolate independently, without reporting invented intermediate sales."
+}

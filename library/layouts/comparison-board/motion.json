@@ -1,0 +1,54 @@
+{
+  "duration": 100,
+  "easing": "Discrete content changes. Short ease-out feedback on the controls.",
+  "phases": [
+    "no board",
+    "translucent panel",
+    "white panel",
+    "right card changing",
+    "right card settled",
+    "board removed"
+  ],
+  "reference": {
+    "interval": "00:00.000–00:24.900",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 0,
+        "time": "00:00.000",
+        "observed": "no board"
+      },
+      {
+        "frame": 1,
+        "time": "00:00.033",
+        "observed": "translucent panel"
+      },
+      {
+        "frame": 3,
+        "time": "00:00.100",
+        "observed": "white panel"
+      },
+      {
+        "frame": 7,
+        "time": "00:00.233",
+        "observed": "right card changing"
+      },
+      {
+        "frame": 11,
+        "time": "00:00.367",
+        "observed": "right card settled"
+      },
+      {
+        "frame": 747,
+        "time": "00:24.900",
+        "observed": "board removed"
+      }
+    ]
+  },
+  "trigger": "Show or hide the board and switch between two example pairs",
+  "reducedMotion": "Apply state immediately."
+}

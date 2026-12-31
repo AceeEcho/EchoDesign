@@ -1,0 +1,36 @@
+{
+  "duration": 180,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "even spacing",
+    "middle gap opens",
+    "two groups"
+  ],
+  "reference": {
+    "interval": "00:01.833–00:03.233",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 59,
+        "time": "00:01.967",
+        "observed": "even spacing"
+      },
+      {
+        "frame": 61,
+        "time": "00:02.033",
+        "observed": "middle gap opens"
+      },
+      {
+        "frame": 64,
+        "time": "00:02.133",
+        "observed": "two groups"
+      }
+    ]
+  },
+  "trigger": "Group fields",
+  "reducedMotion": "Apply state immediately."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "bookmark-pop",
+  "title": "Bookmark pop",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 17,
+  "kind": "study",
+  "status": "refine",
+  "description": "Save the two-column reading list with a bookmark that fills and springs into place.",
+  "tags": [
+    "café",
+    "buttons",
+    "fill toggle",
+    "scale overshoot"
+  ],
+  "techniques": [
+    "fill toggle",
+    "scale overshoot"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:53.333–00:54.500"
+    }
+  ],
+  "duration": 300,
+  "color": "#f2cf0a",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Bookmark outline → saved → outline. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. The mark measured 80% at 68 ms, was filled by 135 ms and reached 114% at 201 ms, close to f1607–1611. Save, unsave and immediate resave settled correctly. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

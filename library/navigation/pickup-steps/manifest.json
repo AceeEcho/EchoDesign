@@ -1,0 +1,34 @@
+{
+  "id": "pickup-steps",
+  "title": "Directional pickup steps",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 9,
+  "kind": "study",
+  "status": "refine",
+  "description": "Pick a drink and time, then go back to edit either choice. The slide follows the direction of travel.",
+  "tags": [
+    "café",
+    "navigation",
+    "directional slide",
+    "stationary footer"
+  ],
+  "techniques": [
+    "directional slide",
+    "stationary footer"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:31.667–00:34.567"
+    }
+  ],
+  "duration": 310,
+  "color": "#344af0",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Drink → time → Ready! → time. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. At 67 ms the incoming pane began 35% across the viewport, showing both steps as near f986. It reached the left edge by 329 ms. Tea and 8:30 survived backtracking and Next stopped at the last step. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

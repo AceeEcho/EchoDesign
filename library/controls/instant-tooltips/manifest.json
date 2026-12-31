@@ -1,0 +1,40 @@
+{
+  "id": "instant-tooltips",
+  "title": "Instant toolbar hints",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 3,
+  "kind": "variant",
+  "parent": "shortcut-tip",
+  "status": "refine",
+  "description": "Pause once for a formatting hint, then move directly between tools.",
+  "tags": [
+    "controls",
+    "instant",
+    "tooltips",
+    "tooltip",
+    "delay group",
+    "toolbar"
+  ],
+  "techniques": [
+    "tooltip",
+    "delay group",
+    "toolbar"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:03.833–00:05.367"
+    }
+  ],
+  "duration": 300,
+  "color": "#18171b",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Bold → Italic → Underline → Link on hover, then back. Activation toggled Bold independently. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 1644 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. First dwell is inferred. Switching after dwell required no second delay. Compared with saved timing notes only. Physical touch and other engines untested."
+}

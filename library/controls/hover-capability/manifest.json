@@ -1,0 +1,39 @@
+{
+  "id": "hover-capability",
+  "title": "Touch-safe art cards",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 12,
+  "kind": "study",
+  "status": "refine",
+  "description": "Give art cards a mouse lift without leaving a hover zoom after a tap.",
+  "tags": [
+    "controls",
+    "hover",
+    "capability",
+    "hover capability",
+    "touch",
+    "scale"
+  ],
+  "techniques": [
+    "hover capability",
+    "touch",
+    "scale"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:21.333–00:23.233"
+    }
+  ],
+  "duration": 160,
+  "color": "#4569c7",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Mouse hover enlarged the first card. Touch toggled its favorite without magnifying it. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2010 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. Touch remains at rest scale. Mouse scale uses the 1.05 comparison and inline sketches replace the prints. Compared with saved timing notes only. Physical touch and other engines untested."
+}

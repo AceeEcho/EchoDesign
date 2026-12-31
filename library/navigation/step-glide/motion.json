@@ -1,0 +1,11 @@
+{
+  "easing": "Estimated 450 ms crossing with a symmetric power curve (exponent 2.3).",
+  "durationMs": 450,
+  "phases": [
+    "Accelerate from the selected node",
+    "Change the label at each midpoint",
+    "Brake at the destination"
+  ],
+  "sourceWindow": "00:18.800–00:21.233",
+  "samples": "From rest at 18.90 s the line reaches roughly 10% at 19.03, 37% at 19.10 and 90% at 19.23. The label passes Launch en route to Share. Reverse crosses center near 20.10 and stops left around 20.30."
+}

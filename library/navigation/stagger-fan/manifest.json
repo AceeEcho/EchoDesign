@@ -1,0 +1,39 @@
+{
+  "id": "stagger-fan",
+  "title": "Staggered action fan",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 15,
+  "kind": "variant",
+  "parent": "orbit-menu",
+  "status": "refine",
+  "description": "Fan out three tools from a circular hub and retract them in reverse order.",
+  "tags": [
+    "navigation",
+    "stagger",
+    "fan",
+    "radial menu",
+    "reverse order"
+  ],
+  "techniques": [
+    "radial menu",
+    "stagger",
+    "reverse order"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:27.633–00:29.533"
+    }
+  ],
+  "duration": 350,
+  "color": "#fafafa",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Closed → open → Reply, Save and Like on. Escape closed it and reopening retained all three flags. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2010 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The three starts are separated by the labeled 70 ms. Individual flight duration is estimated. Compared with saved timing notes only. Physical touch and other engines untested."
+}

@@ -1,0 +1,96 @@
+{
+  "duration": 333,
+  "easing": "cubic-bezier(.14,.60,.46,1)",
+  "phases": [
+    "Slide the sheet from beyond the left edge and dim the page.",
+    "Decelerate to a flush left edge without scaling the page.",
+    "Select Projects to move the inset highlight down two rows."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:00.700–00:01.833",
+    "measure": "sheet coverage as fraction of screen width",
+    "estimatedSamples": [
+      {
+        "frame": 23,
+        "time": "00:00.767",
+        "value": 0
+      },
+      {
+        "frame": 24,
+        "time": "00:00.800",
+        "value": 0.24
+      },
+      {
+        "frame": 26,
+        "time": "00:00.867",
+        "value": 0.49
+      },
+      {
+        "frame": 28,
+        "time": "00:00.933",
+        "value": 0.64
+      },
+      {
+        "frame": 32,
+        "time": "00:01.067",
+        "value": 0.74
+      }
+    ],
+    "selection": {
+      "change": "Home to Projects",
+      "frames": [
+        41,
+        44,
+        48
+      ]
+    },
+    "earlierClosedFrame": 14
+  },
+  "selectionEasing": "ease-in-out",
+  "selectionDuration": 233,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "fraction of inner screen width",
+    "frames": [
+      23,
+      24,
+      26,
+      28,
+      32
+    ],
+    "values": [
+      0,
+      0.237,
+      0.494,
+      0.632,
+      0.737
+    ],
+    "selection": {
+      "measure": "fraction of marker travel",
+      "frames": [
+        41,
+        44,
+        48
+      ],
+      "values": [
+        0,
+        0.379,
+        1
+      ]
+    }
+  }
+}

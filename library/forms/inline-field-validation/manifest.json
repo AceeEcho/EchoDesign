@@ -1,0 +1,33 @@
+{
+  "id": "inline-field-validation",
+  "title": "Field-by-field validation",
+  "category": "Forms",
+  "added": "2026-12-31",
+  "order": 27,
+  "kind": "study",
+  "status": "refine",
+  "description": "Correct a short password and see when all three example fields are valid.",
+  "tags": [
+    "form",
+    "feedback",
+    "password"
+  ],
+  "techniques": [
+    "inline validation",
+    "progressive enablement"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:28.000–00:32.800"
+    }
+  ],
+  "duration": 100,
+  "color": "#178258",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. Short input showed an error. Eight characters corrected it. Three valid fields enabled submission. Editing disabled it again and correction allowed another confirmation. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared field feedback with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "receipt-bloom",
+  "title": "Payment receipt",
+  "category": "Transitions",
+  "added": "2026-12-31",
+  "order": 20,
+  "kind": "study",
+  "status": "refine",
+  "description": "Peak-end rule — Confirm a fictional payment to reveal a receipt.",
+  "tags": [
+    "transitions",
+    "peak-end rule",
+    "check stroke",
+    "halo expansion",
+    "receipt reveal"
+  ],
+  "techniques": [
+    "check stroke",
+    "halo expansion",
+    "receipt reveal"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:24.100–00:24.900"
+    }
+  ],
+  "duration": 430,
+  "color": "#36b962",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Confirm revealed the sample receipt and Done restored the amount. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

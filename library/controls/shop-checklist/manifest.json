@@ -1,0 +1,35 @@
+{
+  "id": "shop-checklist",
+  "title": "Shop checklist",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 4,
+  "kind": "study",
+  "status": "refine",
+  "description": "Zeigarnik effect — Check any row independently.",
+  "tags": [
+    "controls",
+    "zeigarnik effect",
+    "completion tally",
+    "check reveal"
+  ],
+  "techniques": [
+    "completion tally",
+    "check reveal"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:04.667–00:05.867"
+    }
+  ],
+  "duration": 420,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Empty → 3 of 5 → clear. Individual checks also reached 5 of 5. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

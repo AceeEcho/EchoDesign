@@ -1,0 +1,23 @@
+{
+  "easing": "Ease out on content entry",
+  "phases": [
+    "Keep all five captions visible",
+    "Move the active color on selection",
+    "Fade the destination heading and three tiles in place"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:23.167–00:27.900",
+    "frames": [
+      695,
+      836
+    ],
+    "observations": "Home and three gray tiles hold through f748. At f749 the upper content clears. Saved turns orange at f750. Cream, brown and green tiles appear faintly at f750–751, darken through f753 and settle by f756. The five captions remain in the bottom quarter."
+  },
+  "durationMs": 233,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

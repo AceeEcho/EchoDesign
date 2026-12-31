@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floating dock</title>
+<style>
+:root { --accent:#e26043; --tone:var(--accent) }
+* { box-sizing:border-box }
+body {
+  margin:0; min-height:100svh; display:grid; place-items:center;
+  background:#111217; color:#12161b; font-family:Arial,sans-serif;
+}
+main { width:min(92vw,840px); container-type:inline-size }
+nav {
+  display:flex; align-items:center; position:relative;
+  height:max(58px,13cqw); padding-inline:2.4%;
+  border-radius:100px; background:linear-gradient(115deg,#f6f9fb,#e4ebf0);
+  box-shadow:inset 0 1px 2px white, 0 6px 14px #03051142;
+}
+button {
+  display:grid; place-items:center; position:relative; background:none;
+  border:none; padding:0; min-width:0; min-height:44px; flex:1;
+  font:700 clamp(13px,3.25cqw,26px)/1 Arial,sans-serif;
+  color:inherit; border-radius:100px; cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible { outline:3px solid #154bc5; outline-offset:0; z-index:2 }
+button > * { pointer-events:none }
+nav {
+  padding-inline:3.6%; border-radius:max(18px,4.5cqw);
+  background:linear-gradient(#dfe5ed,#ecf1f5);
+  box-shadow:inset .4cqw .5cqw 1cqw #3b465833, inset -.4cqw -.4cqw .8cqw white;
+}
+button { height:100%; border-radius:3cqw }
+.key {
+  position:relative; display:grid; place-items:center; width:clamp(33px,9.6cqw,82px); aspect-ratio:1;
+  border-radius:27%; background:linear-gradient(135deg,#fafcfd,#e6ecf1);
+  box-shadow:inset 1px 1px 2px white,.5cqw .65cqw 1.1cqw #34436138,-.5cqw -.55cqw .95cqw #fff;
+  transform:translateY(calc(-10% * var(--lift))) scale(calc(1 + .26 * var(--lift)));
+  color:color-mix(in srgb,#12161b,var(--tone) calc(100% * var(--lift)));
+  transition:transform var(--time) ease-out,color var(--time) ease-out;
+}
+.key svg { width:50% }
+button:nth-child(even) { --tone:#4757b9 }
+button[aria-current] .key::after {
+  content:""; position:absolute; width:10%; aspect-ratio:1;
+  border-radius:50%; bottom:6%; background:currentColor;
+}
+.tip {
+  position:absolute; bottom:calc(100% + max(6px,.55cqw)); display:grid; place-items:center;
+  width:max(56px,12.5cqw); height:max(22px,4.05cqw);
+  background:#161a21; color:white; font-size:max(12px,2.35cqw);
+  border-radius:max(7px,1.55cqw); box-shadow:0 0 0 1px #ffffff45;
+  opacity:var(--show); transform:translateY(calc((1 - var(--show)) * 24%));
+  transition:opacity var(--time) ease-out,transform var(--time) ease-out;
+}
+@media(max-width:340px) {
+  main { width:98vw }
+  nav { padding-inline:1% }
+  .key { width:min(33px,11.6cqw) }
+  .tip { width:48px; font-size:11px }
+}
+@media(max-width:275px) {
+  main { width:100vw }
+  nav { padding-inline:0 }
+  button:focus-visible { outline-offset:-3px }
+  button:first-child .tip { left:2px }
+  button:last-child .tip { right:2px }
+  .tip { width:44px; font-size:10px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .key,.tip { transition:none; transform:none }
+}
+</style>
+<main>
+<nav aria-label="Floating dock">
+  <button type="button" aria-label="Home" aria-current="page"><span class="key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M2 11 12 2 22 11V21H15V14H9V21H2Z"/></svg></span><span class="tip" aria-hidden="true">Home</span></button>
+  <button type="button" aria-label="Work"><span class="key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M2 6H22V21H2ZM8 6V3H16V6M2 11Q12 16 22 11M12 12V15"/></svg></span><span class="tip" aria-hidden="true">Work</span></button>
+  <button type="button" aria-label="About"><span class="key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M16.5 7A4.5 4.5 0 1 1 7.5 7A4.5 4.5 0 1 1 16.5 7M3 22C3 12 21 12 21 22"/></svg></span><span class="tip" aria-hidden="true">About</span></button>
+  <button type="button" aria-label="Contact"><span class="key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M2 5H22V20H2ZM2 5 12 13 22 5"/></svg></span><span class="tip" aria-hidden="true">Contact</span></button>
+  <button type="button" aria-label="Saved"><span class="key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M5 3H19V22L12 17 5 22Z"/></svg></span><span class="tip" aria-hidden="true">Saved</span></button>
+  <button type="button" aria-label="Stars"><span class="key"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M12 2 15 9 23 10 17 15 19 23 12 19 5 23 7 15 1 10 9 9Z"/></svg></span><span class="tip" aria-hidden="true">Stars</span></button>
+</nav>
+</main>
+<script>
+const duration = 267
+
+const buttons = [...document.querySelectorAll('button')]
+let current = 0
+function select(index) {
+  buttons[current].removeAttribute('aria-current')
+  current = index
+  buttons[current].setAttribute('aria-current', 'page')
+  move(index)
+}
+buttons.forEach((button, i) => {
+  button.onclick = () => select(i)
+  button.onkeydown = event => {
+    const last = buttons.length - 1
+    const next = {ArrowLeft:i ? i - 1 : last, ArrowRight:i === last ? 0 : i + 1, Home:0, End:last}
+    if (Object.hasOwn(next, event.key)) {
+      event.preventDefault()
+      buttons[next[event.key]].focus()
+    }
+  }
+})
+
+const dock = document.querySelector('nav')
+dock.style.setProperty('--time', duration + 'ms')
+function move(position) {
+  buttons.forEach((button, i) => {
+    const distance = Math.abs(position - i)
+    const lift = Math.max(0, 1 - distance / 1.18)
+    button.style.setProperty('--lift', lift)
+    button.style.setProperty('--show', Math.max(0, Math.min(1, (0.5 - distance) * 4)))
+  })
+}
+function track(event) {
+  if (event.pointerType === 'touch') return
+  const {left, width} = buttons[0].getBoundingClientRect()
+  move(Math.min(buttons.length - 1, Math.max(0, (event.clientX - left) / width - .5)))
+}
+dock.onpointerenter = dock.onpointermove = track
+dock.onpointerleave = dock.onpointercancel = () => {
+  const focused = buttons.findIndex(b => b.matches(':focus-visible'))
+  move(focused === -1 ? current : focused)
+}
+dock.addEventListener('focusin', event => move(buttons.indexOf(event.target)))
+dock.addEventListener('focusout', event => {
+  if (!dock.contains(event.relatedTarget)) move(current)
+})
+move(current)
+</script>
+</html>

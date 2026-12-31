@@ -1,0 +1,52 @@
+{
+  "sourceWindow": "00:26.100–00:29.767",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "516 × 130 at (360, 478)",
+  "durationMs": 300,
+  "easing": "Ease-out roll with opposite offsets for old and new totals.",
+  "phases": [
+    "The bag expands to about 568 px with separators, a gold plus and a minus.",
+    "Each increase rolls the count and subtotal upward together through a blur.",
+    "A small gold +1 floats over the pressed end.",
+    "After three the controls fade, an amber sweep crosses left and the label becomes 3 in bag.",
+    "No distinct confirmation tap is visible."
+  ],
+  "keyframes": [
+    {
+      "seconds": 26.3,
+      "observation": "Add"
+    },
+    {
+      "seconds": 26.5,
+      "observation": "1 · $24"
+    },
+    {
+      "seconds": 27,
+      "observation": "1 settled"
+    },
+    {
+      "seconds": 27.4,
+      "observation": "2 · $48"
+    },
+    {
+      "seconds": 27.6,
+      "observation": "roll"
+    },
+    {
+      "seconds": 27.7,
+      "observation": "3 · $72"
+    },
+    {
+      "seconds": 28.2,
+      "observation": "wipe"
+    },
+    {
+      "seconds": 28.4,
+      "observation": "3 in bag"
+    }
+  ]
+}

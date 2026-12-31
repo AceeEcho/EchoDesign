@@ -1,0 +1,21 @@
+{
+  "easing": "Estimated ease-out with CSS cubic-bezier(.2,.78,.24,1) and phase-specific transitions",
+  "duration": 310,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      950,
+      1037
+    ]
+  },
+  "phases": [
+    "The bottom panel advances at f963 and f984.",
+    "The next step enters from the right as the old one moves left.",
+    "At f986 both share the viewport.",
+    "Back reverses travel near f1010 and f1027.",
+    "The progress marks and two buttons stay in the footer."
+  ],
+  "input": "Choose a drink and a time with native buttons. Next advances one step, Back retreats one. Both stop at the ends. Choices persist through navigation. The last panel summarizes the choices. Only navigation is demonstrated."
+}

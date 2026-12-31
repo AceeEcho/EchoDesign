@@ -1,0 +1,35 @@
+{
+  "id": "shipment-polish",
+  "title": "Shipment card",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 1,
+  "kind": "study",
+  "status": "refine",
+  "description": "Aesthetic-usability effect — Switch the treatment or use Track package to alternate between the arrival date and local tracking details..",
+  "tags": [
+    "controls",
+    "aesthetic-usability effect",
+    "card expansion",
+    "typographic crossfade"
+  ],
+  "techniques": [
+    "card expansion",
+    "typographic crossfade"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:00.000–00:01.833"
+    }
+  ],
+  "duration": 230,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Plain → rounded → plain. Tracking details returned to the arrival date. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

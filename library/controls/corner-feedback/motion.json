@@ -1,0 +1,10 @@
+{
+  "easing": "Estimated ease-out with 180 ms entry and 100 ms exit.",
+  "durationMs": 180,
+  "phases": [
+    "Grow down and right from the top left",
+    "Shrink toward the same corner on dismissal"
+  ],
+  "sourceWindow": "00:05.500–00:07.200",
+  "samples": "At 5.70 s the form is faint and short. The right and lower edges expand through 5.77 while the marked corner holds. Full by 5.87. Outside click at 6.37, contraction at 6.40–6.43, gone by 6.47."
+}

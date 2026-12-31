@@ -1,0 +1,54 @@
+{
+  "duration": 100,
+  "easing": "Discrete content changes. Short ease-out feedback on the controls.",
+  "phases": [
+    "opening accent",
+    "second phrase",
+    "third phrase",
+    "fourth phrase",
+    "closing phrase",
+    "hold"
+  ],
+  "reference": {
+    "interval": "00:24.900–00:28.200",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 747,
+        "time": "00:24.900",
+        "observed": "opening accent"
+      },
+      {
+        "frame": 769,
+        "time": "00:25.633",
+        "observed": "second phrase"
+      },
+      {
+        "frame": 783,
+        "time": "00:26.100",
+        "observed": "third phrase"
+      },
+      {
+        "frame": 800,
+        "time": "00:26.667",
+        "observed": "fourth phrase"
+      },
+      {
+        "frame": 827,
+        "time": "00:27.567",
+        "observed": "closing phrase"
+      },
+      {
+        "frame": 845,
+        "time": "00:28.167",
+        "observed": "hold"
+      }
+    ]
+  },
+  "trigger": "Advance or go back one phrase at a time",
+  "reducedMotion": "Apply state immediately."
+}

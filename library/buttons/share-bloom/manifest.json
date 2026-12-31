@@ -1,0 +1,39 @@
+{
+  "id": "share-bloom",
+  "title": "Share Bloom",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 6,
+  "kind": "variant",
+  "parent": "share-trio",
+  "status": "refine",
+  "description": "Fan four glass destinations out of Share and fold a selection into a local receipt.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "share",
+    "radial menu",
+    "stagger",
+    "liquid merge"
+  ],
+  "techniques": [
+    "radial menu",
+    "stagger",
+    "liquid merge"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:18.633–00:22.267"
+    }
+  ],
+  "duration": 360,
+  "color": "#007da6",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. Share opened four targets. Escape and rapid toggles closed and reopened them. Air and Mail gave distinct local receipts that reset on activation. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. Its return and wipe overlap more than the saved sequence suggests. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

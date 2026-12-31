@@ -1,0 +1,36 @@
+{
+  "id": "stretching-menu-tabs",
+  "title": "Stretching menu tabs",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 2,
+  "kind": "study",
+  "status": "refine",
+  "description": "Choose a category to stretch the indicator and slide its product into place.",
+  "tags": [
+    "café",
+    "navigation",
+    "traveling pill",
+    "sliding swatch",
+    "text fade"
+  ],
+  "techniques": [
+    "traveling pill",
+    "sliding swatch",
+    "text fade"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:09.400–00:11.633"
+    }
+  ],
+  "duration": 270,
+  "color": "#1b1a24",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Coffee → Bakery. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. The pill straddled two tabs at 79–82 ms and the product strip had traveled 93% by 136 ms, consistent with the overlap near f291. Arrow keys wrapped through Juice and back. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

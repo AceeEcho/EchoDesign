@@ -1,0 +1,10 @@
+{
+  "easing": "Estimated 170 ms ease-out with a small scale change.",
+  "durationMs": 170,
+  "phases": [
+    "Stack the two icons at identical coordinates",
+    "Fade between them without reflow"
+  ],
+  "sourceWindow": "00:29.600–00:31.100",
+  "samples": "Empty at 29.67 s, overlapping centered outlines near 29.73, filled by 29.83. The return at 30.63–30.80 passes through a lighter mark at 30.73 without horizontal separation."
+}

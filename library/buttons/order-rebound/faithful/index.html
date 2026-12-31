@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order button rebound</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+section{text-align:center;background:none}
+button{width:82%;max-width:15em;font-size:1.45em;padding:0;background:none}
+span{display:grid;place-items:center;aspect-ratio:4;border-radius:inherit;pointer-events:none;box-shadow:0 .28em .6em #0004,inset 0 0 0 1px #ffffff42;transition:transform calc(var(--d)*.73) cubic-bezier(.18,1.55,.4,1)}
+.down span{transform:scale(.85);transition:transform calc(var(--d)*.27) ease-out}
+output{display:block;color:#d1d3dd;margin-top:1.2em;font-size:.9em}
+</style>
+</head>
+<body>
+<main><section><button><span class="heavy">Order now</span></button><output>0 orders</output></section></main>
+<script>
+const accent='#1b1a24',duration=380
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const button=$('button')
+let count=0
+const down=()=>button.classList.add('down')
+const up=()=>button.classList.remove('down')
+button.onpointerdown=e=>{
+ if(e.isPrimary&&e.button===0)down()
+}
+button.onpointerleave=button.onpointercancel=button.onblur=up
+let canceled=false
+button.onpointerup=e=>{
+ const r=button.getBoundingClientRect()
+ canceled=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom
+ up()
+}
+button.onkeydown=e=>{
+ if(e.key===' '||e.key==='Enter')down()
+}
+button.onkeyup=up
+button.onclick=e=>{
+ if(e.detail&&canceled)return
+ count++;$('output').textContent=count+(count===1?' order':' orders')}
+</script>
+</body>
+</html>

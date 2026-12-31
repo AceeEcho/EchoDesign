@@ -1,0 +1,96 @@
+{
+  "duration": 300,
+  "easing": "cubic-bezier(.12,.58,.48,1)",
+  "phases": [
+    "Grow the rail over the fixed page.",
+    "Fade in the labels behind the moving clip edge.",
+    "Move the row marker on selection without collapsing the rail."
+  ],
+  "reference": {
+    "fps": 30,
+    "viewport": [
+      720,
+      1280
+    ],
+    "interval": "00:05.700–00:06.800",
+    "measure": "rail width as fraction of screen width",
+    "estimatedSamples": [
+      {
+        "frame": 173,
+        "time": "00:05.767",
+        "value": 0.22
+      },
+      {
+        "frame": 174,
+        "time": "00:05.800",
+        "value": 0.38
+      },
+      {
+        "frame": 176,
+        "time": "00:05.867",
+        "value": 0.53
+      },
+      {
+        "frame": 178,
+        "time": "00:05.933",
+        "value": 0.62
+      },
+      {
+        "frame": 182,
+        "time": "00:06.067",
+        "value": 0.67
+      }
+    ],
+    "selection": {
+      "change": "Home to Projects",
+      "frames": [
+        191,
+        194,
+        198
+      ]
+    },
+    "earlierClosedFrame": 164
+  },
+  "selectionEasing": "ease-in-out",
+  "selectionDuration": 240,
+  "browserComparison": {
+    "browser": "Chrome 159",
+    "modes": [
+      "faithful",
+      "adaptive"
+    ],
+    "viewport": [
+      900,
+      760
+    ],
+    "method": "CSS transitions paused at source frame offsets from the first sample of each action, using 30 fps.",
+    "measure": "fraction of inner screen width",
+    "frames": [
+      173,
+      174,
+      176,
+      178,
+      182
+    ],
+    "values": [
+      0.22,
+      0.378,
+      0.535,
+      0.617,
+      0.67
+    ],
+    "selection": {
+      "measure": "fraction of marker travel",
+      "frames": [
+        191,
+        194,
+        198
+      ],
+      "values": [
+        0,
+        0.359,
+        0.999
+      ]
+    }
+  }
+}

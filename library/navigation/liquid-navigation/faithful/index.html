@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid navigation</title>
+<style>
+:root { --accent:#fa6946 }
+* { box-sizing:border-box }
+body {
+  margin:0; min-height:100svh; display:grid; place-items:center;
+  background:#111217; color:#12161b; font-family:Arial,sans-serif;
+}
+main { width:min(92vw,840px); container-type:inline-size }
+nav {
+  display:flex; align-items:center; position:relative;
+  height:max(58px,13cqw); padding-inline:2.4%;
+  border-radius:100px; background:linear-gradient(115deg,#f6f9fb,#e4ebf0);
+  box-shadow:inset 0 1px 2px white, 0 6px 14px #03051142;
+}
+button {
+  display:grid; place-items:center; position:relative; background:none;
+  border:none; padding:0; min-width:0; min-height:44px; flex:1;
+  font:700 clamp(13px,3.25cqw,26px)/1 Arial,sans-serif;
+  color:inherit; border-radius:100px; cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible { outline:3px solid #154bc5; outline-offset:0; z-index:2 }
+button > * { pointer-events:none }
+.mark { width:14.5%; height:4.7cqw; padding-inline:1.4% 3%; border-right:1px solid #b8c0c8 }
+@media(max-width:480px) { .mark { display:none } }
+.track { display:flex; flex:1; position:relative; height:max(44px,9.35cqw) }
+.indicator { position:absolute; top:50%; transform:translate(-50%,-50%); pointer-events:none }
+@media(hover:hover) { button:hover { text-decoration:underline; text-underline-offset:.18em } }
+@media(max-width:480px) { button { font-size:clamp(13px,4.5cqw,17px) } }
+@media(max-width:300px) { main { width:97vw } button { font-size:11px } }
+nav {
+  background:linear-gradient(#dfe6ed,#ecf1f5);
+  box-shadow:inset .35cqw .55cqw 1cqw #3b465833, inset -.3cqw -.45cqw .8cqw #fff;
+}
+.indicator { height:95%; overflow:visible }
+.indicator path { stroke:#12161b99; stroke-width:1; vector-effect:non-scaling-stroke }
+#light { stop-color:color-mix(in srgb,var(--accent),white 13%) }
+#base { stop-color:var(--accent) }
+</style>
+<main>
+<nav aria-label="Liquid navigation">
+  <svg class="mark" viewBox="0 0 50 24" aria-hidden="true">
+    <g transform="translate(6 1) skewX(-15)">
+      <path fill="currentColor" d="M0 0h19v5H7v3h10v5H7v4h12v5H0Z"/>
+      <path fill="var(--accent)" fill-rule="evenodd" d="M21 0h10c16 0 16 22 0 22H21Zm7 5v12h3c7 0 7-12 0-12Z"/>
+    </g>
+  </svg>
+  <div class="track">
+    <svg class="indicator" aria-hidden="true" preserveAspectRatio="none">
+      <defs><linearGradient id="fill" x2="0" y2="1">
+        <stop id="light"/><stop id="base" offset="1"/>
+      </linearGradient></defs>
+      <path fill="url(#fill)"/>
+    </svg>
+    <button type="button" aria-current="page">Home</button>
+    <button type="button">Work</button>
+    <button type="button">About</button>
+    <button type="button">Contact</button>
+  </div>
+</nav>
+</main>
+<script>
+const duration = 1400
+
+const buttons = [...document.querySelectorAll('button')]
+let current = 0
+function select(index) {
+  if (current === index) return
+  buttons[current].removeAttribute('aria-current')
+  current = index
+  buttons[current].setAttribute('aria-current', 'page')
+  move(index)
+}
+buttons.forEach((button, i) => {
+  button.onclick = () => select(i)
+  button.onkeydown = event => {
+    const last = buttons.length - 1
+    const next = {ArrowLeft:i ? i - 1 : last, ArrowRight:i === last ? 0 : i + 1, Home:0, End:last}
+    if (Object.hasOwn(next, event.key)) {
+      event.preventDefault()
+      buttons[next[event.key]].focus()
+    }
+  }
+})
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let frame
+function animate(draw) {
+  cancelAnimationFrame(frame)
+  const start = performance.now()
+  function tick(now) {
+    const t = reduced.matches ? 1 : Math.min(1, Math.max(0, now - start) / duration)
+    draw(t * t * (3 - 2 * t), t)
+    if (t < 1) frame = requestAnimationFrame(tick)
+  }
+  tick(start)
+}
+
+const indicator = document.querySelector('.indicator')
+let position = 0
+let stretch = 0
+function paint() {
+  indicator.style.left = (position + .5) * 25 + '%'
+  indicator.style.width = (0.86 + stretch) * 25 + '%'
+  // Pull the two caps apart and draw both edges inward at the neck.
+  const half = 53 + 62 * stretch
+  const neck = Math.min(13, 23 * stretch)
+  const cap = Math.min(half - 9, 26 + 26 * stretch)
+  indicator.setAttribute('viewBox', [-half, -27, 2 * half, 54].join(' '))
+  indicator.querySelector('path').setAttribute('d', [
+    'M', -half, 0, 'Q', -half, -27, -cap, -27,
+    'C', -cap * .57, -27, -12, -27 + neck, 0, -27 + neck,
+    'S', cap * .57, -27, cap, -27, 'Q', half, -27, half, 0,
+    'Q', half, 27, cap, 27, 'C', cap * .57, 27, 12, 27 - neck, 0, 27 - neck,
+    'S', -cap * .57, 27, -cap, 27, 'Q', -half, 27, -half, 0, 'Z'
+  ].join(' '))
+}
+
+function move(index) {
+  const from = position, width = stretch
+  const distance = Math.abs(index - from)
+  const peak = Math.min(.76, .36 * Math.sqrt(distance))
+  animate((progress,t) => {
+    position = from + (index - from) * progress
+    stretch = Math.min(.76, width * (1 - progress) + peak * Math.sin(Math.PI * t))
+    paint()
+  })
+}
+paint()
+</script>
+</html>

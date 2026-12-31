@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carousel</title>
+<style>
+*{box-sizing:border-box}
+:root{font:700 clamp(14px,min(6.65vw,9vh),25px)/1.15 Arial,sans-serif;background:#0c0d10;--k:#192434;--a:#315bea;--fg:white;--p:#dbe4ef;color:var(--k)}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main,button{display:flex;position:relative;align-items:center;justify-content:center}
+button,input{font:inherit;appearance:none;border:none;padding:0;margin:0;background:var(--p);color:inherit;border-radius:.58rem}
+button{min-height:2.8rem;min-width:2.6rem;touch-action:manipulation;user-select:none;cursor:pointer}
+input{width:11.7rem;height:3rem;min-width:0;padding:0 .85rem}
+input:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px;box-shadow:0 0 0 3px #1d397d;z-index:5}
+[hidden]{display:none!important}
+output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+svg{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+i{font-style:normal}
+button,i,span,b,path{transition:transform var(--d) ease,translate var(--d) ease,rotate var(--d) ease,scale var(--d) ease,background-color calc(var(--d)*.55),color calc(var(--d)*.55),opacity calc(var(--d)*.6),width var(--d) ease,height var(--d) ease}
+.lines{display:block;color:#90a2bc;height:1.1rem;background:linear-gradient(currentColor 0 0) top left/100% .33rem no-repeat,linear-gradient(currentColor 0 0) bottom left/65% .33rem no-repeat}
+main{overflow:clip;width:14rem;padding:1rem 0;justify-content:start}
+section{display:flex;gap:.55rem;translate:calc(.45rem - var(--index)*1.99rem + var(--shift,0px));transition:translate var(--d) ease;touch-action:none}
+button{width:5.4rem;height:4rem;flex-direction:column;align-items:start;gap:.42rem;padding:.6rem;background:var(--k);color:white;box-shadow:0 0 0 1px #8090ab}
+button:nth-child(2){background:#657a9b}
+button:last-child{background:var(--a);color:var(--fg)}
+button[aria-pressed=true]{outline:2px solid white}
+i{width:1rem;height:1rem;border-radius:50%;background:currentColor}
+.lines{color:inherit;width:4rem}
+button:focus-visible{outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<main aria-label="Carousel"><section><button aria-label="Card 1"><i></i><span class="lines"></span></button><button aria-label="Card 2"><i></i><span class="lines"></span></button><button aria-label="Card 3"><i></i><span class="lines"></span></button></section></main>
+<output aria-live="polite"></output>
+<script>
+const $=(s,scope=document)=>scope.querySelector(s)
+const all=s=>[...document.querySelectorAll(s)]
+const main=$('main'),buttons=all('button'),b=buttons[0]
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+const report=text=>{$('output').textContent=text}
+const duration=1550
+main.style.setProperty('--d',duration+'ms')
+
+let value=0
+function select(n){
+  value=n
+  buttons.forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
+  main.style.setProperty('--index',n)
+  report(n<0?'None':buttons[n].ariaLabel||buttons[n].textContent)
+
+}
+buttons.forEach((el,i)=>el.onclick=()=>select(i))
+select(value)
+main.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();select(clamp(value+(e.key==='ArrowRight'?1:-1),0,2));buttons[value].focus({preventScroll:true})}}
+for(const b of buttons){
+let origin=null, dragged=false
+b.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  dragged=false
+  origin=e.clientX
+  b.setPointerCapture(e.pointerId)
+}
+b.onpointermove=e=>{
+  if(origin===null||!e.isPrimary)return
+  const delta=e.clientX-origin
+  if(!dragged&&Math.abs(delta)<4)return
+  dragged=true
+  $('section').style.transition='none';$('section').style.setProperty('--shift',clamp(delta,-48,48)+'px')
+}
+b.onpointerup=e=>{
+  if(origin===null||!e.isPrimary)return
+  const delta=e.clientX-origin
+  origin=null
+  if(dragged&&Math.abs(delta)>16){select(clamp(value-Math.sign(delta),0,2))}
+  $('section').removeAttribute('style')
+}
+b.onpointercancel=()=>{origin=null;dragged=false;$('section').removeAttribute('style')}
+b.addEventListener('click',e=>{if(dragged&&e.detail){dragged=false;e.stopImmediatePropagation()}},true)
+}
+</script>
+</html>

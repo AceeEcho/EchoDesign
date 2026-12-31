@@ -1,0 +1,23 @@
+{
+  "easing": "Ease out on press and release",
+  "phases": [
+    "Show the three defaults",
+    "Preserve independent edits",
+    "Compress on press and confirm this configuration"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:37.333–00:42.833",
+    "frames": [
+      1120,
+      1284
+    ],
+    "observations": "At f1140 Canada, quantity 1 and Monthly are already selected. The counter is right aligned, the plan pair splits the row evenly and the button spans about 89% at the bottom. From f1162 to f1165 the button contracts by about 6%, starts expanding by f1168 and shows Added to cart at f1169."
+  },
+  "durationMs": 167,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

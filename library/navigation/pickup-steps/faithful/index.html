@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directional pickup steps</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+section{overflow:hidden;padding:0}
+.track{display:flex;transition:translate var(--d) var(--ease)}
+.pane{display:flex;justify-content:space-between;flex:none;width:100%;padding:1.4em 1.4em .45em;min-height:9.6em}
+h2{margin-top:.3em;font-size:2.12em}
+.choices{width:44%;display:flex;gap:.28em}
+.choices button{flex:1;border-radius:.45em;align-self:start;padding:.65em 0;font-size:1.55em}
+.choices [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.pane:nth-child(2) .choices{display:grid;width:40%}
+.pane:nth-child(2) button{min-height:30px;padding:.3em;font-size:1em}
+.pane:nth-child(2) [aria-pressed=true]{color:var(--on);background:var(--accent)}
+.bag{display:grid;place-items:center;width:100%;background:#f7d7b1;border-radius:.3em;font-size:2.6em}
+footer{padding:.5em 1.4em 1em}
+.progress{display:flex;gap:.36em;margin-right:auto}
+i{width:1.45em;height:.3em;border-radius:2em;background:#c9cad2}
+i:first-child,footer button:last-of-type{background:var(--ink);color:white}
+footer button{padding:.45em 1.35em}
+@media(max-width:370px){h2{font-size:1.76em}.pane{padding:1em}.choices{width:46%}footer{padding:.3em 1em 1em}}
+main{font-size:min(1em,calc((100dvh - 16px)/13.5))}
+</style>
+</head>
+<body>
+<main><section><div class="track"><div class="pane" ><div><small>Step 1 of 3</small><h2>Pick a drink</h2></div><div class="choices"><button aria-pressed="true" aria-label="Coffee">☕</button><button aria-pressed="false" aria-label="Tea">🍵</button><button aria-pressed="false" aria-label="Juice">🧃</button></div></div><div class="pane" inert><div><small>Step 2 of 3</small><h2>Pick a time</h2></div><div class="choices"><button aria-pressed="false" aria-label="8:00">8:00</button><button aria-pressed="true" aria-label="8:15">8:15</button><button aria-pressed="false" aria-label="8:30">8:30</button></div></div><div class="pane" inert><div><small>Step 3 of 3</small><h2>Ready!</h2></div><div class="choices"><div class="bag">🛍️</div></div></div></div><footer class="line"><div class="progress"><i></i><i></i><i></i></div><button disabled>Back</button><button>Next</button></footer><span role="status" class="sr"></span></section></main>
+<script>
+const accent='#344af0',duration=310
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+let step=0
+const [back,next]=all('footer button')
+const panes=all('.pane')
+all('.choices button').forEach(b=>b.onclick=()=>{
+ for(const sibling of b.parentElement.children)sibling.setAttribute('aria-pressed',sibling===b)
+})
+function go(delta){
+ step=Math.max(0,Math.min(2,step+delta))
+ const values=all('[aria-pressed=true]').map(b=>b.getAttribute('aria-label')).join(' · ')
+ panes[2].querySelector('small').textContent='Step 3 of 3'
+ $('.bag').textContent=all('[aria-pressed=true]')[0].textContent+' 🛍️'
+ $('.bag').setAttribute('aria-label',values)
+ panes[2].querySelector('h2').innerHTML='Ready!<br><small style="font:400 .44em Arial;letter-spacing:0">'+values+'</small>'
+ $('.track').style.translate=-100*step+'% 0'
+ panes.forEach((p,i)=>p.inert=step!==i)
+ all('i').forEach((dot,i)=>dot.style.background=i<=step?'var(--ink)':'')
+ back.disabled=step===0
+ next.disabled=step===2
+ if(next.disabled)back.focus()
+ if(back.disabled)next.focus()
+ $('[role=status]').textContent=panes[step].innerText
+}
+back.onclick=()=>go(-1)
+next.onclick=()=>go(1)
+</script>
+</body>
+</html>

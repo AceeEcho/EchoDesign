@@ -1,0 +1,35 @@
+{
+  "id": "chapter-ledger",
+  "title": "Chapter index",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 21,
+  "kind": "study",
+  "status": "refine",
+  "description": "Progressive index — Use Next and Back to move one chapter at a time.",
+  "tags": [
+    "navigation",
+    "progressive index",
+    "chapter reveal",
+    "active marker"
+  ],
+  "techniques": [
+    "chapter reveal",
+    "active marker"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:00.000–00:28.200"
+    }
+  ],
+  "duration": 100,
+  "color": "#ff8e32",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Chapter 1 → 2 → 1. Next stopped at 20 and Reset returned to 1. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Compared state changes to recorded cuts. No fresh overlay or physical touch test. See analysis for differences."
+}

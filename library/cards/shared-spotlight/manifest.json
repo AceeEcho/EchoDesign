@@ -1,0 +1,35 @@
+{
+  "id": "shared-spotlight",
+  "title": "Shared card spotlight",
+  "category": "Cards",
+  "added": "2026-12-31",
+  "order": 6,
+  "kind": "variant",
+  "parent": "spotlight-pass",
+  "status": "refine",
+  "description": "Sweep across three cards to illuminate adjoining edges. Press a card to select it.",
+  "tags": [
+    "café",
+    "cards",
+    "pointer lighting",
+    "clipped edge glow"
+  ],
+  "techniques": [
+    "pointer lighting",
+    "clipped edge glow"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:22.333–00:24.033"
+    }
+  ],
+  "duration": 160,
+  "color": "#596aff",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Pickup → selected → clear. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. With the pointer still on Pickup, the next card’s light origin was 19 px outside its left edge and its rim lit, consistent with f686. Switching to Rewards cleared Pickup. The exact pointer path and light falloff are estimates. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

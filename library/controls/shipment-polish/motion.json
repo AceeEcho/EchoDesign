@@ -1,0 +1,36 @@
+{
+  "duration": 230,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "plain notice",
+    "blue fill and overlapping type",
+    "rounded card and full-width action"
+  ],
+  "reference": {
+    "interval": "00:00.000–00:01.833",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 4,
+        "time": "00:00.133",
+        "observed": "plain notice"
+      },
+      {
+        "frame": 7,
+        "time": "00:00.233",
+        "observed": "blue fill and overlapping type"
+      },
+      {
+        "frame": 11,
+        "time": "00:00.367",
+        "observed": "rounded card and full-width action"
+      }
+    ]
+  },
+  "trigger": "Polish card",
+  "reducedMotion": "Apply state immediately."
+}

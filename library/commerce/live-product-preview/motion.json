@@ -1,0 +1,23 @@
+{
+  "easing": "Immediate text and finish. Swatch eases out",
+  "phases": [
+    "Mirror each edit immediately",
+    "Compress the selected swatch on press",
+    "Switch the finish and ring together on selection"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:13.367–00:16.900",
+    "frames": [
+      401,
+      506
+    ],
+    "observations": "A gray bottle occupies the left 46% well. Its body is about 26% of card width. Centered AL at f435 becomes ALE by f443 and ALEX by f453 in both field and preview. Gray at f480 gives way to orange at f481, then orange at f502 to blue at f503. No intervening color blend is resolved."
+  },
+  "durationMs": 100,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

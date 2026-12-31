@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Code suggestion</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 5.55dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+
+    body {
+      font-size: clamp(12px, min(5vw, 5.55dvh), 21px);
+    }
+    section {
+      padding: 0.5em 0.7em 0.28em;
+    }
+    output {
+      display: flex;
+      gap: 0.32em;
+      margin: 0.35em 0 0.45em;
+    }
+    span {
+      width: 16%;
+      height: 1.93em;
+      border: 1px solid #bcbcc3;
+      display: grid;
+      place-items: center;
+      border-radius: 0.18em;
+      font-size: 1.3em;
+    }
+    span:first-child:empty,
+    span:not(:empty) + span:empty {
+      outline: 2px solid var(--text);
+      outline-offset: -2px;
+    }
+    div,
+    aside {
+      display: grid;
+      background: #d3d5db;
+      gap: 0.23em;
+      margin: 0 -0.7em;
+      padding: 0.2em 0.32em;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    div {
+      grid-template-columns: 1fr 4em;
+      padding-left: 4.4em;
+    }
+    button {
+      font-weight: 500;
+      min-height: max(24px, 1.95em);
+      padding: 0.1em;
+      border-radius: 0.32em;
+    }
+    div button {
+      font-size: 0.82em;
+      min-height: 2.7em;
+      background: transparent;
+      border: none;
+    }
+    #fill {
+      transition: opacity var(--t) var(--ease);
+    }
+    #fill:disabled {
+      opacity: 0;
+    }
+    aside button:nth-child(10) {
+      grid-column: 2;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      span:not(:empty) {
+        animation: digit calc(0.45 * var(--t)) var(--ease);
+      }
+      @keyframes digit {
+        from {
+          opacity: 0;
+          transform: translateY(0.16em);
+        }
+      }
+    }
+    main {
+      padding-block: 0.16em;
+    }
+    div button {
+      font-size: max(11px, 0.82em);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Code suggestion">
+    <section>
+      <h1>Enter Code</h1>
+      <output aria-label="Sample code">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </output>
+      <div>
+        <button id="fill">
+          From Messages
+          <br />
+          <strong>526134</strong>
+        </button>
+        <button id="clear">Clear</button>
+      </div>
+      <aside>
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button>0</button>
+        <button aria-label="Backspace">⌫</button>
+      </aside>
+    </section>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const query = new URLSearchParams(location.search)
+    const value = query.get('color') || ''
+    const ms = Number(query.get('duration') || 230)
+    const duration = Number.isFinite(ms) ? Math.max(100, Math.min(20000, ms)) : 230
+    const accent = /^[a-f0-9]{6}$/i.test(value) ? '#' + value : '#385ed4'
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+
+    let code = ''
+    const slots = document.querySelectorAll('span')
+    function set(value) {
+      code = value.slice(0, 6)
+      slots.forEach((x, i) => (x.textContent = code[i] || ''))
+      $('#fill').disabled = code.length === 6
+      $('#clear').disabled = !code
+      $('output').setAttribute('aria-label', 'Sample code ' + (code.split('').join(' ') || 'empty'))
+    }
+    function key(k) {
+      if (k === 'Backspace') set(code.slice(0, -1))
+      else if (/^[0-9]$/.test(k)) set(code + k)
+    }
+    $('#fill').onclick = () => {
+      set('526134')
+      $('#clear').focus()
+    }
+    $('#clear').onclick = () => {
+      set('')
+      $('#fill').focus()
+    }
+    for (const button of document.querySelectorAll('aside button'))
+      button.onclick = () => key(button.getAttribute('aria-label') || button.textContent.trim())
+    document.addEventListener('keydown', (e) => {
+      if (!e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat) key(e.key)
+    })
+    set('')
+  </script>
+</html>

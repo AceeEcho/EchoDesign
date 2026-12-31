@@ -1,0 +1,37 @@
+{
+  "id": "fixed-hover",
+  "title": "Fixed hover target",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 8,
+  "kind": "study",
+  "status": "refine",
+  "description": "Lift a yellow disk while its hit area stays anchored under the pointer.",
+  "tags": [
+    "controls",
+    "fixed",
+    "hover",
+    "stable hit area",
+    "translation"
+  ],
+  "techniques": [
+    "hover",
+    "stable hit area",
+    "translation"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:12.367–00:14.367"
+    }
+  ],
+  "duration": 160,
+  "color": "#f2d952",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Hover lifted the disk without pinning. Activation pinned and unpinned it. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2110 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The child travels 24 px while its button stays in place. Pinning is inferred. Compared with saved timing notes only. Physical touch and other engines untested."
+}

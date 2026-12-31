@@ -1,0 +1,37 @@
+{
+  "id": "account-rise",
+  "title": "Account menu",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 10,
+  "kind": "study",
+  "status": "refine",
+  "description": "Open and dismiss an account menu with a fast start in both directions.",
+  "tags": [
+    "navigation",
+    "account",
+    "rise",
+    "ease-out",
+    "upward menu"
+  ],
+  "techniques": [
+    "ease-out",
+    "upward menu"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:16.800–00:18.700"
+    }
+  ],
+  "duration": 300,
+  "color": "#9746e9",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Closed → Billing & invoices → Log out → Sign in. Arrow input did not reopen the signed-out menu. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2010 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. Entry uses the labeled 300 ms ease-out. The 9 px rise and exit timing are estimates. Compared with saved timing notes only. Physical touch and other engines untested."
+}

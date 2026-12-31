@@ -1,0 +1,10 @@
+{
+  "easing": "300 ms CSS ease-out on entry and exit. Travel is estimated.",
+  "durationMs": 300,
+  "phases": [
+    "Rise and fade in from the bottom",
+    "Fade toward the trigger with a fast start"
+  ],
+  "sourceWindow": "00:16.800–00:18.700",
+  "samples": "Click at 16.93 s. Already legible at 17.00, almost opaque at 17.13, solid by 17.23. Outside click around 17.67 sends it away rapidly through 17.80–17.93. Label specifies ease-out 300 ms."
+}

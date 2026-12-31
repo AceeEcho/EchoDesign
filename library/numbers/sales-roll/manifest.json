@@ -1,0 +1,38 @@
+{
+  "id": "sales-roll",
+  "title": "Rolling sales chart",
+  "category": "Numbers",
+  "added": "2026-12-31",
+  "order": 3,
+  "kind": "variant",
+  "parent": "number-sparkline",
+  "status": "refine",
+  "description": "Toggle the monthly total to roll five digit columns and lift the sales curve behind them.",
+  "tags": [
+    "café",
+    "numbers",
+    "digit reels",
+    "delayed chart rise",
+    "delta badge"
+  ],
+  "techniques": [
+    "digit reels",
+    "delayed chart rise",
+    "delta badge"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:12.467–00:14.433"
+    }
+  ],
+  "duration": 800,
+  "color": "#344af0",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. $12,480 → $48,920. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. At 267 ms the first wheel had moved 3.28 em while the chart endpoint stayed at y=39, as in the delay near f413. At 600 ms the endpoint reached y=19.6 and badge opacity reached 0.40. Rapid reversal still ended at $48,920. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

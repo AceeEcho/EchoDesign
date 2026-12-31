@@ -1,0 +1,57 @@
+{
+  "sourceWindow": "00:29.767–00:33.600",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "520 × 215 at (360, 478)",
+  "durationMs": 220,
+  "easing": "Fast ease-out with a small overshoot and a width pulse.",
+  "phases": [
+    "The sun sits near x = 0.29.",
+    "The knob stretches horizontally across the center as rays retract and the disc becomes a crescent.",
+    "The label changes sides and four stars appear.",
+    "The knob settles near x = 0.71.",
+    "On return the crescent fills to a disc before the rays return.",
+    "The final switch repeats the first."
+  ],
+  "keyframes": [
+    {
+      "seconds": 30,
+      "observation": "Solar"
+    },
+    {
+      "seconds": 30.13,
+      "observation": "stretch"
+    },
+    {
+      "seconds": 30.2,
+      "observation": "crescent"
+    },
+    {
+      "seconds": 30.33,
+      "observation": "Lunar"
+    },
+    {
+      "seconds": 31.2,
+      "observation": "Lunar"
+    },
+    {
+      "seconds": 31.33,
+      "observation": "disc"
+    },
+    {
+      "seconds": 31.47,
+      "observation": "Solar"
+    },
+    {
+      "seconds": 32.2,
+      "observation": "stretch"
+    },
+    {
+      "seconds": 32.4,
+      "observation": "Lunar"
+    }
+  ]
+}

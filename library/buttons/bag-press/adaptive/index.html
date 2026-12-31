@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bag press · adaptive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+#add{width:94%;aspect-ratio:3.2;background:var(--accent);color:white;border:1px solid #ffffff45;box-shadow:0 7px 15px #0004;font-size:clamp(19px,6vw,26px);border-radius:16px;transition:transform var(--time) ease-out}
+#add:is(:active,.down){transform:scale(.97)}
+#add svg{margin:-4px 6px 0 0}
+div{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+output{margin:0}
+#empty{background:none;color:#eee;text-decoration:underline}
+#empty:disabled{color:#a2a2aa;cursor:default}
+main.custom :is(#add){color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main>
+<button id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4z M9 8V6a3 3 0 0 1 6 0v2"/></svg> Add to bag</button>
+<div><output>Bag · 0</output><button id="empty" disabled>Empty</button></div>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw?.trim() && Number.isFinite(Number(raw)) ? Math.min(20000,Math.max(100,Number(raw))) : 100
+const accent=/^[0-9a-f]{6}$/i.test(params.get('color')) ? '#'+params.get('color') : '#16151c'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>{
+  const c=parseInt(hex,16)/255
+  return c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+})
+root.classList.toggle('custom',accent.toLowerCase()!=='#16151c')
+root.style.setProperty('--ink',.2126*r+.7152*g+.0722*b>.179?'#000':'#fff')
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const add=$('#add')
+let count=0
+function update(value){
+  count=value
+  $('output').textContent='Bag · '+count
+  $('#empty').disabled=!count
+}
+add.onkeydown=e=>{if(['Enter',' '].includes(e.key))add.classList.add('down')}
+add.onkeyup=add.onblur=()=>add.classList.remove('down')
+add.onclick=()=>update(count+1)
+$('#empty').onclick=()=>{update(0);add.focus()}
+</script>
+</html>

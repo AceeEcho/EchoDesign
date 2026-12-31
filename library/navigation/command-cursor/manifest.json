@@ -1,0 +1,38 @@
+{
+  "id": "command-cursor",
+  "title": "Command cursor",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 6,
+  "kind": "study",
+  "status": "refine",
+  "description": "Move a command highlight one row per keypress with no transition lag.",
+  "tags": [
+    "navigation",
+    "command",
+    "cursor",
+    "keyboard",
+    "instant highlight",
+    "filter"
+  ],
+  "techniques": [
+    "keyboard",
+    "instant highlight",
+    "filter"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:08.967–00:10.367"
+    }
+  ],
+  "duration": 120,
+  "color": "#d7dbe7",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Up wrapped Linear → Figma and Down returned. Filtered to ChatGPT, selected with Enter and checked an empty search. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 1510 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The active row changes in one step. The filter and selection check are inferred. Compared with saved timing notes only. Physical touch and other engines untested."
+}

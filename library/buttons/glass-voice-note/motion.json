@@ -1,0 +1,52 @@
+{
+  "sourceWindow": "00:11.067–00:15.033",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "140 × 140 at (360, 478)",
+  "durationMs": 370,
+  "easing": "Ease-out expansion, sinusoidal wave envelope, fast wipe.",
+  "phases": [
+    "The mic circle stretches to a roughly 620 px capsule.",
+    "A rose lamp and 13 short bars appear with Listening and a timer.",
+    "A taller lobe travels across the bars and the capsule swells nearby.",
+    "The recording ends around two displayed seconds, then the bars fade before a magenta sweep and contraction.",
+    "The release gesture is indistinct."
+  ],
+  "keyframes": [
+    {
+      "seconds": 11.33,
+      "observation": "mic"
+    },
+    {
+      "seconds": 11.4,
+      "observation": "widening"
+    },
+    {
+      "seconds": 11.53,
+      "observation": "bars rise"
+    },
+    {
+      "seconds": 12,
+      "observation": "two peaks"
+    },
+    {
+      "seconds": 12.6,
+      "observation": "0:01"
+    },
+    {
+      "seconds": 13.4,
+      "observation": "0:02"
+    },
+    {
+      "seconds": 13.8,
+      "observation": "wipe"
+    },
+    {
+      "seconds": 14,
+      "observation": "Sent"
+    }
+  ]
+}

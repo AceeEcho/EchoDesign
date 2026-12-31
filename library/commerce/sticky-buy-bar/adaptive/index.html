@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pinned buy bar</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111217;color:#15171b;font:15px/1.25 Arial,sans-serif;padding:8px}
+main{width:min(420px,100%);min-width:0;position:relative;min-height:270px;background:#fffcfd;border-radius:18px;padding:22px;box-shadow:0 9px 25px #0003}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:-.04em}
+h2{font-size:15px}
+small{display:block;font-size:13px;color:#515159}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #888993;background:transparent;border-radius:8px;min-height:44px;padding:0 11px}
+input,select{width:100%}
+input::placeholder{color:#61616b}
+button,select,label:has(input[type=radio]){cursor:pointer;touch-action:manipulation}
+button{font-weight:600;transition:transform calc(var(--time)*.5) ease-out}
+button:enabled:active{transform:scale(.94)}
+button:disabled{cursor:default}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid #1950bc;outline-offset:2px}
+.primary{width:100%;border:0;background:#15171b;color:white}
+.primary[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden;padding:0;white-space:nowrap}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:375px),(max-height:290px){
+ body{font-size:14px}
+ main{min-height:204px;padding:12px;border-radius:14px}
+ h1{font-size:18px}
+ small{font-size:12px}
+ button,input,select{min-height:38px;padding:0 8px}
+}
+@media(max-height:225px){body{padding:4px}main{padding:9px;min-height:192px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+main{padding:0;overflow:hidden}
+section{height:clamp(138px,48vh,212px);overflow:auto;scrollbar-width:none;padding:16px 6%;overscroll-behavior:contain}
+section:focus-visible{outline-offset:-4px}
+.photo{height:54%;border-radius:10px;margin-bottom:10px;background:linear-gradient(110deg,#eddfb9,#dfc79d)}
+.lines{margin:14px 0;display:grid;gap:11px}
+.lines i{height:8px;background:#efedf1;border-radius:8px}
+.lines i:nth-child(3n){width:76%}
+.lines i:nth-child(4n+1){width:91%}
+footer{box-shadow:0 -3px 12px #20183310;padding:8px 6%}
+.primary{width:52%}
+@media(max-width:375px),(max-height:290px){section{height:142px;padding-top:10px}.photo{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<main aria-label="Pinned buy bar">
+<section tabindex="0" aria-label="Scrollable product details">
+  <div class="photo"></div>
+  <h1>Vanilla Whey</h1><small>$54.99 · 30 servings</small>
+  <div class="lines" aria-hidden="true"></div>
+</section>
+<footer class="row"><div><small>Vanilla Whey</small><strong>$54.99</strong></div>
+  <button class="primary" aria-live="polite">Add to cart</button>
+</footer>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const color=params.get('color')
+const accent=/^[a-f0-9]{6}$/i.test(color)?'#'+color:'#178258'
+const ms=params.get('duration')
+const duration=ms&&Number.isFinite(Number(ms))?Math.min(20000,Math.max(100,Number(ms))):167
+const $=s=>document.querySelector(s)
+const root=document.documentElement.style
+const channel=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>channel(parseInt(hex,16)/255))
+const light=.2126*r+.7152*g+.0722*b
+root.setProperty('--ink',light>.179?'#000':'#fff')
+root.setProperty('--accent',accent)
+root.setProperty('--mark',light<.17?accent:'color-mix(in srgb,'+accent+' 42%,black)')
+root.setProperty('--time',duration+'ms')
+
+for(let i=0;i<21;i++)$('.lines').append(document.createElement('i'))
+function confirmation(button,done){
+  const initial=button.textContent
+  const set=active=>{
+    button.setAttribute('aria-pressed',String(active))
+    button.textContent=active?'✓ '+done:initial
+    button.title=active?'Activate to undo':''
+  }
+  button.onclick=()=>set(button.getAttribute('aria-pressed')!=='true')
+  set(false)
+  return set
+}
+confirmation($('.primary'),'Added')
+</script>
+</body>
+</html>

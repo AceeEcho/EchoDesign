@@ -1,0 +1,42 @@
+{
+  "duration": 230,
+  "easing": "Estimated ease-out on selection, followed by the action fade in the last 20%.",
+  "phases": [
+    "empty group",
+    "standard selected",
+    "action pale",
+    "dark action"
+  ],
+  "reference": {
+    "interval": "00:23.233–00:24.100",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 700,
+        "time": "00:23.333",
+        "observed": "empty group"
+      },
+      {
+        "frame": 702,
+        "time": "00:23.400",
+        "observed": "standard selected"
+      },
+      {
+        "frame": 706,
+        "time": "00:23.533",
+        "observed": "action pale"
+      },
+      {
+        "frame": 708,
+        "time": "00:23.600",
+        "observed": "dark action"
+      }
+    ]
+  },
+  "trigger": "Use default",
+  "reducedMotion": "Apply state immediately."
+}

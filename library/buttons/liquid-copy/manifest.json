@@ -1,0 +1,39 @@
+{
+  "id": "liquid-copy",
+  "title": "Liquid Copy",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 1,
+  "kind": "variant",
+  "parent": "copy-roll",
+  "status": "refine",
+  "description": "Copy a sample address into a local chip that lifts out of the control.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "copy",
+    "detached chip",
+    "liquid separation",
+    "violet wipe"
+  ],
+  "techniques": [
+    "detached chip",
+    "liquid separation",
+    "violet wipe"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:00.000–00:03.867"
+    }
+  ],
+  "duration": 2100,
+  "color": "#5247ce",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. The address stayed visible after copying. Clearing it mid-lift also removed the chip without a delayed return. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. The chip represents a local buffer. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

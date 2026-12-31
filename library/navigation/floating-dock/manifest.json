@@ -1,0 +1,38 @@
+{
+  "id": "floating-dock",
+  "title": "Floating dock",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 5,
+  "kind": "study",
+  "status": "refine",
+  "description": "Move along the dock to magnify nearby icons. Select one to keep it raised after leaving.",
+  "tags": [
+    "navbar",
+    "navigation",
+    "selection",
+    "proximity scaling",
+    "tooltip",
+    "icon lift"
+  ],
+  "techniques": [
+    "proximity scaling",
+    "tooltip",
+    "icon lift"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhnWekfpa5v/",
+      "creator": "@tech.with.arya",
+      "time": "00:00.000–00:07.000"
+    }
+  ],
+  "duration": 267,
+  "color": "#e26043",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the offline gallery. Work stayed current over 7 s after pointer exit. Repeated clicks and rapid reversal through Home settled on About. Checked hover without activation, arrow wrapping, Enter, Space, emulated taps, reduced motion and replay. Tested 220–1280 px standalone, 403 px tiles and 280/703 px stages. Adaptive matched defaults and settled at the 100 and 20000 ms limits. No frame callbacks or running transitions during 320 ms idle samples. Focus previewed Stars independently of selection. The adjacent Work key grew from 61 to 73.9 px and lifted 5 px, close to the recorded 73 px key and 6 px lift. Compared against saved measurements only. Timing and styling remain estimates. No physical touch test."
+}

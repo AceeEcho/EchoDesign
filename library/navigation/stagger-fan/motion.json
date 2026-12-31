@@ -1,0 +1,10 @@
+{
+  "easing": "Three estimated 210 ms ease-out flights offset by 70 ms.",
+  "durationMs": 350,
+  "phases": [
+    "Spread left, center and right with 70 ms offsets",
+    "Fold right, center and left back under the hub"
+  ],
+  "sourceWindow": "00:27.633–00:29.533",
+  "samples": "First tool emerging at 27.87 s, second by 27.93, heart rising by 28.00. Full fan at 28.13. At 28.67 the heart has retreated, at 28.73 only the left tool remains and by 28.83 only the hub. Label gives 0.07 s stagger."
+}

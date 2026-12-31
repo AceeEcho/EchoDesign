@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pie to ring</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 6.15dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.5em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .switch,
+    footer button {
+      background: #22242e;
+      color: #fff;
+      border: 1px solid #606371;
+      font-size: max(0.85em, 13px);
+      min-height: 2.5em;
+      padding: 0.45em 1.15em;
+      border-radius: 2em;
+      transition: background var(--t) ease-out;
+    }
+    .switch[aria-pressed='true'],
+    footer button:active {
+      background: var(--a);
+      color: var(--ink);
+    }
+    svg {
+      display: block;
+      width: 10.5em;
+      margin: auto;
+      overflow: visible;
+    }
+    g {
+      transform: translateY(-4px) scaleY(0.56) rotate(-15deg);
+      transition:
+        transform calc(var(--t) * 0.6) var(--ease),
+        opacity calc(var(--t) * 0.56);
+    }
+    #depth {
+      transform: translateY(20px) scaleY(0.56) rotate(-15deg);
+      filter: brightness(0.6);
+    }
+    path {
+      transition:
+        transform calc(0.6 * var(--t)) var(--ease),
+        opacity calc(0.7 * var(--t));
+    }
+    .on g,
+    .on #depth {
+      transform: none;
+    }
+    .on #depth,
+    .on .gloss {
+      opacity: 0;
+    }
+    .on path {
+      transform: none;
+    }
+    circle {
+      transition: r calc(0.35 * var(--t)) var(--ease);
+    }
+    .on circle {
+      r: 54px;
+      transition-delay: calc(0.65 * var(--t));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Pie to ring">
+    <section>
+      <svg viewBox="-110 -106 220 212" role="img" aria-label="Shares of 38, 25, 22 and 15 percent">
+        <defs>
+          <linearGradient id="g0" x2="0" y2="1">
+            <stop stop-color="#d31593" />
+            <stop offset="1" stop-color="#f97747" />
+          </linearGradient>
+          <linearGradient id="g1" x2="0" y2="1">
+            <stop stop-color="#2384f7" />
+            <stop offset="1" stop-color="#373fdb" />
+          </linearGradient>
+          <linearGradient id="g2" x2="0" y2="1">
+            <stop stop-color="#63e73e" />
+            <stop offset="1" stop-color="#17aa60" />
+          </linearGradient>
+          <linearGradient id="g3" x2="0" y2="1">
+            <stop stop-color="#ffc54f" />
+            <stop offset="1" stop-color="#e84d27" />
+          </linearGradient>
+        </defs>
+        <g id="depth"></g>
+        <g id="face"></g>
+        <circle r="0" fill="#fcfcfd" />
+      </svg>
+    </section>
+    <button class="switch" aria-pressed="false">Flatten chart</button>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const query = new URLSearchParams(location.search)
+    const value = query.get('color') || ''
+    const ms = Number(query.get('duration') || 210)
+    const duration = Number.isFinite(ms) ? Math.max(100, Math.min(20000, ms)) : 210
+    const accent = /^[a-f0-9]{6}$/i.test(value) ? '#' + value : '#385ed4'
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+    const change = $('.switch')
+    change.onclick = () => {
+      const on = $('main').classList.toggle('on')
+      change.setAttribute('aria-pressed', on)
+      change.textContent = on ? 'Show depth' : 'Flatten chart'
+    }
+    let start = -Math.PI / 2
+    const point = (a, r) => [r * Math.cos(a), r * Math.sin(a)].join(' ')
+    for (const [i, share] of [0.38, 0.25, 0.22, 0.15].entries()) {
+      const end = start + share * 2 * Math.PI
+      const d = 'M0 0L' + point(start, 99) + ' A99 99 0 0 1 ' + point(end, 99) + 'Z'
+      const wedge = document.createElementNS('http://www.w3.org/2000/svg', 'path')
+      wedge.setAttribute('d', d)
+      wedge.setAttribute('transform', 'translate(' + point((start + end) / 2, 10) + ')')
+      wedge.setAttribute('fill', 'url(#g' + i + ')')
+      wedge.classList.add('gloss')
+      $('#depth').append(wedge.cloneNode())
+      const flat = wedge.cloneNode()
+      flat.removeAttribute('class')
+      flat.style.fill = ['var(--a)', 'color-mix(in srgb,var(--a) 46%,white)', '#292e35', '#c7c9d2'][
+        i
+      ]
+      $('#face').append(flat, wedge)
+      start = end
+    }
+  </script>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labeled icon navigation</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111217;color:#15171b;font:15px/1.25 Arial,sans-serif;padding:8px}
+main{width:min(420px,100%);min-width:0;position:relative;min-height:270px;background:#fffcfd;border-radius:18px;padding:22px;box-shadow:0 9px 25px #0003}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:-.04em}
+h2{font-size:15px}
+small{display:block;font-size:13px;color:#515159}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #888993;background:transparent;border-radius:8px;min-height:44px;padding:0 11px}
+input,select{width:100%}
+input::placeholder{color:#61616b}
+button,select,label:has(input[type=radio]){cursor:pointer;touch-action:manipulation}
+button{font-weight:600;transition:transform calc(var(--time)*.5) ease-out}
+button:enabled:active{transform:scale(.94)}
+button:disabled{cursor:default}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid #1950bc;outline-offset:2px}
+.primary{width:100%;border:0;background:#15171b;color:white}
+.primary[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden;padding:0;white-space:nowrap}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:375px),(max-height:290px){
+ body{font-size:14px}
+ main{min-height:204px;padding:12px;border-radius:14px}
+ h1{font-size:18px}
+ small{font-size:12px}
+ button,input,select{min-height:38px;padding:0 8px}
+}
+@media(max-height:225px){body{padding:4px}main{padding:9px;min-height:192px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+main{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+i{border-radius:9px;height:clamp(65px,26vw,110px)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);padding-top:6px;border-top:1px solid #ebe9ed;margin:0 -12px}
+button{border:0;display:grid;justify-items:center;align-content:center;gap:4px;font-size:clamp(11px,3.8vw,13px);padding:0;min-height:53px}
+svg{width:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9}
+[aria-current]{color:var(--mark);font-weight:700}
+section.changed{animation:reveal var(--time) ease-out}
+@media(max-width:375px),(max-height:290px){nav{margin:0 -5px}i{height:77px}.tiles{margin:9px 0}}
+</style>
+</head>
+<body>
+<main aria-label="Labeled icon navigation">
+<section aria-live="polite"></section>
+<nav aria-label="Shop">
+  <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3 21 10 M5 9V21H19V9"/></svg>Home</button>
+  <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M16 8l-2.7 5.3L8 16l2.7-5.3Z"/></svg>Explore</button>
+  <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H19V21L12 16 5 21Z"/></svg>Saved</button>
+  <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7H20L19 21H5Z M9 7V5a3 3 0 0 1 6 0V7"/></svg>Cart</button>
+  <button><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M3 22a9 8 0 0 1 18 0"/></svg>Account</button>
+</nav>
+</main>
+<script>
+const accent='#b85b18',duration=233
+const $=s=>document.querySelector(s)
+const root=document.documentElement.style
+const channel=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>channel(parseInt(hex,16)/255))
+const light=.2126*r+.7152*g+.0722*b
+root.setProperty('--ink',light>.179?'#000':'#fff')
+root.setProperty('--accent',accent)
+root.setProperty('--mark',light<.17?accent:'color-mix(in srgb,'+accent+' 42%,black)')
+root.setProperty('--time',duration+'ms')
+
+const views=[
+  ['Home','#eceef1','#eceef1','#eceef1'],
+  ['Explore','#bbd5ef','#dbc3df','#f5cf9e'],
+  ['Saved items','#eadcb4','#68432e','#94b974'],
+  ['Your cart','#ec8fa6','#eceef1','#eceef1'],
+  ['Account','#a9cabc','#f2c7b8','#edd7a9']
+]
+const buttons=[...document.querySelectorAll('button')]
+function select(index,initial=false){
+  buttons.forEach((item,i)=>{
+    if(index===i)item.setAttribute('aria-current','page')
+    else item.removeAttribute('aria-current')
+  })
+  const [name,...colors]=views[index]
+  const panel=document.createElement('section')
+  panel.setAttribute('aria-live','polite')
+  panel.innerHTML='<h1>'+name+'</h1><div class="tiles">'+colors.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>'
+  if(!initial)panel.className='changed'
+  $('section').replaceWith(panel)
+}
+buttons.forEach((item,i)=>item.onclick=()=>select(i))
+select(0,true)
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "id": "order-rebound",
+  "title": "Order button rebound",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 1,
+  "kind": "variant",
+  "parent": "jelly-press",
+  "status": "refine",
+  "description": "Hold Order now to compress the pill. Release to record a local order and spring back.",
+  "tags": [
+    "café",
+    "buttons",
+    "uniform compression",
+    "spring release"
+  ],
+  "techniques": [
+    "uniform compression",
+    "spring release"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:05.700–00:08.533"
+    }
+  ],
+  "duration": 380,
+  "color": "#1b1a24",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Order now → 1 order. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. At 161 ms the visible pill held at 85.5–85.8% of its resting width, close to f194. The hit area stayed fixed. Releasing outside canceled the order. Space added one. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

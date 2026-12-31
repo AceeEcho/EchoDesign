@@ -1,0 +1,39 @@
+{
+  "id": "glass-cart-stepper",
+  "title": "Cart Stepper",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 8,
+  "kind": "variant",
+  "parent": "quantity-pill",
+  "status": "refine",
+  "description": "Roll a quantity and its $24 subtotal together. Select the total to confirm.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "cart",
+    "stepper",
+    "subtotal roll",
+    "delta badge"
+  ],
+  "techniques": [
+    "stepper",
+    "subtotal roll",
+    "delta badge"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:26.100–00:29.767"
+    }
+  ],
+  "duration": 300,
+  "color": "#ad6109",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. Add → 1 → 2 → 3 → 2 persisted between presses. Reversals, zero, the disabled plus at 99, confirmation, editing and decrement to 98 passed. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. Confirmation requires the center button because the original gesture is unclear. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}

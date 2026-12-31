@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comparison board</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: #111217;
+      color: #15151b;
+      font:
+        clamp(12px, min(5vw, 6.4dvh), 22px) / 1.25 Arial,
+        sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      display: grid;
+      justify-items: center;
+      gap: 0.65em;
+      padding: 0.25em 0;
+    }
+    section {
+      width: 18em;
+      max-width: 94vw;
+      background: #fcfcfd;
+      border-radius: 0.75em;
+      padding: 0.85em;
+      box-shadow: 0 0.4em 1.4em #0002;
+    }
+    h1,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 1.07em;
+      letter-spacing: -0.025em;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      min-width: 0;
+      border: 1px solid #c4c6ce;
+      background: white;
+      border-radius: 0.45em;
+      padding: 0.35em 0.6em;
+      min-height: 2.25em;
+    }
+    button,
+    select {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.56;
+    }
+    button:active:enabled {
+      filter: brightness(0.92);
+    }
+    :focus-visible {
+      outline: 2px solid #111217;
+      outline-offset: 1px;
+      box-shadow: 0 0 0 5px white;
+      position: relative;
+      z-index: 5;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    .switch,
+    footer button {
+      background: #22242e;
+      color: #fff;
+      border: 1px solid #606371;
+      font-size: max(0.85em, 13px);
+      min-height: 2.5em;
+      padding: 0.45em 1.15em;
+      border-radius: 2em;
+      transition: background var(--t) ease-out;
+    }
+    .switch[aria-pressed='true'],
+    footer button:active {
+      background: var(--a);
+      color: var(--ink);
+    }
+    section {
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      font-weight: bold;
+      transition: opacity var(--t) ease-out;
+    }
+    h1 {
+      background: #08080a;
+      font-size: 0.88em;
+      color: white;
+      width: fit-content;
+      padding: 0.42em 0.65em;
+      box-shadow: inset 0.18em 0 var(--a);
+    }
+    div {
+      display: flex;
+      background: white;
+      padding: 0.6em;
+      gap: 0.6em;
+    }
+    article {
+      flex: 1;
+      font-size: 0.9em;
+    }
+    figure {
+      display: grid;
+      gap: 0.24em;
+      margin: 0.42em 0 0;
+      background: #eeeef1;
+      padding: 0.54em;
+      height: 7.9em;
+      align-content: center;
+    }
+    i {
+      display: block;
+      height: 0.8em;
+      background: white;
+      border: 1px solid #cfcfd5;
+      border-radius: 0.16em;
+    }
+    article + article i:nth-child(4) {
+      margin-top: 0.85em;
+    }
+    .plans figure {
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+    .plans i {
+      height: 74%;
+      width: 30%;
+    }
+    .plans i:nth-child(n + 4) {
+      display: none;
+    }
+    .plans article + article i:nth-child(2) {
+      height: 90%;
+      background: var(--a);
+    }
+    section[inert] {
+      opacity: 0;
+    }
+    footer {
+      display: flex;
+      gap: 0.6em;
+    }
+    footer button {
+      padding-inline: min(1.15em, 4vw);
+    }
+    footer button:focus-visible {
+      outline-color: white;
+      box-shadow: 0 0 0 1px #111217;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+  <main aria-label="Comparison board">
+    <section>
+      <h1>Group related fields</h1>
+      <div>
+        <article>
+          Before
+          <figure>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </figure>
+        </article>
+        <article>
+          After
+          <figure>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </figure>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <button aria-expanded="true">Hide board</button>
+      <button>Next pair</button>
+    </footer>
+  </main>
+  <script>
+    const $ = (selector) => document.querySelector(selector)
+    const root = document.documentElement
+    const accent = '#385ed4'
+    const duration = 100
+    const [r, g, b] = accent
+      .slice(1)
+      .match(/../g)
+      .map((x) => {
+        const v = parseInt(x, 16) / 255
+        return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+      })
+    const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    root.style.setProperty('--a', accent)
+    root.style.setProperty('--ink', luminance > 0.179 ? '#000' : 'white')
+    root.style.setProperty(
+      '--text',
+      luminance > 0.168 ? 'color-mix(in srgb,' + accent + ' 42%,black)' : accent,
+    )
+    root.style.setProperty('--t', duration + 'ms')
+    root.style.setProperty('--ease', 'cubic-bezier(.2,.75,.25,1)')
+
+    const [show, next] = document.querySelectorAll('button')
+    const board = $('section')
+    show.onclick = () => {
+      board.inert = !board.inert
+      show.textContent = board.inert ? 'Show board' : 'Hide board'
+      show.setAttribute('aria-expanded', !board.inert)
+      next.disabled = board.inert
+    }
+    next.onclick = () => {
+      const plans = board.classList.toggle('plans')
+      $('h1').textContent = plans ? 'Highlight one plan' : 'Group related fields'
+    }
+  </script>
+</html>

@@ -1,0 +1,33 @@
+{
+  "id": "lock-bow",
+  "title": "Unlock",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 50,
+  "kind": "variant",
+  "parent": "slide-lock",
+  "status": "refine",
+  "description": "Lift one side of the lock shackle.",
+  "tags": [
+    "shackle turn",
+    "controls",
+    "unlock"
+  ],
+  "techniques": [
+    "shackle turn"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhkzxZGSnQz/",
+      "creator": "@kawai_design_ig",
+      "time": "00:00.000–00:10.000"
+    }
+  ],
+  "color": "#315bea",
+  "duration": 1050,
+  "validation": "Offline Chrome 159, Faithful and Adaptive. Gallery action, notes, reference payload and custom accent checked. Standalone keyboard at 740×425 and reduced-motion emulated touch at 220×212. Keyboard sequence “On” then “Off”. Pointer test at 262×146 ended at “On” after 10.3 s away with no ongoing animations. Adaptive duration bounds and fallback checked. Grid poses compared visually. Small source cells limit timing and shape accuracy. No hardware touch test."
+}

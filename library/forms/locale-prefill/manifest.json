@@ -1,0 +1,35 @@
+{
+  "id": "locale-prefill",
+  "title": "Locale suggestions",
+  "category": "Forms",
+  "added": "2026-12-31",
+  "order": 5,
+  "kind": "study",
+  "status": "refine",
+  "description": "Tesler’s law — Use suggestions fills the three menus from a fixed example.",
+  "tags": [
+    "forms",
+    "tesler’s law",
+    "staggered autofill",
+    "editable defaults"
+  ],
+  "techniques": [
+    "staggered autofill",
+    "editable defaults"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:05.867–00:06.800"
+    }
+  ],
+  "duration": 370,
+  "color": "#167551",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Blank → three suggestions → clear. A manual time zone override worked. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

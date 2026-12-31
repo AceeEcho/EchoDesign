@@ -1,0 +1,10 @@
+{
+  "easing": "180 ms ease-out with a slight scale estimate.",
+  "durationMs": 180,
+  "phases": [
+    "Reveal all four rows together",
+    "Fade away on selection or dismissal"
+  ],
+  "sourceWindow": "00:07.267–00:08.900",
+  "samples": "Click about 7.40 s. The list is faint at 7.43, clear by 7.57 and stationary at 8.10. It recedes at 8.17–8.23 and reopens by 8.50. The comparison labels 180 ms."
+}

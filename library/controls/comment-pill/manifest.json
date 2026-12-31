@@ -1,0 +1,35 @@
+{
+  "id": "comment-pill",
+  "title": "Comment pill",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 18,
+  "kind": "study",
+  "status": "refine",
+  "description": "Focus the comment field, type a note and use the arrow to add it locally.",
+  "tags": [
+    "café",
+    "controls",
+    "focus lift",
+    "text entry"
+  ],
+  "techniques": [
+    "focus lift",
+    "text entry"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:54.600–00:55.967"
+    }
+  ],
+  "duration": 150,
+  "color": "#344af0",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Type Part 2 → add local note → clear. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. The focused pill rose 4.4 px by 60 ms and 5 px by 180 ms. Entry speed is user-controlled. Blank input was ignored and an 85-character paste was limited to 80. The reel ends without a submitted result. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

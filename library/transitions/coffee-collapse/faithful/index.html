@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falling coffee order</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+section{background:#f0dbc7;overflow:hidden;text-align:center;min-height:16em;padding:1em}
+header{background:white;width:76%;margin:auto;border-radius:3em;padding:.2em;gap:0}
+header button{background:none;padding:0;flex:1}
+header [aria-pressed=true]{color:var(--on);background:var(--accent)}
+h2{font-size:3.45em;margin:.35em 0;letter-spacing:-.075em;transition:transform calc(var(--d)*.65)}
+.order{font-size:1.12em;transition:transform var(--d) ease-in}
+span{position:absolute;font-size:2.6em;left:.58em;bottom:.32em;transform:rotate(-12deg);transition:transform var(--d) ease-in}
+span+span{right:.58em;left:auto;transform:rotate(12deg)}
+.fallen h2{transform:translateY(.22em) rotate(13deg)}
+.fallen .order{transform:translateY(9em) rotate(-37deg)}
+.fallen span{transform:translateY(3em) rotate(-115deg)}
+.fallen span+span{transform:translateY(3em) rotate(90deg)}
+.reset{position:absolute;left:50%;transform:translateX(-50%);bottom:1em;transition:opacity calc(var(--d)*.25) calc(var(--d)*.48)}
+@starting-style{.reset:not([hidden]){opacity:0}}
+.reset:focus-visible{opacity:1;transition:none}
+@media(max-height:300px){main{font-size:min(3.4vw,5.1vh)}}
+</style>
+</head>
+<body>
+<main><section><header><button aria-pressed="true">Coffee</button><button aria-pressed="false">Bakery</button><button aria-pressed="false">Juice</button></header><h2 aria-live="polite">Looks good.</h2><button class="heavy order">Order for $4</button><span>☕</span><span>☕</span><button class="reset" hidden>Reset</button></section></main>
+<script>
+const accent='#1b1a24',duration=540
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const choices=all('header button'),order=$('.order'),reset=$('.reset')
+choices.forEach((b,i)=>b.onclick=()=>{
+ choices.forEach(t=>t.setAttribute('aria-pressed',t===b))
+ order.textContent='Order for $'+[4,5,6][i]
+ all('span').forEach(t=>t.textContent=['☕','🥐','🍊'][i])
+})
+function fall(value){
+ $('section').classList.toggle('fallen',value)
+ $('h2').textContent=value?'Moves cheap.':'Looks good.'
+ $('header').inert=order.inert=value
+ reset.hidden=!value
+ ;(value?reset:order).focus({preventScroll:true})
+}
+order.onclick=()=>fall(true)
+reset.onclick=()=>fall(false)
+</script>
+</body>
+</html>

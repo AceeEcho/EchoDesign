@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick token picker · faithful</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+main{width:min(246px,100%);display:grid;gap:6px;text-align:left;color:#18181b}
+#trigger{display:flex;align-items:center;gap:10px;padding:0 14px;justify-self:start}
+#trigger svg{margin-left:auto;width:16px}
+section{background:#fcfcfd;padding:5px;border-radius:12px;box-shadow:0 6px 18px #0003;transition:transform var(--time) ease-out,opacity var(--time) ease-out}
+section[inert]{opacity:0;transform:scale(.95);pointer-events:none}
+section button{background:none;width:100%;display:flex;align-items:center;text-align:left;gap:10px;font-weight:500;padding:0 10px}
+section button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 16%,white)}
+section button svg{width:17px}
+output{position:absolute;top:50px;left:0;width:100%;text-align:center}
+main:has([aria-expanded=true]) output{visibility:hidden}
+
+main{gap:4px}
+#trigger{width:100%}
+button:before{content:'';width:17px;height:17px;background:var(--dot,var(--accent));border-radius:50%;box-shadow:inset 0 0 0 4px #ffffff45}
+section button:nth-child(2){--dot:#df841e}
+section button:nth-child(3){--dot:#234cc3}
+section button:nth-child(4){--dot:#d51458}
+section button{min-height:38px}
+section button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+section{transform-origin:top}
+@media(max-height:235px){section button{min-height:36px}}
+@media(max-height:217px){body{padding-block:4px}}
+@media(min-height:250px){section button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main>
+<button id="trigger" aria-expanded="false" aria-controls="tokens"><span>Ethereum</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+<section id="tokens" inert><button>Ethereum</button><button>Bitcoin</button><button>Chainlink</button><button>Flare</button></section>
+</main>
+<script>
+const duration=180, accent='#8389de'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const trigger=$('#trigger'), panel=$('section')
+function openPanel(on,focus=false){
+  trigger.setAttribute('aria-expanded',on)
+  panel.inert=!on
+  if(focus)(on?panel.querySelector('textarea,button'):trigger).focus()
+}
+trigger.onclick=()=>openPanel(panel.inert,true)
+document.addEventListener('pointerdown',e=>{
+  if(!panel.contains(e.target)&&!trigger.contains(e.target))openPanel(false)
+})
+root.onkeydown=e=>{
+  if(e.key==='Escape')openPanel(false,true)
+  if(!['ArrowUp','ArrowDown'].includes(e.key)||e.target.matches('textarea'))return
+  e.preventDefault()
+  const buttons=[...panel.querySelectorAll('button')]
+  openPanel(true)
+  const i=buttons.indexOf(e.target)
+  buttons[(i<0?(e.key==='ArrowDown'?0:buttons.length-1):(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length)].focus()
+}
+
+function select(b){
+  for(const row of panel.children)row.setAttribute('aria-pressed',row===b)
+  $('span').textContent=b.textContent
+  trigger.style.setProperty('--dot',getComputedStyle(b,'::before').backgroundColor)
+}
+for(const b of panel.children)b.onclick=()=>{select(b);openPanel(false,true)}
+select(panel.firstElementChild)
+</script>
+</html>

@@ -1,0 +1,57 @@
+{
+  "sourceWindow": "00:03.867–00:07.500",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "574 × 122 at (360, 478)",
+  "durationMs": 320,
+  "easing": "Linear while held, then a fast ease-out contraction.",
+  "phases": [
+    "The press ring stays centered.",
+    "The fill advances about 17 percentage points per 200 ms.",
+    "The percentage sits over the bright seam.",
+    "Top and bottom bow out about 11 px there.",
+    "After 91% the wide red surface contracts into a check and Deleted.",
+    "The exact release is obscured."
+  ],
+  "keyframes": [
+    {
+      "seconds": 4.27,
+      "observation": "onset"
+    },
+    {
+      "seconds": 4.4,
+      "observation": "12%"
+    },
+    {
+      "seconds": 4.6,
+      "observation": "29%"
+    },
+    {
+      "seconds": 4.8,
+      "observation": "46%"
+    },
+    {
+      "seconds": 5,
+      "observation": "63%"
+    },
+    {
+      "seconds": 5.2,
+      "observation": "80%"
+    },
+    {
+      "seconds": 5.3,
+      "observation": "91%"
+    },
+    {
+      "seconds": 5.43,
+      "observation": "check"
+    },
+    {
+      "seconds": 5.6,
+      "observation": "Deleted"
+    }
+  ]
+}

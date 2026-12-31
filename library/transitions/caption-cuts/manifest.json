@@ -1,0 +1,35 @@
+{
+  "id": "caption-cuts",
+  "title": "Caption cuts",
+  "category": "Transitions",
+  "added": "2026-12-31",
+  "order": 24,
+  "kind": "study",
+  "status": "refine",
+  "description": "Phrase cuts — Advance or go back one phrase at a time.",
+  "tags": [
+    "transitions",
+    "phrase cuts",
+    "fixed baseline",
+    "keyword highlight"
+  ],
+  "techniques": [
+    "fixed baseline",
+    "keyword highlight"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:24.900–00:28.200"
+    }
+  ],
+  "duration": 100,
+  "color": "#ffda24",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Next replaced the accented line, Back restored it, and the fifth phrase stopped advancing. Reset returned to the opening. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Compared state changes to recorded cuts. No fresh overlay or physical touch test. See analysis for differences."
+}

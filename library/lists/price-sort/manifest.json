@@ -1,0 +1,35 @@
+{
+  "id": "price-sort",
+  "title": "Animated price sort",
+  "category": "Lists",
+  "added": "2026-12-31",
+  "order": 10,
+  "kind": "study",
+  "status": "refine",
+  "workspace": true,
+  "description": "Sort a menu by price and follow each item as it moves to its new row.",
+  "tags": [
+    "café",
+    "lists",
+    "FLIP",
+    "price ordering"
+  ],
+  "techniques": [
+    "FLIP",
+    "price ordering"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:35.600–00:38.300"
+    }
+  ],
+  "duration": 390,
+  "color": "#1b1a24",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Cookie first → Salad first → Cookie first. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. At 133 ms Salad still had 5.8 px to travel, settling by 400 ms, close to the f1085–1097 interval. Four rapid presses ended with prices in ascending order. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

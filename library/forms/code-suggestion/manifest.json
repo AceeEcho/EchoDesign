@@ -1,0 +1,35 @@
+{
+  "id": "code-suggestion",
+  "title": "Code suggestion",
+  "category": "Forms",
+  "added": "2026-12-31",
+  "order": 15,
+  "kind": "study",
+  "status": "refine",
+  "description": "Parkinson’s law — Choose the fixed example or enter digits individually using the keypad or physical number keys.",
+  "tags": [
+    "forms",
+    "parkinson’s law",
+    "one-tap fill",
+    "segmented input"
+  ],
+  "techniques": [
+    "one-tap fill",
+    "segmented input"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:18.067–00:18.933"
+    }
+  ],
+  "duration": 230,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Empty → six slots filled → clear. Manual input stopped at six and backspace allowed correction. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

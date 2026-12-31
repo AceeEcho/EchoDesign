@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expanding action labels</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b1a24;--soft:#eef0f3;--blue:#344af0;--muted:#565861;--ease:cubic-bezier(.2,.78,.24,1)}
+body{margin:0;background:#111217;color:var(--ink);font:clamp(12px,3.6vw,20px)/1.24 Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:8px}
+main{width:min(100%,30em);min-width:0}
+section{background:#fcfbfd;border-radius:1.15em;padding:1.3em;position:relative}
+button,input{font:inherit;color:inherit}
+button{background:var(--soft);border:none;cursor:pointer;touch-action:manipulation;border-radius:9em;min-height:36px;padding:.52em 1em}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible{outline:3px solid #174de0;outline-offset:1px;box-shadow:0 0 0 5px white;z-index:8}
+.heavy{background:var(--accent);color:var(--on)}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+strong,h2{letter-spacing:-.045em;margin:0;line-height:1.1}
+small{font-size:.82em;color:var(--muted)}
+svg{display:block;width:1.25em;height:1.25em}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:360px){section{padding:.8em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+section{padding:1.5em;height:13em}
+strong{font-size:1.42em}
+.bar{display:flex;gap:3%;margin-top:2.4em}
+button{display:flex;align-items:center;justify-content:center;position:relative;padding:0;width:17%;aspect-ratio:1;min-height:0;height:clamp(36px,min(14vw,4.5em),91px);transition:width var(--d) var(--ease),color var(--d),background var(--d)}
+svg{width:1.55em;height:1.55em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+span{max-width:0;overflow:hidden;opacity:0;transition:all var(--d) var(--ease)}
+.hot{width:31%;background:var(--accent);color:var(--on)}
+.hot span{opacity:1;max-width:4em;margin-left:.42em}
+button[aria-pressed=true]:after{content:'✓';position:absolute;right:-.25em;top:-.38em;background:#214ebf;color:white;border-radius:1em;width:1.35em;line-height:1.35}
+@media(max-width:330px){section{padding:1em}.bar{gap:2%}button{font-size:.92em}.hot{width:33%}}
+main{font-size:min(1em,calc((100dvh - 16px)/13))}
+</style>
+</head>
+<body>
+<main><section><header><strong>Croissant</strong><small>Two left today</small></header><div class="bar"><button aria-label="Add" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Add</span></button><button aria-label="Share" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13v7h14v-7M12 15V3m-5 5 5-5 5 5"/></svg><span>Share</span></button><button aria-label="Save" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg><span>Save</span></button><button aria-label="Like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-7 8 6-1 12 7c6-8 19 1 0 14Z"/></svg><span>Like</span></button></div></section></main>
+<script>
+const accent='#1b1a24',duration=215
+const root=document.documentElement
+const $=s=>document.querySelector(s)
+const all=s=>Array.from(document.querySelectorAll(s))
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const time=()=>reduced.matches?0:duration
+root.style.setProperty('--d',duration+'ms')
+root.style.setProperty('--accent',accent)
+const rgb=accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+root.style.setProperty('--on',rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722>.179?'#000':'#fff')
+
+const actions=all('button')
+function reveal(target){actions.forEach(b=>b.classList.toggle('hot',target===b))}
+actions.forEach(b=>{
+ b.onpointerenter=e=>{if(e.pointerType!=='touch')reveal(b)}
+ b.onfocus=()=>reveal(b)
+ b.onpointerdown=()=>reveal(b)
+ b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')
+})
+$('.bar').onpointerleave=e=>{if(e.pointerType!=='touch')reveal($('button:focus-visible'))}
+$('.bar').onfocusout=e=>reveal(e.relatedTarget)
+</script>
+</body>
+</html>

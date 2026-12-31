@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant toolbar hints · adaptive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+main{width:min(270px,100%);padding:48px 0}
+div{background:white;padding:6px;border-radius:15px;display:flex}
+button{flex:1;font-size:23px;background:white}
+button i{font-family:Georgia}
+button[aria-pressed=true]{box-shadow:inset 0 -4px var(--accent);background:#d9e0ff}
+button.hint{background:#eeeef1}
+button.hint:after{content:attr(aria-label);position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 14px);background:var(--accent);color:white;padding:7px 10px;border-radius:7px;font:600 15px Arial;border:1px solid #ffffff40}
+main.custom button.hint:after{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main>
+<div role="group" aria-label="Formatting">
+<button aria-label="Bold" aria-pressed="false">B</button>
+<button aria-label="Italic" aria-pressed="false"><i>I</i></button>
+<button aria-label="Underline" aria-pressed="false"><u>U</u></button>
+<button aria-label="Link" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m9 15 6-6m-6 1 5-5a4 4 0 0 1 6 6l-4 4m-1-1-5 5a4 4 0 0 1-6-6l4-4"/></svg></button>
+</div>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw?.trim() && Number.isFinite(Number(raw)) ? Math.min(20000,Math.max(100,Number(raw))) : 300
+const accent=/^[0-9a-f]{6}$/i.test(params.get('color')) ? '#'+params.get('color') : '#18171b'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>{
+  const c=parseInt(hex,16)/255
+  return c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+})
+root.classList.toggle('custom',accent.toLowerCase()!=='#18171b')
+root.style.setProperty('--ink',.2126*r+.7152*g+.0722*b>.179?'#000':'#fff')
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const bar=$('div')
+let ready=false,timer,current
+function clear(){clearTimeout(timer);current?.classList.remove('hint');ready=false}
+function show(b){clearTimeout(timer);current?.classList.remove('hint');current=b;ready=true;b.classList.add('hint')}
+bar.onpointerleave=e=>{if(e.pointerType!=='touch')clear()}
+bar.onfocusin=e=>{if(e.target.matches(':focus-visible'))show(e.target)}
+bar.onfocusout=clear
+bar.onkeydown=e=>{if(e.key==='Escape')clear()}
+for(const b of bar.children){
+  b.onpointerenter=e=>{
+    if(e.pointerType==='touch')return
+    clearTimeout(timer)
+    if(ready)show(b)
+    else timer=setTimeout(()=>show(b),duration)
+  }
+  b.onclick=()=>{clearTimeout(timer);show(b);b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')}
+}
+</script>
+</html>

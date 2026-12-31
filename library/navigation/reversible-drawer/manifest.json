@@ -1,0 +1,36 @@
+{
+  "id": "reversible-drawer",
+  "title": "Interruptible drawer",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 12,
+  "kind": "study",
+  "status": "refine",
+  "workspace": true,
+  "description": "Reverse the menu mid-slide. The line below traces the drawer’s actual position.",
+  "tags": [
+    "café",
+    "navigation",
+    "interruptible slide",
+    "position trace"
+  ],
+  "techniques": [
+    "interruptible slide",
+    "position trace"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:42.067–00:45.100"
+    }
+  ],
+  "duration": 520,
+  "color": "#1b1a24",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. The drawer opened, reversed mid-slide and closed. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. The drawer covered 12.5% at 59 ms, 29% at 172 ms and 40% by 530 ms. The partial peak near f1280 depends on the reversal time. Rapid toggles and choosing Basket closed the drawer and stopped the trace. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

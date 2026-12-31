@@ -1,0 +1,11 @@
+{
+  "easing": "Mouse-only 1.05 scale over an inferred 160 ms ease-out.",
+  "durationMs": 160,
+  "phases": [
+    "Gate magnification by input capability",
+    "Keep touch geometry constant",
+    "Return on pointer exit"
+  ],
+  "sourceWindow": "00:21.333–00:23.233",
+  "samples": "Touch markers cross the first image at 21.77–22.07 s, then the second around 22.47. The improved cards keep their width through release at 23.00. The comparison shows 1.05 scale."
+}

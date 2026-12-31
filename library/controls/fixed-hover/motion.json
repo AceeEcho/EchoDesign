@@ -1,0 +1,10 @@
+{
+  "easing": "Estimated 160 ms ease-out.",
+  "durationMs": 160,
+  "phases": [
+    "Lift only the child",
+    "Return on exit unless pinned"
+  ],
+  "sourceWindow": "00:12.367–00:14.367",
+  "samples": "The pointer enters from below around 12.63 s. At 12.67 the disk is low, at 12.73 partway up, and at 12.80 high. The lower edge stays interactive through 14.0."
+}

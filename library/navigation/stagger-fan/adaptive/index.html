@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staggered action fan · adaptive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+main{height:194px}
+button{border-radius:50%;position:absolute;left:50%;bottom:29px;display:grid;place-items:center}
+#hub{z-index:2;background:var(--accent);width:60px;height:60px;margin-left:-30px}
+#hub svg{grid-area:1/1;transition:opacity calc(var(--time)*.4),transform calc(var(--time)*.4)}
+[aria-expanded=false] svg+svg,[aria-expanded=true] svg:first-child{opacity:0;transform:rotate(-45deg)}
+div button{width:49px;height:49px;bottom:34px;margin-left:-24.5px;background:#2c2c32;border:1px solid #ffffff22;color:white;transition:transform calc(var(--time)*.6) ease-out,opacity calc(var(--time)*.6);transform:translate(var(--x),var(--y));transition-delay:calc(var(--time)*var(--i)*.2)}
+div button:nth-child(1){--x:-78px;--y:-52px;--i:0}
+div button:nth-child(2){--x:0px;--y:-99px;--i:1}
+div button:nth-child(3){--x:78px;--y:-52px;--i:2}
+div[inert] button{transform:scale(.4);opacity:0;transition-delay:calc(var(--time)*(2 - var(--i))*.2)}
+[aria-pressed=true]{background:var(--accent);color:#111}
+output{position:absolute;bottom:0;width:100%}
+@media(max-width:240px){div button:nth-child(1){--x:-70px}div button:nth-child(3){--x:70px}}
+main.custom :is(#hub,[aria-pressed=true]){color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main>
+<button id="hub" aria-expanded="false" aria-controls="tools" aria-label="Tools"><svg viewBox="0 0 24 24"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="4"/></svg><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+<div id="tools" inert><button aria-pressed="false" aria-label="Reply"><svg viewBox="0 0 24 24"><path d="M10 5 4 11l6 6M4 11h9q7 0 7 8"/></svg></button><button aria-pressed="false" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button><button aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24"><path d="M12 20 4 12C-2 4 8 1 12 7 16 1 26 4 20 12Z"/></svg></button></div><output></output>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw?.trim() && Number.isFinite(Number(raw)) ? Math.min(20000,Math.max(100,Number(raw))) : 350
+const accent=/^[0-9a-f]{6}$/i.test(params.get('color')) ? '#'+params.get('color') : '#fafafa'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>{
+  const c=parseInt(hex,16)/255
+  return c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+})
+root.classList.toggle('custom',accent.toLowerCase()!=='#fafafa')
+root.style.setProperty('--ink',.2126*r+.7152*g+.0722*b>.179?'#000':'#fff')
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const hub=$('#hub'),tools=$('#tools')
+hub.onclick=()=>{
+  tools.inert=!tools.inert
+  hub.setAttribute('aria-expanded',!tools.inert)
+}
+root.onkeydown=e=>{if(e.key==='Escape'&&!tools.inert){hub.click();hub.focus()}}
+for(const b of tools.children)b.onclick=()=>{
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')
+  $('output').textContent=[...tools.children].filter(n=>n.getAttribute('aria-pressed')==='true').map(n=>n.ariaLabel).join(' · ')
+}
+</script>
+</html>

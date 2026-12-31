@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upfront cart total</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#111217;color:#15171b;font:15px/1.25 Arial,sans-serif;padding:8px}
+main{width:min(420px,100%);min-width:0;position:relative;min-height:270px;background:#fffcfd;border-radius:18px;padding:22px;box-shadow:0 9px 25px #0003}
+h1,h2,p{margin:0}
+h1{font-size:21px;letter-spacing:-.04em}
+h2{font-size:15px}
+small{display:block;font-size:13px;color:#515159}
+button,input,select{font:inherit;color:inherit;min-width:0;border:1px solid #888993;background:transparent;border-radius:8px;min-height:44px;padding:0 11px}
+input,select{width:100%}
+input::placeholder{color:#61616b}
+button,select,label:has(input[type=radio]){cursor:pointer;touch-action:manipulation}
+button{font-weight:600;transition:transform calc(var(--time)*.5) ease-out}
+button:enabled:active{transform:scale(.94)}
+button:disabled{cursor:default}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid #1950bc;outline-offset:2px}
+.primary{width:100%;border:0;background:#15171b;color:white}
+.primary[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;min-height:0;overflow:hidden;padding:0;white-space:nowrap}
+@keyframes reveal{from{opacity:0}to{opacity:1}}
+@media(max-width:375px),(max-height:290px){
+ body{font-size:14px}
+ main{min-height:204px;padding:12px;border-radius:14px}
+ h1{font-size:18px}
+ small{font-size:12px}
+ button,input,select{min-height:38px;padding:0 8px}
+}
+@media(max-height:225px){body{padding:4px}main{padding:9px;min-height:192px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+main{display:grid;gap:4px;font-variant-numeric:tabular-nums}
+p{margin:6px 0 12px}
+strong{font-size:1.12em}
+button{margin-top:10px}
+@media(max-height:290px),(max-width:375px){main{gap:1px}p{margin:2px 0 6px}button{margin-top:5px}}
+</style>
+</head>
+<body>
+<main aria-label="Upfront cart total">
+<h1>Your cart</h1>
+<p class="row"><b>Vanilla Whey ×1</b><b>$54.99</b></p>
+<div class="row">Subtotal <span>$54.99</span></div>
+<div class="row">Shipping <span>$12.00</span></div>
+<div class="row">Tax <span>$8.71</span></div>
+<strong class="row">Total <span></span></strong>
+<button class="primary" aria-live="polite"></button>
+</main>
+<script>
+const accent='#178258',duration=167
+const $=s=>document.querySelector(s)
+const root=document.documentElement.style
+const channel=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>channel(parseInt(hex,16)/255))
+const light=.2126*r+.7152*g+.0722*b
+root.setProperty('--ink',light>.179?'#000':'#fff')
+root.setProperty('--accent',accent)
+root.setProperty('--mark',light<.17?accent:'color-mix(in srgb,'+accent+' 42%,black)')
+root.setProperty('--time',duration+'ms')
+
+function confirmation(button,done){
+  const initial=button.textContent
+  const set=active=>{
+    button.setAttribute('aria-pressed',String(active))
+    button.textContent=active?'✓ '+done:initial
+    button.title=active?'Activate to undo':''
+  }
+  button.onclick=()=>set(button.getAttribute('aria-pressed')!=='true')
+  set(false)
+  return set
+}
+const total='$'+((5499+1200+871)/100).toFixed(2)
+$('strong span').textContent=total
+$('button').textContent='Checkout · '+total
+confirmation($('button'),'Order placed')
+</script>
+</body>
+</html>

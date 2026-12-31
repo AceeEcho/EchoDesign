@@ -1,0 +1,38 @@
+{
+  "id": "expandable-navigation",
+  "title": "Expandable navigation",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 4,
+  "kind": "study",
+  "status": "refine",
+  "description": "Select an icon to open its label as the previous destination folds away.",
+  "tags": [
+    "navbar",
+    "navigation",
+    "selection",
+    "width exchange",
+    "clipped label",
+    "crossfade"
+  ],
+  "techniques": [
+    "width exchange",
+    "clipped label",
+    "crossfade"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhnWekfpa5v/",
+      "creator": "@tech.with.arya",
+      "time": "00:00.000–00:07.000"
+    }
+  ],
+  "duration": 1167,
+  "color": "#f06b50",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the offline gallery. Work stayed current over 7 s after pointer exit. Repeated clicks and rapid reversal through Home settled on About. Checked hover without activation, arrow wrapping, Enter, Space, emulated taps, reduced motion and replay. Tested 220–1280 px standalone, 403 px tiles and 280/703 px stages. Adaptive matched defaults and settled at the 100 and 20000 ms limits. No frame callbacks or running transitions during 320 ms idle samples. Work expanded from 83.4 to 186.8 px against about 184 px in the recording. Compared against saved measurements only. Timing and styling remain estimates. No physical touch test."
+}

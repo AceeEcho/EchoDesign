@@ -1,0 +1,37 @@
+{
+  "id": "options-scale",
+  "title": "Options menu scale",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 2,
+  "kind": "study",
+  "status": "refine",
+  "description": "Unfold an options list from nearly full size while the rows fade in.",
+  "tags": [
+    "controls",
+    "options",
+    "scale",
+    "menu",
+    "scale fade"
+  ],
+  "techniques": [
+    "menu",
+    "scale fade"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:02.033–00:03.767"
+    }
+  ],
+  "duration": 140,
+  "color": "#445bce",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. One note → Delete → zero. New note received focus, Duplicate produced two and Edit changed the status. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 1844 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The panel grows from 0.95. The 70 ms exit is inferred from the short outside-press sequence. Compared with saved timing notes only. Physical touch and other engines untested."
+}

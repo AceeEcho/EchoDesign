@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch-safe art cards · adaptive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+main{width:min(304px,94%);display:grid;gap:13px}
+button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 22px 8px 8px;transition:transform var(--time) ease-out}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--accent)}
+button[aria-pressed=true]:after{content:'✓';position:absolute;top:5px;right:6px}
+span{width:39%;flex:none}
+svg{width:100%;height:auto;border-radius:6px;stroke:none}
+b{font-size:clamp(12px,4.8vw,16px)}
+small{display:block;margin-top:5px;color:#45454a;font-weight:400}
+button:focus-visible{transform:scale(1.05)}
+@media(hover:hover){button.mouse:hover{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main>
+<button aria-pressed="false"><span></span><b>The Great Wave<small>Hokusai, 1831</small></b></button>
+<button aria-pressed="false"><span></span><b>The Starry Night<small>Van Gogh, 1889</small></b></button>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw?.trim() && Number.isFinite(Number(raw)) ? Math.min(20000,Math.max(100,Number(raw))) : 160
+const accent=/^[0-9a-f]{6}$/i.test(params.get('color')) ? '#'+params.get('color') : '#4569c7'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const prints=[
+  '<svg viewBox="0 0 120 72" aria-hidden="true"><rect width="120" height="72" fill="#eee3ca"/><circle cx="91" cy="20" r="11" fill="#d99871"/><path fill="#849396" d="M44 65 85 35 120 57V72H44"/><path fill="#1b3e56" d="M0 44Q22 -12 60 21Q24 14 42 45T120 49V72H0"/><path stroke="#83b3c7" stroke-width="7" d="M0 58Q16 37 28 29Q40 83 119 56M0 65Q16 58 26 47Q50 79 96 69"/><path stroke="white" stroke-width="4" d="M0 44Q21 -9 62 21L50 19 56 25 46 22 49 29M3 62Q23 40 39 54T88 65"/></svg>',
+  '<svg viewBox="0 0 120 72" aria-hidden="true"><rect width="120" height="72" fill="#263663"/><g stroke="#7793ac" stroke-width="5"><path d="M0 13Q34 0 57 25T120 30M0 24Q26 10 54 33T120 39M5 44C80 13 55 71 120 44"/></g><path stroke="#dfcb72" stroke-width="7" d="M91 12a8 8 0 1 0 8 8M44 14h1M15 27h1M69 30h1"/><path fill="#101e32" d="M0 65 15 55 25 13 32 54 65 61 98 50 120 54V72H0"/></svg>'
+]
+
+root.querySelectorAll('button').forEach((b,i)=>{
+  b.firstElementChild.innerHTML=prints[i]
+  b.onpointerenter=e=>b.classList.toggle('mouse',e.pointerType==='mouse')
+  b.onpointerdown=e=>{if(e.pointerType==='touch')b.classList.remove('mouse')}
+  b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')
+})
+</script>
+</html>

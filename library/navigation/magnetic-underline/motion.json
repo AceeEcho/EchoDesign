@@ -1,0 +1,74 @@
+{
+  "duration": 1400,
+  "easing": "Smoothstep, p = t²(3 − 2t). Add a half-sine width pulse proportional to the square root of travel distance.",
+  "phases": [
+    "Anchor a short stroke on the baseline.",
+    "Lead with the destination edge as the stroke stretches.",
+    "Bring the trailing edge in while decelerating to the new center."
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "intervalSeconds": [
+      0,
+      7
+    ],
+    "row": 2,
+    "columns": [
+      "frame",
+      "leftX",
+      "rightX"
+    ],
+    "samples": [
+      [
+        0,
+        172,
+        243
+      ],
+      [
+        36,
+        296,
+        345
+      ],
+      [
+        45,
+        296,
+        370
+      ],
+      [
+        55,
+        323,
+        417
+      ],
+      [
+        65,
+        372,
+        458
+      ],
+      [
+        80,
+        420,
+        468
+      ],
+      [
+        125,
+        544,
+        594
+      ],
+      [
+        160,
+        350,
+        489
+      ],
+      [
+        200,
+        170,
+        220
+      ]
+    ],
+    "precision": "Approximate source observations. Duration and easing are fitted per action."
+  }
+}

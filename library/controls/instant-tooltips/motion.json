@@ -1,0 +1,11 @@
+{
+  "easing": "First dwell estimated at 300 ms. Subsequent hints are immediate.",
+  "durationMs": 300,
+  "phases": [
+    "Wait on first mouse entry",
+    "Exchange adjacent hints immediately",
+    "Clear on exit"
+  ],
+  "sourceWindow": "00:03.833–00:05.367",
+  "samples": "Bold visible at 3.87 s becomes Italic at 3.97. The pointer reaches Underline near 4.47 and Link by 5.00. Adjacent hints appear without a visible gap or slide."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "step-glide",
+  "title": "Step glide",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 11,
+  "kind": "study",
+  "status": "refine",
+  "description": "Carry a step label along a gold progress line with a slow start and stop.",
+  "tags": [
+    "navigation",
+    "step",
+    "glide",
+    "ease-in-out",
+    "progress track"
+  ],
+  "techniques": [
+    "ease-in-out",
+    "progress track"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:18.800–00:21.233"
+    }
+  ],
+  "duration": 450,
+  "color": "#edb229",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Build → Share → Build moved both indicator and rail. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2543 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. The label passes Launch. The fitted 450 ms curve targets 10%, 37% and 90% at 130, 200 and 330 ms. Compared with saved timing notes only. Physical touch and other engines untested."
+}

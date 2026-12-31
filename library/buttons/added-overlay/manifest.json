@@ -1,0 +1,33 @@
+{
+  "id": "added-overlay",
+  "title": "Added",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 52,
+  "kind": "variant",
+  "parent": "cart-drop",
+  "status": "refine",
+  "description": "Cover a list item with an Added confirmation.",
+  "tags": [
+    "overlay crossfade",
+    "buttons",
+    "added"
+  ],
+  "techniques": [
+    "overlay crossfade"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhkzxZGSnQz/",
+      "creator": "@kawai_design_ig",
+      "time": "00:00.000–00:10.000"
+    }
+  ],
+  "color": "#315bea",
+  "duration": 1300,
+  "validation": "Offline Chrome 159, Faithful and Adaptive. Gallery action, notes, reference payload and custom accent checked. Standalone keyboard at 740×425 and reduced-motion emulated touch at 220×212. Keyboard sequence “On” then “Off”. Pointer test at 262×146 ended at “On” after 10.3 s away with no ongoing animations. Adaptive duration bounds and fallback checked. Grid poses compared visually. Small source cells limit timing and shape accuracy. No hardware touch test."
+}

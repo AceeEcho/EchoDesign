@@ -1,0 +1,35 @@
+{
+  "id": "event-disclosure",
+  "title": "Event details",
+  "category": "Forms",
+  "added": "2026-12-31",
+  "order": 8,
+  "kind": "study",
+  "status": "refine",
+  "description": "Progressive disclosure — Use Fewer options and More options to collapse and expand.",
+  "tags": [
+    "forms",
+    "progressive disclosure",
+    "height collapse",
+    "disclosure"
+  ],
+  "techniques": [
+    "height collapse",
+    "disclosure"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgDL0qsR_uD/",
+      "creator": "@charles.unemployed",
+      "time": "00:09.433–00:10.767"
+    }
+  ],
+  "duration": 260,
+  "color": "#385ed4",
+  "validation": "Chrome 159, Faithful and Adaptive offline and in the bundled gallery. Expanded → compact → expanded. The repeat edit survived and collapsed inputs became inert. Checked pointer, Tab, keyboard reversal, emulated touch, reduced motion, persistence, 320 × 228 and 800 × 510 layouts and Adaptive limits. Sampled motion against recorded poses. No fresh overlay or physical touch test. See analysis for differences."
+}

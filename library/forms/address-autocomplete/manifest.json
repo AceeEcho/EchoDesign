@@ -1,0 +1,33 @@
+{
+  "id": "address-autocomplete",
+  "title": "Address autocomplete",
+  "category": "Forms",
+  "added": "2026-12-31",
+  "order": 28,
+  "kind": "study",
+  "status": "refine",
+  "description": "Choose a street suggestion to populate four editable fields with staggered checks.",
+  "tags": [
+    "form",
+    "address",
+    "suggestions"
+  ],
+  "techniques": [
+    "autocomplete",
+    "staggered checks"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:32.833–00:37.233"
+    }
+  ],
+  "duration": 933,
+  "color": "#178258",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. 123 Ki opened three options. Selection filled four fields, editing City removed one check and reselecting restored all four. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared check delays with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

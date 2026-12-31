@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options menu scale · adaptive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+main{width:min(246px,100%);display:grid;gap:6px;text-align:left;color:#18181b}
+#trigger{display:flex;align-items:center;gap:10px;padding:0 14px;justify-self:start}
+#trigger svg{margin-left:auto;width:16px}
+section{background:#fcfcfd;padding:5px;border-radius:12px;box-shadow:0 6px 18px #0003;transition:transform var(--time) ease-out,opacity var(--time) ease-out}
+section[inert]{transition-duration:calc(var(--time)*.5);opacity:0;transform:scale(.95);pointer-events:none}
+section button{background:none;width:100%;display:flex;align-items:center;text-align:left;gap:10px;font-weight:500;padding:0 10px}
+section button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 16%,white)}
+section button svg{width:17px}
+output{position:absolute;top:50px;left:0;width:100%;text-align:center}
+output{transition:visibility 0s calc(var(--time)*.5)}
+main:has([aria-expanded=true]) output{visibility:hidden;transition:none}
+
+section button:last-child{color:#ad123b}
+section button:disabled{opacity:.5}
+#trigger{border-bottom:2px solid var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main>
+<button id="trigger" aria-expanded="false" aria-controls="actions">••• Options <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button>
+<section id="actions" inert>
+<button><svg viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM15 5l4 4"/></svg>Edit</button>
+<button><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V3h12v2"/></svg>Duplicate</button>
+<button><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15"/></svg>Delete</button>
+</section><output>1 note</output>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw?.trim() && Number.isFinite(Number(raw)) ? Math.min(20000,Math.max(100,Number(raw))) : 140
+const accent=/^[0-9a-f]{6}$/i.test(params.get('color')) ? '#'+params.get('color') : '#445bce'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const trigger=$('#trigger'), panel=$('section')
+function openPanel(on,focus=false){
+  trigger.setAttribute('aria-expanded',on)
+  panel.inert=!on
+  if(focus)(on?panel.querySelector('button:enabled'):trigger).focus()
+}
+trigger.onclick=()=>openPanel(panel.inert,true)
+document.addEventListener('pointerdown',e=>{
+  if(!panel.contains(e.target)&&!trigger.contains(e.target))openPanel(false)
+})
+root.onkeydown=e=>{
+  if(e.key==='Escape')openPanel(false,true)
+  if(!['ArrowUp','ArrowDown'].includes(e.key)||e.target.matches('textarea'))return
+  e.preventDefault()
+  const buttons=[...panel.querySelectorAll('button:enabled')]
+  openPanel(true)
+  const i=buttons.indexOf(e.target)
+  buttons[(i<0?(e.key==='ArrowDown'?0:buttons.length-1):(i+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length)].focus()
+}
+
+let count=1,editing=false
+const [edit,duplicate,remove]=panel.querySelectorAll('button')
+function report(){
+  $('output').textContent=count+(count===1?' note':' notes')+(editing?' · Editing':'')
+  edit.lastChild.data=editing?'Finish editing':'Edit'
+  edit.disabled=remove.disabled=!count
+  duplicate.lastChild.data=count?'Duplicate':'New note'
+  openPanel(false,true)
+}
+edit.onclick=()=>{editing=!editing;report()}
+duplicate.onclick=()=>{count++;report()}
+remove.onclick=()=>{count--;editing=false;report()}
+</script>
+</html>

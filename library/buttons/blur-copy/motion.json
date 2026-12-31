@@ -1,0 +1,10 @@
+{
+  "easing": "Estimated 240 ms crossfade with up to 2 px blur per layer.",
+  "durationMs": 240,
+  "phases": [
+    "Soften and fade the old glyph",
+    "Sharpen the incoming glyph in the same slot"
+  ],
+  "sourceWindow": "00:25.333–00:27.567",
+  "samples": "Pointer press near 25.47 s. At 25.53 both marks soften, green dominates by 25.60 and resolves by 25.70. Reverse begins near 26.40, overlaps near 26.50 and clears by 26.63. Caption specifies 2 px blur."
+}

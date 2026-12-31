@@ -1,0 +1,36 @@
+{
+  "id": "expanding-actions",
+  "title": "Expanding action labels",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 8,
+  "kind": "variant",
+  "parent": "next-arrow",
+  "status": "refine",
+  "description": "Explore four actions as each circle opens into a labeled pill. Activate one to mark it.",
+  "tags": [
+    "café",
+    "buttons",
+    "hover expansion",
+    "sibling reflow"
+  ],
+  "techniques": [
+    "hover expansion",
+    "sibling reflow"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:28.533–00:30.567"
+    }
+  ],
+  "duration": 215,
+  "color": "#1b1a24",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. Add → checked → clear. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. The hovered button measured 1.71 resting widths at 79 ms and 1.82 at 216–217 ms, close to f872. Hover alone left the flags clear. Add and Like could both stay selected. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

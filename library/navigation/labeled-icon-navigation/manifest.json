@@ -1,0 +1,33 @@
+{
+  "id": "labeled-icon-navigation",
+  "title": "Labeled icon navigation",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 26,
+  "kind": "study",
+  "status": "refine",
+  "description": "Switch between five labeled destinations while the navigation stays in place.",
+  "tags": [
+    "navigation",
+    "icons",
+    "tabs"
+  ],
+  "techniques": [
+    "active destination",
+    "content fade"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:23.167–00:27.900"
+    }
+  ],
+  "duration": 233,
+  "color": "#b85b18",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. Visited all five destinations, returned Home and finished on Saved items with its active caption. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared destination fade with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

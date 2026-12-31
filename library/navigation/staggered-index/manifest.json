@@ -1,0 +1,35 @@
+{
+  "id": "staggered-index",
+  "title": "Staggered index",
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 15,
+  "kind": "study",
+  "status": "refine",
+  "workspace": true,
+  "description": "Open the numbered index, then move the highlight to any of the thirteen topics.",
+  "tags": [
+    "café",
+    "navigation",
+    "staggered reveal",
+    "tracking highlight"
+  ],
+  "techniques": [
+    "staggered reveal",
+    "tracking highlight"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhbYXXMIKDS/",
+      "creator": "Niki Aroca",
+      "time": "00:01.833–00:04.567"
+    }
+  ],
+  "duration": 900,
+  "color": "#bfa6e7",
+  "validation": "Chrome 159, Faithful and Adaptive, standalone and in the served and offline galleries. Mouse, keyboard and emulated touch including reduced motion. 13 → expanded → topic selected. State persisted beyond the recorded interval and animation work stopped. Checked 324 × 228, 400 × 268 and expanded views. Four rows exceeded 10% opacity by 235 ms, twelve by 635 ms and thirteen by 901 ms. The middle of the reveal runs ahead of f74. Up wrapped to the last topic. Short previews scroll within the list. Compared with recorded frame notes only. No fresh footage comparison or physical touch test."
+}

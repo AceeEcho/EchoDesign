@@ -1,0 +1,21 @@
+{
+  "easing": "Estimated cubic-bezier(.35,.43,.37,1) detail expansion and cubic-bezier(.2,.78,.24,1) image resize",
+  "duration": 290,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      465,
+      539
+    ]
+  },
+  "phases": [
+    "The middle of three cards is pressed at f481.",
+    "By f484 the caption vanishes and its backing covers about two thirds of the shelf.",
+    "At f486 the photo has traveled left, details enter from the right and the two other cards fade.",
+    "At f490 the picture occupies 46%.",
+    "The close around f520 reverses the geometry."
+  ],
+  "input": "Choose any card. Add records a local quantity. Close with × or Escape. The selected card regains focus and keeps its quantity. The source shows only Croissant and its close action. Other products and repeated adds are inferred."
+}

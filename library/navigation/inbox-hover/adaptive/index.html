@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox highlight · adaptive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+main{background:white;border-radius:14px;padding:5px}
+button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;text-align:left;font-weight:600;padding:0 24px 0 8px;background:white}
+button:before{content:'';width:19px;height:19px;background:var(--dot);border-radius:50%;flex:none}
+small{margin-left:auto;font-size:13px;color:#454651;font-weight:400}
+button[aria-pressed=true]{box-shadow:inset -4px 0 #243c82}
+button[aria-pressed=true]:after{content:'✓';position:absolute;right:8px;color:inherit}
+button:active:before{transform:scale(.8)}
+button:before{transition:transform var(--time)}
+
+em{font:400 13px Arial;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#484954}
+button:focus-visible{background:var(--accent)}
+@media(hover:hover){button:hover{background:var(--accent)}}
+@media(min-height:246px){button{min-height:44px}}
+@media(max-height:225px){body{padding-block:4px}button,input{min-height:38px;height:38px}}
+@media(max-width:240px){button{gap:5px;font-size:14px}small{font-size:12px}}
+main.custom :is(button:focus-visible,button:focus-visible :is(small,em)){color:var(--ink)}
+@media(hover:hover){main.custom :is(button:hover,button:hover :is(small,em)){color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+</style>
+<main>
+<button aria-pressed="false" style="--dot:#4063da">Ada <em>Study notes</em><small>9:41</small></button>
+<button aria-pressed="false" style="--dot:#147b83">Hokusai <em>New print</em><small>9:12</small></button>
+<button aria-pressed="false" style="--dot:#d17a17">Vincent <em>Night sky</em><small>8:57</small></button>
+<button aria-pressed="false" style="--dot:#a46418">Klimt <em>Gold leaf</em><small>8:30</small></button>
+<button aria-pressed="false" style="--dot:#6322cc">Vermeer <em>The pearl</em><small>8:02</small></button>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw?.trim() && Number.isFinite(Number(raw)) ? Math.min(20000,Math.max(100,Number(raw))) : 120
+const accent=/^[0-9a-f]{6}$/i.test(params.get('color')) ? '#'+params.get('color') : '#d6dbe6'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>{
+  const c=parseInt(hex,16)/255
+  return c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+})
+root.classList.toggle('custom',accent.toLowerCase()!=='#d6dbe6')
+root.style.setProperty('--ink',.2126*r+.7152*g+.0722*b>.179?'#000':'#fff')
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const list=[...root.querySelectorAll('button')]
+function choose(b){
+  const selected=b.getAttribute('aria-pressed')!=='true'
+  for(const item of list)item.setAttribute('aria-pressed',item===b&&selected)
+}
+
+for(const b of list)b.onclick=()=>choose(b)
+</script>
+</html>

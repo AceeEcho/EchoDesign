@@ -1,0 +1,40 @@
+{
+  "id": "icon-rail",
+  "title": "Icon rail",
+  "workspace": true,
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 40,
+  "kind": "study",
+  "status": "refine",
+  "description": "Choose a destination from the fixed icon column. A soft square follows the selection and the page title updates.",
+  "tags": [
+    "side navigation",
+    "sidebar",
+    "menu",
+    "Instagram",
+    "persistent rail",
+    "sliding highlight",
+    "icon navigation"
+  ],
+  "techniques": [
+    "persistent rail",
+    "sliding highlight",
+    "icon navigation"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Df5TYQDoAQ3/",
+      "creator": "@aletmp.design",
+      "time": "00:04.433–00:05.533"
+    }
+  ],
+  "duration": 267,
+  "color": "#8ecff4",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. The title passed Dashboard and Projects on the way from Home to Inbox. The highlight reached rows 1.00 and 2.01 at frames 139 and 141. Mouse, keyboard focus, Enter, Space, emulated taps and rapid reversals passed. Selection persisted for 12.6 s standalone. Checked 280 × 228 to 900 × 760 and mobile and desktop gallery views. Reduced motion settled immediately. Compared geometry with saved 30 fps estimates only. No fresh footage comparison or hardware touch test."
+}

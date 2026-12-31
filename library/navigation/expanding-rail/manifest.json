@@ -1,0 +1,40 @@
+{
+  "id": "expanding-rail",
+  "title": "Expanding rail",
+  "workspace": true,
+  "category": "Navigation",
+  "added": "2026-12-31",
+  "order": 50,
+  "kind": "study",
+  "status": "refine",
+  "description": "Expand the icon strip to reveal labels over the page. Collapse it and keep the selected icon in place.",
+  "tags": [
+    "side navigation",
+    "sidebar",
+    "menu",
+    "Instagram",
+    "expanding rail",
+    "label fade",
+    "width animation"
+  ],
+  "techniques": [
+    "expanding rail",
+    "label fade",
+    "width animation"
+  ],
+  "stack": [
+    "CSS",
+    "SVG",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Df5TYQDoAQ3/",
+      "creator": "@aletmp.design",
+      "time": "00:05.700–00:06.800"
+    }
+  ],
+  "duration": 300,
+  "color": "#8ecff4",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. The rail widened from 22% through 53.5% at frame 176 to 67%. Projects stayed selected after folding and reopening. Mouse, keyboard focus, Enter, Space, emulated taps and rapid reversals passed. Selection persisted for 12.6 s standalone. Checked 280 × 228 to 900 × 760 and mobile and desktop gallery views. Reduced motion settled immediately. Compared geometry with saved 30 fps estimates only. No fresh footage comparison or hardware touch test."
+}

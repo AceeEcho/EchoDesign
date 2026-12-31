@@ -1,0 +1,23 @@
+{
+  "easing": "Delayed ease out on each check",
+  "phases": [
+    "Offer local street matches",
+    "Fill all fields together",
+    "Reveal street, city, province and postal checks in reading order"
+  ],
+  "reference": {
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "range": "00:32.833–00:37.233",
+    "frames": [
+      985,
+      1116
+    ],
+    "observations": "At f1014 the prefix is 123 K. At f1020–1024 a three-row list opens under 123 Ki. The top row highlights at f1039. All four values appear at f1041 as the menu fades and are clear at f1042. Checks first appear near f1047, f1052, f1058 and f1064, with the last solid by f1068. The lower grid has two equal columns."
+  },
+  "durationMs": 933,
+  "implementation": "Estimated response duration. User input controls all holds and state changes."
+}

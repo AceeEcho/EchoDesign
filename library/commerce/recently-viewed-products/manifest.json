@@ -1,0 +1,33 @@
+{
+  "id": "recently-viewed-products",
+  "title": "Recently viewed products",
+  "category": "Commerce",
+  "added": "2026-12-31",
+  "order": 30,
+  "kind": "study",
+  "status": "refine",
+  "description": "Reopen a recent product, then go back to see it first in the list.",
+  "tags": [
+    "shop",
+    "recent",
+    "products"
+  ],
+  "techniques": [
+    "recent history",
+    "detail transition"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:42.867–00:48.367"
+    }
+  ],
+  "duration": 267,
+  "color": "#178258",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. Opening Matcha and going back moved it first. Filtering for chocolate opened a different item with independent cart state. Rapid Back and reopen kept the latest product. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared detail entrance with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

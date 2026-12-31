@@ -1,0 +1,40 @@
+{
+  "id": "print-flight",
+  "title": "Print flight",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 18,
+  "kind": "variant",
+  "parent": "cart-drop",
+  "status": "refine",
+  "description": "Lift a print, enlarge its shadow in flight and tuck it into the cart.",
+  "tags": [
+    "buttons",
+    "print",
+    "flight",
+    "cart",
+    "arc",
+    "dynamic shadow"
+  ],
+  "techniques": [
+    "cart",
+    "arc",
+    "dynamic shadow"
+  ],
+  "stack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DgQVS1SR235/",
+      "creator": "Charles Liu",
+      "time": "00:32.467–00:34.433"
+    }
+  ],
+  "duration": 500,
+  "color": "#bb1337",
+  "validation": "Chrome 159 offline, Faithful and Adaptive. Two print choices brought the count from zero to four. Clearing canceled duplicates and reset the badge. Mouse activation and return in the bundle and standalone. Standalone keyboard, emulated taps, reduced motion, rapid input and Adaptive clamps passed. Checked persistence after 2076 ms with no ongoing animation frames at rest. Checked narrow and expanded layouts. Peak scale targets 1.3 at about 130 ms. The count updates on input instead of waiting for landing. Sketches replace the prints. Compared with saved timing notes only. Physical touch and other engines untested."
+}

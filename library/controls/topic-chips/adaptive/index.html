@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filter Chips</title>
+<style>
+*{box-sizing:border-box}
+:root{font:700 clamp(14px,min(6.65vw,9vh),25px)/1.15 Arial,sans-serif;background:#0c0d10;--k:#192434;--a:#315bea;--fg:white;--p:#dbe4ef;color:var(--k)}
+body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
+main,button{display:flex;position:relative;align-items:center;justify-content:center}
+button,input{font:inherit;appearance:none;border:none;padding:0;margin:0;background:var(--p);color:inherit;border-radius:.58rem}
+button{min-height:2.8rem;min-width:2.6rem;touch-action:manipulation;user-select:none;cursor:pointer}
+input{width:11.7rem;height:3rem;min-width:0;padding:0 .85rem}
+input:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:3px;box-shadow:0 0 0 3px #1d397d;z-index:5}
+[hidden]{display:none!important}
+output{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+svg{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+i{font-style:normal}
+button,i,span,b,path{transition:transform var(--d) ease,translate var(--d) ease,rotate var(--d) ease,scale var(--d) ease,background-color calc(var(--d)*.55),color calc(var(--d)*.55),opacity calc(var(--d)*.6),width var(--d) ease,height var(--d) ease}
+
+main{gap:.5rem}
+button{border-radius:3rem;width:3.5rem}
+button[aria-pressed=true]{background:var(--a);color:var(--fg)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<main aria-label="Filter Chips"><button>Art</button><button>UX</button><button>AI</button></main>
+<output aria-live="polite"></output>
+<script>
+const $=(s,scope=document)=>scope.querySelector(s)
+const all=s=>[...document.querySelectorAll(s)]
+const main=$('main'),buttons=all('button'),b=buttons[0]
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
+const report=text=>{$('output').textContent=text}
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw&&Number.isFinite(Number(raw))?clamp(Number(raw),100,20000):480
+const color=params.get('color')
+if(/^[0-9a-f]{6}$/i.test(color)){
+  const [r,g,b]=color.match(/../g).map(part=>parseInt(part,16)/255).map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+  main.style.setProperty('--a','#'+color)
+  main.style.setProperty('--fg',.2126*r+.7152*g+.0722*b>.179?'#000':'#fff')
+}
+main.style.setProperty('--d',duration+'ms')
+
+buttons.forEach((el,i)=>{
+  el.setAttribute('aria-pressed','false')
+  el.onclick=()=>{
+    el.setAttribute('aria-pressed',el.getAttribute('aria-pressed')!=='true')
+    report(buttons.map(x=>Number(x.getAttribute('aria-pressed')==='true')).join(''))
+  }
+})
+</script>
+</html>

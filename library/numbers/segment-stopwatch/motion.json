@@ -1,0 +1,54 @@
+{
+  "duration": 100,
+  "easing": "Discrete content changes. Short ease-out feedback on the controls.",
+  "phases": [
+    "00.00",
+    "00.06",
+    "00.20",
+    "01.83",
+    "24.90",
+    "held"
+  ],
+  "reference": {
+    "interval": "00:00.000–00:28.200",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 0,
+        "time": "00:00.000",
+        "observed": "00.00"
+      },
+      {
+        "frame": 2,
+        "time": "00:00.067",
+        "observed": "00.06"
+      },
+      {
+        "frame": 6,
+        "time": "00:00.200",
+        "observed": "00.20"
+      },
+      {
+        "frame": 55,
+        "time": "00:01.833",
+        "observed": "01.83"
+      },
+      {
+        "frame": 747,
+        "time": "00:24.900",
+        "observed": "24.90"
+      },
+      {
+        "frame": 845,
+        "time": "00:28.167",
+        "observed": "held"
+      }
+    ]
+  },
+  "trigger": "Start, pause, resume or reset the clock",
+  "reducedMotion": "Apply state immediately."
+}

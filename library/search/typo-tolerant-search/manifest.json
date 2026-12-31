@@ -1,0 +1,33 @@
+{
+  "id": "typo-tolerant-search",
+  "title": "Typo-tolerant search",
+  "category": "Search",
+  "added": "2026-12-31",
+  "order": 25,
+  "kind": "study",
+  "status": "refine",
+  "description": "Find sneakers from a misspelled query and choose a suggestion to reveal products.",
+  "tags": [
+    "autocomplete",
+    "search",
+    "products"
+  ],
+  "techniques": [
+    "fuzzy matching",
+    "results fade"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dg5dwfkizu0/",
+      "creator": "@theecommguy",
+      "time": "00:17.033–00:23.133"
+    }
+  ],
+  "duration": 233,
+  "color": "#f8eae1",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled. The sneekers list closed on Escape, reopened and produced three results. An unmatched query cleared them and a new selection restored them. Checked mouse, keyboard, emulated touch with reduced motion, narrow and wide layouts, Adaptive bounds and 6.4 s idle retention. Compared result fade with 30 fps samples. Timing and geometry approximate. No physical touch or other engines tested."
+}

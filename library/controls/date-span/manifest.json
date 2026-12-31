@@ -1,0 +1,33 @@
+{
+  "id": "date-span",
+  "title": "Date Range",
+  "category": "Controls",
+  "added": "2026-12-31",
+  "order": 38,
+  "kind": "study",
+  "status": "refine",
+  "description": "Fill consecutive dates between two endpoints.",
+  "tags": [
+    "range fill",
+    "controls",
+    "date",
+    "range"
+  ],
+  "techniques": [
+    "range fill"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhkzxZGSnQz/",
+      "creator": "@kawai_design_ig",
+      "time": "00:00.000–00:10.000"
+    }
+  ],
+  "color": "#315bea",
+  "duration": 1200,
+  "validation": "Offline Chrome 159, Faithful and Adaptive. Gallery action, notes, reference payload and custom accent checked. Standalone keyboard at 740×425 and reduced-motion emulated touch at 220×212. Keyboard sequence “13 to 13” then “None”. Pointer test at 262×146 ended at “13 to 13” after 10.3 s away with no ongoing animations. Adaptive duration bounds and fallback checked. Reverse date selection 16 then 12 filled 12–16. Grid poses compared visually. Small source cells limit timing and shape accuracy. No hardware touch test."
+}

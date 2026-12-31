@@ -1,0 +1,56 @@
+{
+  "sourceWindow": "00:22.267–00:26.100",
+  "sourceFps": 30,
+  "viewportPx": [
+    720,
+    1280
+  ],
+  "restGeometryPx": "130 × 130 at (360, 532)",
+  "durationMs": 420,
+  "easing": "Ease-out expansion and chip lift, then a right-to-left sweep.",
+  "phases": [
+    "A round lens expands into a 608 px field with a mint caret.",
+    "Characters appear progressively.",
+    "A smaller chip lifts over the right edge with a spot of reflected light below.",
+    "The chip rejoins that edge around 25 s.",
+    "A teal wipe overtakes the text and resolves into a narrower count."
+  ],
+  "keyframes": [
+    {
+      "seconds": 22.5,
+      "observation": "lens"
+    },
+    {
+      "seconds": 22.7,
+      "observation": "widening"
+    },
+    {
+      "seconds": 23,
+      "observation": "Li"
+    },
+    {
+      "seconds": 23.6,
+      "observation": "Liquid gla"
+    },
+    {
+      "seconds": 23.8,
+      "observation": "Liquid glass"
+    },
+    {
+      "seconds": 24,
+      "observation": "3 matches"
+    },
+    {
+      "seconds": 25,
+      "observation": "merge"
+    },
+    {
+      "seconds": 25.2,
+      "observation": "check"
+    },
+    {
+      "seconds": 25.4,
+      "observation": "3 found"
+    }
+  ]
+}

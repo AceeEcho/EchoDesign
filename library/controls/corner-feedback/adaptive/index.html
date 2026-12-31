@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner feedback · adaptive</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111217;color:#17171b;font:500 15px/1.2 Arial,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:8px}
+main{width:min(320px,100%);min-width:0;position:relative;text-align:center}
+button,input,textarea{font:inherit;color:inherit}
+button{position:relative;min-height:44px;min-width:44px;border:0;background:#fcfcfd;border-radius:10px;cursor:pointer;touch-action:manipulation;font-weight:600}
+:focus-visible{outline:2px solid #151821;outline-offset:1px;box-shadow:0 0 0 5px #fff;z-index:5}
+svg{width:22px;height:22px;vertical-align:middle;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+output{display:block;color:#ececf2;font-size:14px;min-height:17px;margin-top:10px}
+main{width:min(246px,100%);display:grid;gap:6px;text-align:left;color:#18181b}
+#trigger{display:flex;align-items:center;gap:10px;padding:0 14px;justify-self:start}
+#trigger svg{margin-left:auto;width:16px}
+section{background:#fcfcfd;padding:5px;border-radius:12px;box-shadow:0 6px 18px #0003;transition:transform var(--time) ease-out,opacity var(--time) ease-out}
+section[inert]{transition-duration:calc(var(--time)*5/9);opacity:0;transform:scale(.95);pointer-events:none}
+section button{background:none;width:100%;display:flex;align-items:center;text-align:left;gap:10px;font-weight:500;padding:0 10px}
+section button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 16%,white)}
+section button svg{width:17px}
+output{position:absolute;top:50px;left:0;width:100%;text-align:center}
+output{transition:visibility 0s calc(var(--time)*5/9)}
+main:has([aria-expanded=true]) output{visibility:hidden;transition:none}
+
+section{transform-origin:top left}
+section[inert]{transform:scale(.72)}
+textarea{display:block;border:0;background:none;width:100%;height:72px;padding:9px;resize:none;border-bottom:1px dashed #ddd}
+section button,section button:is(:hover,:focus-visible){margin:5px 0 0 auto;width:auto;background:var(--accent);color:white}
+main.custom :is(section button,section button:is(:hover,:focus-visible)){color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main>
+<button id="trigger" aria-expanded="false" aria-controls="form">Feedback</button>
+<section id="form" inert><textarea aria-label="Feedback" placeholder="Feedback" maxlength="240"></textarea><button>Send feedback</button></section><output></output>
+</main>
+<script>
+const params=new URLSearchParams(location.search)
+const raw=params.get('duration')
+const duration=raw?.trim() && Number.isFinite(Number(raw)) ? Math.min(20000,Math.max(100,Number(raw))) : 180
+const accent=/^[0-9a-f]{6}$/i.test(params.get('color')) ? '#'+params.get('color') : '#265acf'
+const root=document.querySelector('main')
+root.style.setProperty('--accent',accent)
+const [r,g,b]=accent.slice(1).match(/../g).map(hex=>{
+  const c=parseInt(hex,16)/255
+  return c<=.04045?c/12.92:((c+.055)/1.055)**2.4
+})
+root.classList.toggle('custom',accent.toLowerCase()!=='#265acf')
+root.style.setProperty('--ink',.2126*r+.7152*g+.0722*b>.179?'#000':'#fff')
+root.style.setProperty('--time',duration+'ms')
+const $=selector=>root.querySelector(selector)
+const trigger=$('#trigger'), panel=$('section')
+function openPanel(on,focus=false){
+  trigger.setAttribute('aria-expanded',on)
+  panel.inert=!on
+  if(focus)(on?panel.querySelector('textarea,button'):trigger).focus()
+}
+trigger.onclick=()=>openPanel(panel.inert,true)
+document.addEventListener('pointerdown',e=>{
+  if(!panel.contains(e.target)&&!trigger.contains(e.target))openPanel(false)
+})
+root.onkeydown=e=>{
+  if(e.key==='Escape')openPanel(false,true)
+  if(e.target===trigger&&e.key==='ArrowDown'){e.preventDefault();openPanel(true,true)}
+}
+
+let saved=''
+$('section button').onclick=()=>{
+  saved=$('textarea').value
+  $('output').textContent=saved?'Saved locally · '+saved.length+' characters':'Draft cleared'
+  openPanel(false,true)
+}
+</script>
+</html>

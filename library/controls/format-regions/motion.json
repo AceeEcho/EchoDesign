@@ -1,0 +1,36 @@
+{
+  "duration": 160,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "bare icons",
+    "gray bands emerge",
+    "groups defined"
+  ],
+  "reference": {
+    "interval": "00:10.767–00:12.100",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 326,
+        "time": "00:10.867",
+        "observed": "bare icons"
+      },
+      {
+        "frame": 328,
+        "time": "00:10.933",
+        "observed": "gray bands emerge"
+      },
+      {
+        "frame": 332,
+        "time": "00:11.067",
+        "observed": "groups defined"
+      }
+    ]
+  },
+  "trigger": "Group tools",
+  "reducedMotion": "Apply state immediately."
+}

@@ -1,0 +1,20 @@
+{
+  "easing": "Accelerating ease-in drop and eased heading rotation",
+  "duration": 540,
+  "reference": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "frames": [
+      0,
+      54
+    ]
+  },
+  "phases": [
+    "In the opening example the pointer reaches the pill around f24.",
+    "The headline changes by f28 then rotates clockwise about 14° by f36.",
+    "The pill tilts the other way and drops out around f40.",
+    "The cups rotate and fall after it."
+  ],
+  "input": "Choose a product and press Order to collapse the scene. Reset restores the controls while retaining the chosen product. This adapts the comic failure in the introduction. Reset and category switching are inferred."
+}

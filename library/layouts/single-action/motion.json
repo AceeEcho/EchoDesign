@@ -1,0 +1,42 @@
+{
+  "duration": 250,
+  "easing": "Estimated fast ease-out, cubic-bezier(.2,.75,.25,1).",
+  "phases": [
+    "colorful panel",
+    "extras fading",
+    "centered dark action",
+    "plain heading"
+  ],
+  "reference": {
+    "interval": "00:17.100–00:18.067",
+    "viewport": [
+      720,
+      1280
+    ],
+    "fps": 30,
+    "keyframes": [
+      {
+        "frame": 517,
+        "time": "00:17.233",
+        "observed": "colorful panel"
+      },
+      {
+        "frame": 519,
+        "time": "00:17.300",
+        "observed": "extras fading"
+      },
+      {
+        "frame": 522,
+        "time": "00:17.400",
+        "observed": "centered dark action"
+      },
+      {
+        "frame": 526,
+        "time": "00:17.533",
+        "observed": "plain heading"
+      }
+    ]
+  },
+  "trigger": "Simplify",
+  "reducedMotion": "Apply state immediately."
+}

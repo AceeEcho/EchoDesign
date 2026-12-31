@@ -1,0 +1,39 @@
+{
+  "id": "solar-lunar-glass",
+  "title": "Theme Switch",
+  "category": "Buttons",
+  "added": "2026-12-31",
+  "order": 9,
+  "kind": "variant",
+  "parent": "sun-moon-track",
+  "status": "refine",
+  "description": "Toggle a stretching sun disc into a crescent with mirrored labels and stars.",
+  "tags": [
+    "smoked optical glass",
+    "liquid glass",
+    "theme",
+    "switch",
+    "eclipse",
+    "elastic thumb"
+  ],
+  "techniques": [
+    "switch",
+    "eclipse",
+    "elastic thumb"
+  ],
+  "stack": [
+    "SVG",
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "creator": "@ali.builds.things",
+      "url": "https://www.instagram.com/reel/DghuhtEvqoZ/",
+      "time": "00:29.767–00:33.600"
+    }
+  ],
+  "duration": 220,
+  "color": "#ffdd45",
+  "validation": "Offline Chrome 159, Faithful and Adaptive, standalone and bundled gallery. Solar → Lunar → Solar and rapid reversals left the visible label and checked state in sync. A final activation returned to Lunar. Mouse, keyboard and emulated touch passed, including reduced motion for keyboard and touch. Results persisted for over 4 s after pointer exit with no continuing frame or timer requests at rest. Checked 220 × 212 through 860 × 500, plus Adaptive duration limits and custom colors. The switch can settle earlier than the recorded example. Comparison uses saved 30 fps observations. No fresh footage or physical device check."
+}
