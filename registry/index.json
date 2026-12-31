@@ -123,7 +123,7 @@
       "spring"
     ],
     "sources": [],
-    "validation": "Original demonstration. Both modes are standalone, syntax checked and independent of remote assets. No external motion match claimed.",
+    "validation": "Original interaction. In isolated Chrome 159, both modes matched at 200 sampled points across both directions. Checked hover, clicks, reversals, repeated activation, keyboard, emulated touch, reduced motion before and during travel, forced colors and narrow layouts. Tested adaptive black at 100 ms and white at 20000 ms. No external reference or physical touch device comparison.",
     "path": "library/controls/elastic-switch"
   },
   {

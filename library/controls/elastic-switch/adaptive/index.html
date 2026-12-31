@@ -4,34 +4,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elastic switch · adaptive</title>
 <style>
-*{box-sizing:border-box}
-:root{--c:#bef578;--d:450ms;--ink:#101218}
-body{margin:0;display:grid;place-items:center;height:100dvh;overflow:hidden}
-button{border:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid white;outline-offset:4px}
-body{background:radial-gradient(ellipse at 48% 70%,#263625,transparent 67%),#0e1813}
-button{width:138px;height:76px;padding:7px;border-radius:48px;background:#3f5047;transition:background var(--d);box-shadow:0 0 0 7px #0b120e,0 0 0 8px #ffffff24,inset 0 5px 8px #0006,0 16px 24px #0008}
-button[aria-checked=true]{background:var(--c)}
-i{display:grid;place-items:center;width:62px;height:62px;background:linear-gradient(#fff,#eaecea);border-radius:100%;box-shadow:0 4px 9px #0006,inset 0 -2px 3px #0002;transition:transform var(--d) cubic-bezier(.3,1.4,.45,1)}
-i:after{content:'';width:15px;height:16px;background:repeating-linear-gradient(90deg,#0002 0 2px,#fff 2px 4px,transparent 4px 6px)}
-button[aria-checked=true] i{transform:translateX(62px)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-<button role="switch" aria-label="Elastic switch" aria-checked="true"><i></i></button>
-<script>
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const params=new URLSearchParams(location.search)
-const color=/^[a-f\d]{6}$/i.test(params.get('color'))?'#'+params.get('color'):'#bef578'
-const duration=Math.max(100,Math.min(20000,Number(params.get('duration'))||450))
-const style=document.documentElement.style
-style.setProperty('--c',color)
-style.setProperty('--d',duration+'ms')
-const [r,g,blue]=color.slice(1).match(/../g).map(v=>parseInt(v,16))
-style.setProperty('--ink',r*.299+g*.587+blue*.114<130?'white':'#101218')
-const b=document.querySelector('button')
-b.onclick=()=>{
- b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')
- if(!reduce)b.firstElementChild.animate([{scale:'1'},{scale:'1.34 .86',offset:.38},{scale:'1'}],{duration})
+@property --position {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at 50% 65%, #26382d, #0e1813 78%);
+}
+button {
+  --color: #bef578;
+  --duration: 450ms;
+  --position: 0;
+  --rim: #ffffff30;
+  box-sizing: border-box;
+  width: min(138px, 82vw, 140dvh);
+  aspect-ratio: 138 / 76;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: color-mix(in srgb, #43554c, var(--color) clamp(0%, var(--position) * 100%, 100%));
+  box-shadow: inset 0 3px 7px #02090266, inset 0 -1px 1px #ffffff52,
+              0 0 0 6px #101914, 0 0 0 7px var(--rim), 0 12px 22px 3px #0006;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button[aria-checked="true"] { --position: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    /* One spring, sampled at 5% intervals. CSS reverses from the current position. */
+    transition: --position var(--duration) linear(
+      0, .0798, .2553, .4566, .6426, .7936, .9042, .9773, 1.0198, 1.0399,
+      1.0452, 1.0417, 1.0341, 1.0254, 1.0174, 1.0109, 1.0061, 1.0029, 1.0011, 1.0002, 1
+    );
+  }
+}
+@media (hover: hover) {
+  button:hover { --rim: #ffffff63 }
+}
+button:focus-visible { outline: 3px solid white; outline-offset: 10px }
+.thumb {
+  display: grid;
+  place-items: center;
+  width: calc(100% * 62 / 138);
+  aspect-ratio: 1;
+  margin-left: calc(100% * 7 / 138);
+  transform: translateX(calc(100% * var(--position)));
+}
+.thumb::before, .thumb::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+.thumb::before {
+  /* Travel outside [0, 1] compresses the thumb at contact. */
+  --stretch: calc(4 * var(--position) * (1 - var(--position)));
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  outline: 1px solid #14241c99;
+  outline-offset: -1px;
+  background: linear-gradient(#fff 8%, #e5ebe7);
+  box-shadow: 0 4px 7px #0d1a1254, 0 1px 2px #09120e55,
+              inset 0 -3px 2px #142c1c24;
+  transform: scale(calc(1 + .32 * var(--stretch)), calc(1 - .11 * var(--stretch)));
+}
+.thumb::after {
+  position: relative;
+  width: 3px;
+  height: 26%;
+  border-radius: 2px;
+  color: #7b8980;
+  background: currentColor;
+  box-shadow: inset 0 1px 1px #283b3052, 0 1px white,
+              -6px 0 currentColor, -6px 1px white, 6px 0 currentColor, 6px 1px white;
+}
+:where(button:active) .thumb::before {
+  background: linear-gradient(#f1f5f2, #dce3df);
+  box-shadow: 0 1px 3px #0006, inset 0 -2px 2px #142c1c24;
+}
+@media (forced-colors: active) {
+  button { border: 2px solid ButtonText }
+  .thumb::after { display: none }
+  .thumb::before { background: ButtonText; outline: none; box-shadow: none; forced-color-adjust: none }
+}
+</style>
+<button type="button" role="switch" aria-label="Elastic switch" aria-checked="true">
+  <span class="thumb" aria-hidden="true"></span>
+</button>
+<script>
+const toggle = document.querySelector('button')
+const params = new URLSearchParams(location.search)
+const color = params.get('color')
+const duration = params.get('duration')?.trim()
+if (/^[a-f\d]{6}$/i.test(color)) toggle.style.setProperty('--color', '#' + color)
+if (duration && Number.isFinite(Number(duration))) {
+  toggle.style.setProperty('--duration', Math.max(100, Math.min(20000, Number(duration))) + 'ms')
+}
+
+toggle.addEventListener('click', () => {
+  toggle.setAttribute('aria-checked', toggle.getAttribute('aria-checked') !== 'true')
+})
 </script>
 </html>
