@@ -29,9 +29,11 @@
 <section id="collection" aria-label="Entries"></section>
 <div class="empty" hidden><h2>No matches</h2><p></p><button id="clear">Show all entries</button></div>
 </main>
-<dialog><div class="dialoghead"><div><small id="category"></small><h2></h2></div><div class="right"><button class="icon" id="save" aria-label="Favorite"></button><button class="icon" id="close" aria-label="Close"><span data-i="close"></span></button></div></div>
+<dialog aria-labelledby="entry-title"><div class="dialoghead"><div><small id="category"></small><h2 id="entry-title"></h2></div><div class="right">
+<button id="inspector" aria-controls="details" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16"/></svg>Inspector</button>
+<button class="icon" id="save" aria-label="Favorite"></button><button class="icon" id="close" aria-label="Close"><span data-i="close"></span></button></div></div>
 <div class="detail">
-<div class="left"><div class="stage"></div><div class="under"><div class="views" id="modes"><button id="faithful">Faithful</button><button id="adaptive">Adaptive</button></div><button class="icon" id="reset" title="Replay" aria-label="Replay"><span data-i="replay"></span></button><button class="icon" id="fullscreen" aria-label="Full screen" title="Full screen"><span data-i="expand"></span></button></div></div>
-<aside><div class="tabs"><button id="inspect" class="current">Inspect</button><button id="code">Code</button><button id="notes">Notes</button></div><div id="panel"></div><button id="copy"><span data-i="copy"></span>Copy AI reference</button></aside></div></dialog>
+<div class="left"><div class="stage"></div><div class="under"><div class="views" id="modes"><button id="faithful">Faithful</button><button id="adaptive">Adaptive</button></div><button class="icon" id="reset" title="Replay" aria-label="Replay"><span data-i="replay"></span></button><button class="icon" id="fullscreen" aria-label="Full screen" title="Full screen"><span data-i="expand"></span><span>Full screen</span></button></div></div>
+<aside id="details"><div class="tabs"><button id="inspect" class="current">Inspect</button><button id="code">Code</button><button id="notes">Notes</button></div><div id="panel"></div><button id="copy"><span data-i="copy"></span>Copy AI reference</button></aside></div></dialog>
 <div id="toast" role="status"></div>
 </body></html>

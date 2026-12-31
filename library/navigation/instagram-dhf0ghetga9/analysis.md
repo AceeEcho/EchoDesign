@@ -16,4 +16,8 @@ The repeated changes are states of the same dial. The angular interpolation, edg
 
 # Interactive layout
 
-Both previews center the dial and enlarge the pill and resting tool ring to about 72% of the shorter viewport dimension. The square SVG viewBox grows from 264 to 332 units as the fan opens, leaving room for the outer ticks. The recorded coordinates describe the source framing. Tap selection, the persistent marker and keyboard navigation are additions. This revision uses the existing observations without a new source comparison.
+The gallery gives this two-level dial a larger workspace. Its inspector sits beside the stage or below it on narrow screens. The neutral dark canvas replaces the surrounding light backdrop. The white hub, light wedges, dark active surfaces and traveling light belong to the control.
+
+Previously, opening the fan changed the viewBox from 264 to 332 units under the pointer. At a 413 px stage height, moving outward could open the fan at about 181 px from the center and lose it just past 194 px. The fixed 332-unit square now reserves the outer ring from the start. Pointer entry into a tool previews the fan. Only an explicit selection changes the pill.
+
+The action surfaces span radii 114–153. Their targets extend from 112 through 166, including the gaps and ticks. The three actions divide the fan at ±14° from its center. A held drag can drift inward to 105 before losing an action. Crossing the hub restores the eight resting directions immediately while the wedges settle. These usability adjustments, persistent selection and keyboard controls are inferred. The original timing estimates are unchanged.

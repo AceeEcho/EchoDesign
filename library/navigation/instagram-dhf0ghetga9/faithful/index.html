@@ -5,13 +5,14 @@
 <title>Focus dial · faithful</title>
 <style>
 * { box-sizing:border-box }
-body { margin:0; height:100dvh; overflow:hidden; background:radial-gradient(circle,#fff 46%,#f6f7fb); font:500 12px "Segoe UI",sans-serif }
+body { margin:0; height:100dvh; overflow:hidden; background:#111217; font:500 12px "Segoe UI",sans-serif }
 button { cursor:pointer; border:none; color:inherit; font:inherit; background:none }
-button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
-#stage { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(100vw,100dvh); aspect-ratio:1; user-select:none; container-type:inline-size }
+button:focus-visible { outline:2px solid #75e6d8; outline-offset:4px }
+#stage { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(100vw,100dvh,960px); aspect-ratio:1; user-select:none }
 #dial { position:absolute; inset:0; width:100%; pointer-events:none; cursor:pointer; touch-action:none; opacity:0 }
 #stage.open #dial { pointer-events:auto }
-#launch { position:absolute; left:50%; top:50%; min-width:72%; height:19%; border-radius:40cqw; display:flex; align-items:center; padding:0 4% 0 2.5%; gap:3cqw; font-size:5.4cqw; white-space:nowrap; color:white; background:#14151a; box-shadow:0 0 0 1px #fff,0 1px 0 2px #14151a28; transform:translate(-50%,-50%) scale(var(--scale,1)); touch-action:none }
+#control { position:absolute; inset:0; margin:auto; width:min(100%,460px); container-type:inline-size; pointer-events:none }
+#launch { pointer-events:auto; position:absolute; left:50%; top:50%; min-width:72%; height:19cqw; border-radius:40cqw; display:flex; align-items:center; padding:0 4% 0 2.5%; gap:3cqw; font-size:5.4cqw; white-space:nowrap; color:white; background:#14151a; box-shadow:0 0 0 1px #fff,0 1px 0 2px #14151a28; transform:translate(-50%,-50%) scale(var(--scale,1)); touch-action:none }
 #launch[data-action]:not([data-action=""]) #name { font-size:4.5cqw }
 .open #launch { pointer-events:none }
 .open:has(#launch:focus-visible) #hub { stroke:#217da7; stroke-width:2 }
@@ -22,12 +23,13 @@ button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
 .suspended #orb::before, .open #orb::before { animation-play-state:paused }
 #orb::after { background:radial-gradient(#15161c 50%,#15161cb0) }
 #orb svg { width:6.7cqw; height:6.7cqw }
-#replay { position:absolute; right:4px; bottom:4px; width:min(38px,14vmin); aspect-ratio:1; padding:0; border-radius:50%; color:#545963; display:grid; place-items:center }
+#replay { position:absolute; right:4px; bottom:4px; width:min(38px,14vmin); aspect-ratio:1; padding:0; border-radius:50%; color:#c1c5cf; display:grid; place-items:center }
 #replay:focus-visible { outline-offset:0 }
-#replay:hover { background:#e6e9f2 }
-@media (max-width:360px), (max-height:360px) {
+#replay:hover { background:#292b32 }
+@media (max-width:460px), (max-height:460px) {
   #actions text { font-size:11.5px }
   #tools text { font-size:11px }
+  #tools path[fill="none"][stroke="currentColor"] { scale:1.2 }
   #readout .caption { font-size:9px }
 }
 #status,#keys { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
@@ -35,7 +37,7 @@ button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
 @media(prefers-reduced-motion:reduce) { #orb::before { animation:none } }
 </style>
 <div id="stage">
-  <svg id="dial" viewBox="-132 -132 264 264" text-anchor="middle" fill="#15161b" role="group" aria-label="Tools and actions" aria-hidden="true">
+  <svg id="dial" viewBox="-166 -166 332 332" text-anchor="middle" fill="#15161b" role="group" aria-label="Tools and actions" aria-hidden="true">
     <defs>
       <linearGradient id="dark" x2="1" y2="1"><stop stop-color="#292a33"/><stop offset=".7" stop-color="#111216"/><stop offset="1" stop-color="#1c1d25"/></linearGradient>
       <linearGradient id="light" x1="0" y1=".5" x2="1" y2=".5">
@@ -54,9 +56,11 @@ button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
     <circle id="hub" r="51" fill="white" stroke="#f1f1f3"/>
     <g clip-path="url(#mask)" aria-hidden="true"><g id="readout"></g></g>
   </svg>
-  <button id="launch" aria-expanded="false" aria-controls="dial" aria-describedby="keys status">
-    <span id="orb" aria-hidden="true"></span><span id="name">Focus</span><span id="badge" aria-hidden="true">Space</span>
-  </button>
+  <div id="control">
+    <button id="launch" aria-expanded="false" aria-controls="dial" aria-describedby="keys status">
+      <span id="orb" aria-hidden="true"></span><span id="name">Focus</span><span id="badge" aria-hidden="true">Space</span>
+    </button>
+  </div>
 </div>
 <div id="keys">Left and Right browse. Up opens actions. Down returns. Enter or Space selects. Escape closes.</div>
 <div id="status" role="status" aria-atomic="true"></div>
@@ -129,7 +133,7 @@ function sector(width, inner, outer, corner) {
 }
 function surface(path, active, glow) {
   const light = glow ? `<path d="${path}" fill="none" stroke="url(#light)" stroke-width="6" filter="url(#blur)"/>` : ''
-  return light + `<path d="${path}" fill="${active ? 'url(#dark)' : '#e7ebf3'}" stroke="${glow ? 'url(#light)' : 'none'}" stroke-opacity=".65"/>`
+  return light + `<path d="${path}" fill="${active ? 'url(#dark)' : '#e7ebf3'}" stroke="${glow ? 'url(#light)' : active ? '#858c9d' : 'none'}" stroke-opacity=".65"/>`
 }
 
 let open = false, tool = -1, action = -1, pointer = null, replayStart = null
@@ -144,17 +148,17 @@ function geometry(selected) {
   // These spans sum to 360. Shared boundaries stay aligned during a switch.
   const spans = [84,59,40,28,22,28,40,59]
   return items.map((_,i) => {
-    if (selected < 0) return [angle(i),45,95]
+    if (selected < 0) return [angle(i),45,104]
     const k = (i-selected+8)%8
     const center = angle(selected) - spans[0]/2 + spans.slice(0,k).reduce((a,b)=>a+b,0) + spans[k]/2
-    return [angle(i)+delta(center-angle(i)),spans[k],[114,103,96,91,89,91,96,103][k]]
+    return [angle(i)+delta(center-angle(i)),spans[k],[110,104,100,96,94,96,100,104][k]]
   })
 }
 layout = target = previousLayout = geometry(-1)
 
-function select(i,j=-1,keepOpen=false) {
-  const showFan = keepOpen || j >= 0
-  pinned = keepOpen
+function select(i,j=-1,{pin=false,preview=false}={}) {
+  const showFan = pin || j >= 0 || (preview && i >= 0)
+  pinned = pin
   queueFrame()
   if (fan !== showFan) {
     fan = showFan
@@ -197,7 +201,6 @@ function expand() {
   select(-1)
   pull=fanStart=0
   dial.style.transform=''
-  dial.setAttribute('viewBox','-132 -132 264 264')
   previousLayout=layout=target
   previous=''
 }
@@ -220,7 +223,7 @@ function choose(i,j=-1,dragged=false) {
   showChoice()
   dirty=true
   if (finish) return closeDial()
-  select(i,-1,true)
+  select(i,-1,{pin:true})
   launch.setAttribute('aria-label','Focus dial, ' + items[i][0] + ' selected')
   byId('status').textContent = items[i][0] + ' selected. ' + items[i][4].map(a=>a[0]).join(', ')
 }
@@ -239,11 +242,9 @@ function setMark(path,name,value) {
   if (path.getAttribute(name)!==String(value)) path.setAttribute(name,value)
 }
 
-// Grow the viewBox with the fan so its ticks always fit the shortest side.
+// Keep the wheel still under the pointer. Only the outer wedges unfold.
 function drawTools(time) {
   pull = fanStart + (Number(fan)-fanStart)*progress(time,fanChanged,160)
-  const half = 132 + 34*pull
-  dial.setAttribute('viewBox',`${-half} ${-half} ${2*half} ${2*half}`)
   const morph = progress(time,changed,160)
   layout = target.map((row,i) => row.map((end,k) => {
     const start = previousLayout[i][k]
@@ -259,7 +260,7 @@ function drawTools(time) {
     const [x,y] = point(a,(r+59)/2)
     for (let n=0;n<9;n++) {
       const t = a+width*(n/9-.5)
-      const edge = active && fan ? 121+30*pull : r+7
+      const edge = active && fan ? 117+38*pull : r+7
       const highlight = Math.abs(delta(t-bearing)) < 3
       const length = highlight ? 10 : n%3 === 0 ? 7 : 4
       const mark = marks[i*9+n]
@@ -270,7 +271,7 @@ function drawTools(time) {
       setMark(mark,'stroke-width',highlight ? 1.5 : .75)
     }
     return `<g data-tool="${items[i][0]}" role="button" aria-label="${items[i][0]}" aria-pressed="${i===chosenTool}" opacity="${reveal}" transform="scale(${.76+.24*reveal})" color="${active ? 'white' : '#17181f'}">
-      <g transform="rotate(${a})">${surface(sector(width-3,59,r,9),active,active && !fan)}
+      <g transform="rotate(${a})">${surface(sector(width-3,59,r,9),active,active && action < 0)}
         ${i===chosenTool ? marker(r-5) : ''}</g>
       <g transform="translate(${x} ${y}) rotate(${rotate})">
         <g transform="translate(${-offset} 0) scale(${size})">${icon(i)}</g>
@@ -281,36 +282,37 @@ function drawTools(time) {
     const a = angle(tool)+(j-1)*28
     const active = j===action
     const selected = tool===chosenTool && j===chosenAction
-    return `<g data-action="${label}" role="button" aria-label="${items[tool][0]} ${label}" aria-pressed="${selected}" transform="rotate(${a}) translate(0 -118) scale(1 ${pull}) translate(0 118)" opacity="${pull}">
-      ${surface(sector(26,118,147,6),active,active)}
-      ${selected ? marker(143) : ''}
-      <text transform="translate(0 -132) rotate(${upright(a)-a})" y="3" font-size="10" font-weight="600" fill="${active ? 'white' : '#16181e'}">${label}</text></g>`
+    return `<g data-action="${label}" role="button" aria-label="${items[tool][0]} ${label}" aria-pressed="${selected}" transform="rotate(${a}) translate(0 -114) scale(1 ${pull}) translate(0 114)" opacity="${pull}">
+      ${surface(sector(26,114,153,6),active,active)}
+      ${selected ? marker(148) : ''}
+      <text transform="translate(0 -133) rotate(${upright(a)-a})" y="3" font-size="10" font-weight="600" fill="${active ? 'white' : '#16181e'}">${label}</text></g>`
   }).join('')
   const slide = x => `translate(${104*x} 0) rotate(${29*x})`
   byId('readout').innerHTML = !previous || morph===1 ? current :
     `<g transform="${slide(-direction*morph)}">${previous}</g><g transform="${slide(direction*(1-morph))}">${current}</g>`
 }
 
-// Use the painted sectors, including intermediate positions during a switch.
+// Include the gaps and ticks in the targets. Resolve the fan before looking
+// at the morphing tool wedges so their moving edges can't steal a choice.
 function hitTest(event,dragging=false) {
   const p = new DOMPoint(event.clientX,event.clientY).matrixTransform(dial.getScreenCTM().inverse())
   const radius = Math.hypot(p.x,p.y)
   bearing = Math.atan2(p.x,-p.y)/radians
   dirty=true
-  if (radius < 54 || (!dragging && radius > 156)) return [-1,-1]
-  const i = layout.findIndex(([a,width])=>Math.abs(delta(bearing-a))<=width/2)
-  if (i < 0) return [-1,-1]
-  if (dragging || tool >= 0) {
-    // A fast drag can cross the entire tool ring between two pointer events.
-    const parent = tool < 0 ? i : tool
+  if (radius < 54 || radius > 166) return [-1,-1]
+  // Crossing the hub starts a new gesture even while the old wedges settle.
+  const i = tool < 0 ? Math.floor((bearing+360)%360/45)
+    : layout.findIndex(([a,width])=>Math.abs(delta(bearing-a))<=width/2)
+  const parent = fan ? tool : i
+  if (parent >= 0 && (fan || dragging)) {
     const d = delta(bearing-angle(parent))
-    const threshold = dragging && action >= 0 ? 99 : 116
-    if (Math.abs(d) < 42 && radius >= threshold) {
+    // Allow a small inward correction while dragging along the action ring.
+    const threshold = dragging && action >= 0 ? 105 : 112
+    if (Math.abs(d) <= 43 && radius >= threshold) {
       return [parent,d < -14 ? 0 : d > 14 ? 2 : 1]
     }
   }
-  if (!dragging && radius > layout[i][2]+6) return [-1,-1]
-  return [i,-1]
+  return radius <= 112 ? [i,-1] : [-1,-1]
 }
 function movePointer(event) {
   if (!open || replayStart!==null || !event.isPrimary) return
@@ -320,8 +322,8 @@ function movePointer(event) {
     pointer.moved=true
   } else if (event.pointerType==='touch') return
   const [i,j] = hitTest(event,!!pointer)
-  if (pinned && !pointer) select(tool,i===tool ? j : -1,true)
-  else select(i,j)
+  if (pinned && !pointer) select(tool,i===tool ? j : -1,{pin:true})
+  else select(i,j,{preview:true})
 }
 function interrupt() {
   replayStart=null
@@ -344,9 +346,12 @@ stage.onpointerdown = event => {
   if (initial) expand()
 }
 stage.onpointermove = movePointer
+stage.onpointerleave = () => {
+  if (open && !pointer && !pinned && replayStart===null) select(-1)
+}
 stage.onpointerup = event => {
   if (pointer?.id!==event.pointerId) return
-  if (!pointer.moved) movePointer(event)
+  movePointer(event)
   const {initial,hit,moved}=pointer
   pointer=null
   if (moved) choose(tool,action,true)
@@ -483,9 +488,9 @@ function frame() {
     if (!open && tool>=0) {
       byId('tools').children[tool].style.filter=`grayscale(${1-fade}) brightness(${1+8*(1-fade)})`
     }
-    if (!reduce.matches && tool>=0 && (!fan || action>=0)) byId('light').setAttribute('gradientTransform',`rotate(${performance.now()*.12/Math.max(.6,speed)} .5 .5)`)
+    if (!reduce.matches && tool>=0) byId('light').setAttribute('gradientTransform',`rotate(${performance.now()*.12/Math.max(.6,speed)} .5 .5)`)
   }
-  // Only a highlighted surface uses the moving gradient.
+  // The tool glows as its fan unfolds. Let the fan rest until an action is highlighted.
   const glow=tool>=0 && (!fan || action>=0)
   const moving=open ? dirty || glow : pulse<1
   if (replayStart!==null || (!reduce.matches && moving)) queueFrame()
