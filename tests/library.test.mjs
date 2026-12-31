@@ -7,6 +7,7 @@ import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {collect} from '../scripts/index.mjs'
 import {serve} from '../scripts/gallery.mjs'
+import {bundle} from '../scripts/offline.mjs'
 import {eligible} from '../scripts/submit.mjs'
 
 test('registered previews and documentation load locally with sandbox restrictions',async t=>{
@@ -52,4 +53,24 @@ test('automatic merge requires the exact owner, head, clean PR and passing check
  const check=delta=>eligible({...good,...delta},'entry/example','abc')
  assert(check({}))
  for(const delta of [{headRefOid:'def'},{isDraft:true},{author:{login:'other'}},{mergeStateStatus:'BLOCKED'},{reviewDecision:'CHANGES_REQUESTED'},{statusCheckRollup:[]},{statusCheckRollup:[{name:'validate',conclusion:'FAILURE'}]}])assert(!check(delta))
+})
+
+test('Pages bundle works under a project path and contains all gallery files',()=>{
+ const html=bundle()
+ assert.doesNotMatch(html,/(?:href|src)="\//i)
+ assert.match(html,/<meta http-equiv="Content-Security-Policy"/)
+ assert.match(html,/setAttribute\('sandbox','allow-scripts'\)/)
+ const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+ assert.equal(scripts.length,1)
+ const code=scripts[0][1]
+ execFileSync(process.execPath,['--input-type=module','--check'],{input:code})
+ const data=JSON.parse(code.match(/^const bundled=(.+);$/m)[1])
+ const entries=collect()
+ assert.deepEqual(data['/registry/index.json'],entries)
+ for(const item of entries.filter(x=>x.status!=='pending')){
+  for(const part of ['faithful/index.html','adaptive/index.html','analysis.md','usage.md']){
+   const path=item.path+'/'+part
+   assert.equal(data['/'+path],readFileSync(path,'utf8'))
+  }
+ }
 })
