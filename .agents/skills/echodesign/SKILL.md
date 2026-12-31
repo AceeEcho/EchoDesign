@@ -1,6 +1,6 @@
 ---
 name: echodesign
-description: Find, apply, combine, or collect Caden's EchoDesign interface patterns and motion references. Use for EchoDesign IDs, gallery references, inspiration links intended for the collection, or requests to design using the user's saved effects.
+description: Find, apply, combine, or collect EchoDesign interface patterns and motion references. Use for EchoDesign IDs, gallery references, inspiration links intended for the collection, or requests to design using the user's saved effects.
 ---
 
 # EchoDesign

@@ -1,6 +1,5 @@
 import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
-import {setTimeout as wait} from 'node:timers/promises'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
@@ -37,19 +36,16 @@ async function publish(){
  const existing=JSON.parse(gh('pr','list','-R',repo,'--base','main','--head',branch,'--author','AceeEcho','--json','url'))
  const url=existing[0]?.url||gh('pr','create','-R',repo,'--base','main','--head',branch,'--title',title,'--body-file',bodyFile)
  console.log(url)
- for(let i=0;i<60;i++){
-   await wait(5000)
-   const pr=JSON.parse(gh('pr','view',url,'--json','author,baseRefName,headRefName,headRepositoryOwner,headRepository,headRefOid,isDraft,state,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup'))
-   assert.equal(pr.headRefOid,sha,'PR changed. Verify it again.')
-   if(pr.state==='MERGED')return
-   if(pr.statusCheckRollup.some(c=>['FAILURE','CANCELLED','TIMED_OUT'].includes(c.conclusion)))throw Error('Fix the failed check and resubmit')
-   if(!eligible(pr,branch,sha))continue
-   assert.equal(gh('api','repos/'+repo+'/commits/main','--jq','.sha'),base,'main changed. Integrate main, regenerate and retest.')
-   gh('pr','merge',url,'--squash','--match-head-commit',sha)
-   assert.equal(gh('pr','view',url,'--json','state','--jq','.state'),'MERGED')
-   console.log('Merged '+url)
-   return
- }
- throw Error('PR left open. Check Actions and merge requirements.')
+ const pr=JSON.parse(gh('pr','view',url,'--json','author,baseRefName,headRefName,headRepositoryOwner,headRepository,headRefOid,isDraft,state,reviewDecision,autoMergeRequest'))
+ assert.equal(pr.author.login,'AceeEcho')
+ assert.equal(pr.headRepositoryOwner.login,'AceeEcho')
+ assert.equal(pr.headRepository.name,'EchoDesign')
+ assert.equal(pr.headRefName,branch)
+ assert.equal(pr.headRefOid,sha)
+ assert.equal(pr.baseRefName,'main')
+ assert.equal(pr.state,'OPEN')
+ assert(!pr.isDraft && pr.reviewDecision!=='CHANGES_REQUESTED')
+ if(!pr.autoMergeRequest)gh('pr','merge',url,'--auto','--squash','--match-head-commit',sha)
+ console.log('GitHub handles the squash merge after required checks pass. Check the PR for completion.')
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))await publish()

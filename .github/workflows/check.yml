@@ -2,6 +2,7 @@ name: EchoDesign
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
 jobs:
@@ -16,6 +17,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - run: npm run offline
       - name: Verify Git dispatches the push guard
         run: |
           printf 'refs/heads/entry/test abc refs/heads/entry/test def\n' > "$RUNNER_TEMP/topic"
