@@ -14,69 +14,71 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
 span, svg { flex: none; pointer-events: none }
 .letters { display: flex; white-space: pre }
 .letters span { display: block; line-height: 35px; text-shadow: 0 35px var(--accent), 0 70px var(--paper) }
+button:active .face { scale: .96 }
+button[aria-pressed="true"] .face::after {
+  content: "✓"; position: absolute; right: 7px; font-size: 10px; z-index: 1;
+}
+.letters span { transition: transform calc(300 * var(--ms)) ease-in-out var(--delay) }
+.preview .letters span { transform: translateY(-35px) }
+.returning .letters span { transform: translateY(-70px) }
+button[aria-pressed="true"] .face::after { right: 5px; color: var(--accent) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
-<button type="button" aria-label="Let's go">
+<button aria-pressed="false" type="button" aria-label="Let's go">
   <span class="face"><span class="letters"></span></span>
 </button>
 <script>
 const duration = 1850
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-function place(target, x, y, scale = 1, angle = 0) {
-  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
-}
+button.style.setProperty('--ms', duration / 1850 + 'ms')
+
 const letters = document.querySelector('.letters')
-for (const glyph of "Let's go") {
+for (const glyph of button.getAttribute('aria-label')) {
   const letter = document.createElement('span')
+  letter.style.setProperty('--delay', 'calc(' + letters.childElementCount * 42 + ' * var(--ms))')
   letter.textContent = glyph
   letters.append(letter)
 }
 
-function draw(t) {
-  Array.from(letters.children).forEach((letter, i) => {
-    const local = t - i * 42
-    place(letter, 0, -35 * (ramp(local, 0, 300) + ramp(local, 1210, 1510)))
-  })
+function setEffect(visible) {
+  if (visible === button.classList.contains('preview')) return
+  button.classList.toggle('preview', visible)
+  button.classList.toggle('returning', !visible && !reduced.matches)
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
+letters.ontransitionend = event => {
+  if (event.target !== letters.lastElementChild || !button.classList.contains('returning')) return
+  for (const letter of letters.children) letter.style.transition = 'none'
+  button.classList.remove('returning')
+  letters.getBoundingClientRect()
+  for (const letter of letters.children) letter.style.transition = ''
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1850
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 240 : fraction * 1850)
-    frame = requestAnimationFrame(update)
-  }
-  update()
+function isSelected() {
+  return button.getAttribute('aria-pressed') === 'true'
 }
-reduced.addEventListener('change', reset)
-
+function preview(visible) {
+  if (!isSelected()) setEffect(visible)
+}
 button.onpointerenter = event => {
-  if (event.pointerType === 'mouse') play()
+  if (event.pointerType !== 'touch') preview(true)
 }
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+button.onpointerleave = button.onpointercancel = () => preview(button.matches(':focus-visible'))
+button.onfocus = () => {
+  if (button.matches(':focus-visible')) preview(true)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+button.onblur = () => preview(false)
+button.onclick = () => {
+  const selected = !isSelected()
+  button.setAttribute('aria-pressed', selected)
+  setEffect(selected)
 }
-reset()
 </script>
 </html>

@@ -15,7 +15,7 @@ span, svg { flex: none; pointer-events: none }
 .fill { position: absolute; inset: 0; background: var(--accent); transform-origin: left }
 </style>
 <button type="button" aria-label="Get">
-  <span class="face"><span class="fill"></span><span class="layer progress"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v12m-6-6 6 6 6-6M3 17v4h18v-4"/></svg><span class="number">Get</span></span><span class="layer done"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>Got it</span></span>
+  <span class="face"><span class="fill"></span><span class="layer progress"><svg class="download" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v12m-6-6 6 6 6-6M3 17v4h18v-4"/></svg><span class="action"></span><span class="number">Get</span></span><span class="layer done"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>Got it</span></span>
 </button>
 <script>
 const query = new URLSearchParams(location.search)
@@ -28,7 +28,6 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   ? Math.max(100, Math.min(20000, Number(value)))
   : 2600
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
@@ -39,7 +38,6 @@ const clamp = x => Math.max(0, Math.min(1, x))
 const ease = x => x * x * (3 - 2 * x)
 const part = (t, a, b) => clamp((t - a) / (b - a))
 const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
 function show(target, visibility) {
   target.style.opacity = clamp(visibility)
 }
@@ -47,41 +45,56 @@ const fill = document.querySelector('.fill')
 const number = document.querySelector('.number')
 const progress = document.querySelector('.progress')
 const done = document.querySelector('.done')
+const icon = document.querySelector('.download')
+const action = document.querySelector('.action')
 
 function draw(t) {
   const p = ramp(t, 240, 1420)
-  const success = pulse(t, 1440, 1610, 2200, 2340)
-  fill.style.transform = 'scaleX(' + (p - ramp(t, 2220, 2550)) + ')'
-  number.textContent = t < 280 || t > 2280 ? 'Get' : Math.round(p * 100) + '%'
-  show(progress, 1 - pulse(t, 1320, 1440, 2340, 2480))
+  const success = reduced.matches ? Number(t >= 1610) : ramp(t, 1440, 1610)
+  fill.style.transform = 'scaleX(' + (reduced.matches ? Math.floor(success) : p) + ')'
+  number.textContent = state === 'idle' ? 'Get' : Math.round(p * 100) + '%'
+  show(progress, 1 - success)
   show(done, success)
 }
 
+let state = 'idle'
+let elapsed = 0
+let start
 let frame
-let started
+function setState(next) {
+  state = next
+  const labels = { idle: 'Get', running: 'Pause download', paused: 'Resume download', done: 'Got it, reset' }
+  button.setAttribute('aria-label', labels[state])
+  icon.style.display = state === 'idle' ? '' : 'none'
+  action.textContent = state === 'paused' ? '▶' : state === 'running' ? 'Ⅱ' : ''
+  action.hidden = !action.textContent
+  draw(elapsed)
+}
+function update() {
+  elapsed = Math.min(1610, (performance.now() - start) * 2600 / duration)
+  if (elapsed >= 1610) return setState('done')
+  draw(elapsed)
+  frame = requestAnimationFrame(update)
+}
 function reset() {
   cancelAnimationFrame(frame)
-  draw(0)
+  elapsed = 0
+  setState('idle')
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2600
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1800 : fraction * 2600)
-    frame = requestAnimationFrame(update)
+button.onkeydown = event => {
+  if (event.key === 'Escape') reset()
+}
+button.onclick = () => {
+  if (state === 'done') return reset()
+  if (state === 'running') {
+    cancelAnimationFrame(frame)
+    return setState('paused')
   }
+  start = performance.now() - elapsed * duration / 2600
+  setState('running')
   update()
 }
-reduced.addEventListener('change', reset)
-
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
-}
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
+reduced.addEventListener('change', () => draw(elapsed))
 reset()
 </script>
 </html>

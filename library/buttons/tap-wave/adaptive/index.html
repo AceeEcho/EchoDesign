@@ -14,9 +14,16 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
 span, svg { flex: none; pointer-events: none }
 .wave { background: var(--accent) }
 .returnWave { background: var(--ink) }
+.count { font-size: 9px; font-variant-numeric: tabular-nums; align-self: center }
+.count:empty { display: none }
+button:active .face { scale: .95 }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
 <button type="button" aria-label="Tap">
-  <span class="face"><span class="layer wave"></span><span class="layer returnWave"></span><span class="layer ">Tap</span></span>
+  <span class="face"><span class="layer wave"></span><span class="layer returnWave"></span><span class="layer">Tap<sup class="count" role="status"></sup></span></span>
 </button>
 <script>
 const query = new URLSearchParams(location.search)
@@ -36,46 +43,56 @@ function resize() {
 }
 resize()
 addEventListener('resize', resize)
+
+let count = 0
+const tally = document.querySelector('.count')
+function increment() {
+  count++
+  tally.textContent = count > 99 ? '99+' : count
+  tally.setAttribute('aria-label', String(count))
+}
 const clamp = x => Math.max(0, Math.min(1, x))
 const ease = x => x * x * (3 - 2 * x)
 const part = (t, a, b) => clamp((t - a) / (b - a))
 const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
 const wave = document.querySelector('.wave')
 const returnWave = document.querySelector('.returnWave')
-
+let center = '50% 50%'
+let radius = 72
 function draw(t) {
-  const time = t % 800
-  face.style.transform = 'scale(' + (1 - 0.05 * pulse(time, 0, 100, 150, 280)) + ')'
-  wave.style.clipPath = 'circle(' + ramp(time, 0, 340) * 72 + 'px at 73% 65%)'
-  returnWave.style.clipPath = 'circle(' + ramp(time, 490, 780) * 72 + 'px at 73% 65%)'
+  wave.style.clipPath = 'circle(' + ramp(t, 0, 340) * radius + 'px at ' + center + ')'
+  returnWave.style.clipPath = 'circle(' + ramp(t, 490, 780) * radius + 'px at ' + center + ')'
 }
 
+const end = 800
+const speed = 1600 / duration
 let frame
-let started
-function reset() {
+function stop() {
   cancelAnimationFrame(frame)
   draw(0)
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1600
+function animate(start = 0) {
+  stop()
+  if (reduced.matches) return
+  const began = performance.now()
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 330 : fraction * 1600)
+    const t = start + (performance.now() - began) * speed
+    if (t >= end) return stop()
+    draw(t)
     frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
-
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
-}
+reduced.addEventListener('change', stop)
+stop()
 button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+  increment()
+  const rect = face.getBoundingClientRect()
+  const x = event.detail ? clamp((event.clientX - rect.left) / rect.width) : .5
+  const y = event.detail ? clamp((event.clientY - rect.top) / rect.height) : .5
+  center = x * 100 + '% ' + y * 100 + '%'
+  radius = Math.hypot(Math.max(x, 1 - x) * face.offsetWidth, Math.max(y, 1 - y) * face.offsetHeight)
+  animate()
 }
-reset()
 </script>
 </html>

@@ -9,12 +9,12 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 
 </style>
-<button type="button" aria-label="Log in">
+<button type="button" aria-pressed="false" aria-label="Log in">
   <span class="face">Log in</span>
 </button>
 <script>
@@ -38,7 +38,6 @@ function place(target, x, y, scale = 1, angle = 0) {
   target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
 }
 
-
 function draw(t) {
   const p = pulse(t, 0, 230, 1930, 2200)
   const shake = Math.sin(t / 31) * 10 * (1 - ramp(t, 170, 710))
@@ -48,30 +47,36 @@ function draw(t) {
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2200
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 2200
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 820 : fraction * 2200)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+let active = false
+let position = 0
+function render(t) {
+  position = t
+  draw(t)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+button.onclick = () => {
+  active = !active
+  button.setAttribute('aria-pressed', active)
+  button.setAttribute('aria-label', active ? 'Login rejected, reset' : 'Log in')
+  if (active) {
+    animate(position > 710 ? 0 : position, 710, render)
+  } else if (position >= 710) {
+    animate(1930, 2200, render)
+  } else {
+    animate(position, 0, render)
+  }
 }
-reset()
+render(0)
 </script>
 </html>

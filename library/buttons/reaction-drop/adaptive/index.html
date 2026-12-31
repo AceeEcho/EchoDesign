@@ -12,13 +12,30 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
 .face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; top: 10px; }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
-.tray { position: absolute; width: 81px; height: 23px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 30px }
-.like, .smile, .star { position: absolute; display: grid; color: var(--accent) }
-.star { color: var(--ink); font-size: 19px }
+.control { width: 84px; position: relative; display: grid; place-items: center; font: bold 13px/1 Arial, sans-serif; color: var(--paper) }
+.caption { height: 35px }
+#choices { position: absolute; display: flex; align-items: center; justify-content: center }
+.choice { color: var(--accent); flex: none }
+.choice:focus-visible { outline-offset: 1px }
+#choices { bottom: 100%; width: 81px; height: 26px; margin-bottom: 3.5px }
+.tray { position: absolute; box-sizing: border-box; width: 84px; height: 26px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 30px }
+.choice { width: 25px; height: 25px; font-size: 19px }
+.choice:last-child { color: var(--ink) }
+.choice:focus-visible { outline-color: var(--accent) }
+.caption[aria-label] { color: var(--accent); font-size: 19px }
+#choices:not([inert]) .choice[aria-pressed="true"] { color: var(--paper); background: var(--ink) }
 </style>
-<button type="button" aria-label="React">
-  <span class="face"><span class="layer caption">React</span><span class="tray"></span><span class="like"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg></span><span class="smile"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M8 10v-1M16 10v-1M7.5 14Q12 20 16.5 14"/></svg></span><span class="star">★</span></span>
-</button>
+<div class="control" role="group" aria-label="React">
+  <div class="face">
+    <button class="caption" type="button" aria-expanded="false" aria-controls="choices">React</button>
+    <div id="choices" inert>
+      <span class="tray"></span>
+      <button type="button" class="choice" aria-label="Heart"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg></button>
+      <button type="button" class="choice" aria-label="Smile"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M8 10v-1M16 10v-1M7.5 14Q12 20 16.5 14"/></svg></button>
+      <button type="button" class="choice" aria-label="Star">★</button>
+    </div>
+  </div>
+</div>
 <script>
 const query = new URLSearchParams(location.search)
 const color = query.get('color')
@@ -29,11 +46,10 @@ const value = query.get('duration')
 const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
   ? Math.max(100, Math.min(20000, Number(value)))
   : 2890
-const button = document.querySelector('button')
-const face = document.querySelector('.face')
+const control = document.querySelector('.control')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
-  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+  control.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
@@ -57,48 +73,92 @@ function place(target, x, y, scale = 1, angle = 0) {
 function show(target, visibility) {
   target.style.opacity = clamp(visibility)
 }
-const tray = document.querySelector('.tray')
-const like = document.querySelector('.like')
-const star = document.querySelector('.star')
-const smile = document.querySelector('.smile')
 const caption = document.querySelector('.caption')
+const choices = document.querySelector('#choices')
+const buttons = Array.from(choices.querySelectorAll('button'))
+const tray = document.querySelector('.tray')
 
 function draw(t) {
-  const p = pulse(t, 0, 250, 1490, 1720)
-  place(tray, 0, -34, p)
-  place(like, -23, -34, pulse(t, 140, 350, 1440, 1640))
-  place(star, 23, -34, pulse(t, 370, 610, 1440, 1640))
+  place(tray, 0, 0, pulse(t, 0, 250, 1490, 1720))
   const drop = ramp(t, 1360, 1720)
-  const scale = track(t, [[0, 0], [220, 0], [460, 1], [730, 1], [1060, 1.35], [1650, 1.35], [1790, 1.1], [2530, 1.2], [2730, 0]])
-  place(smile, 0, -34 * (1 - drop), scale)
-  show(caption, 1 - pulse(t, 1370, 1560, 2670, 2890))
+  const starts = [140, 220, 370]
+  const ends = [350, 460, 610]
+  buttons.forEach((button, i) => {
+    const scale = ramp(t, starts[i], ends[i])
+    if (button === falling) {
+      const size = track(t, [[730, 1], [1060, 1.35], [1650, 1.35], [1790, 1.1]])
+      place(button, (1 - i) * 25 * drop, 34 * drop, size)
+      button.style.color = drop > 0.55 ? 'var(--accent)' : ''
+    } else {
+      place(button, 0, 0, scale * (1 - ramp(t, 1440, 1640)))
+      button.style.color = ''
+    }
+  })
+  show(caption, falling ? 1 - ramp(t, 1370, 1560) : 1)
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2890
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 2890
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1100 : fraction * 2890)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+let selected = null
+let falling = null
+function settle() {
+  falling = null
+  if (selected) {
+    caption.replaceChildren(selected.firstChild.cloneNode(true))
+    caption.setAttribute('aria-label', selected.getAttribute('aria-label') + ' reaction, change')
+  } else {
+    caption.textContent = 'React'
+    caption.removeAttribute('aria-label')
+  }
+  draw(0)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+function expand(open) {
+  cancelAnimationFrame(frame)
+  settle()
+  choices.inert = !open
+  caption.setAttribute('aria-expanded', open)
+  if (open) {
+    animate(0, 610, draw)
+    const focus = selected || buttons[0]
+    focus.focus()
+  } else {
+    caption.focus()
+  }
 }
-reset()
+caption.onclick = () => expand(choices.inert)
+buttons.forEach(button => {
+  button.setAttribute('aria-pressed', false)
+  button.onclick = () => {
+    choices.inert = true
+    caption.setAttribute('aria-expanded', false)
+    caption.focus()
+    selected = button === selected ? null : button
+    for (const option of buttons) option.setAttribute('aria-pressed', option === selected)
+    falling = selected
+    if (!selected) return settle()
+    animate(730, 1790, t => {
+      if (t === 1790) settle()
+      else draw(t)
+    })
+  }
+})
+control.onkeydown = event => {
+  if (event.key === 'Escape' && !choices.inert) expand(false)
+}
+document.addEventListener('pointerdown', event => {
+  if (!control.contains(event.target) && !choices.inert) expand(false)
+})
+settle()
 </script>
 </html>

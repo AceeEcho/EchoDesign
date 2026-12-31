@@ -31,5 +31,5 @@
   ],
   "duration": 2310,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 470, 920, 2030 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome, both modes. Verified latched SVG outline, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input."
 }

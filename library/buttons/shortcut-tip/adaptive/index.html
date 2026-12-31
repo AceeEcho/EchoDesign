@@ -9,14 +9,35 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; background: var(--paper); border: 1.6px solid var(--ink); color: var(--ink); top: 9px; }
+.face { width: 100%; height: 35px; background: var(--paper); position: relative; flex: none; border: 1.6px solid var(--ink); color: var(--ink); }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
-.tip { position: absolute; bottom: 39px; background: var(--accent); color: var(--paper); padding: 5px 10px; font-size: 11px; border-radius: 4px; transform-origin: bottom }
+.tip { position: absolute; bottom: 43px; background: var(--accent); color: var(--paper); padding: 5px 10px; font-size: 11px; border-radius: 4px; transform-origin: bottom }
 .tip::after { content: ""; position: absolute; left: calc(50% - 4px); bottom: -3px; width: 8px; height: 8px; background: inherit; rotate: 45deg }
+button:active .face { scale: .96 }
+button { top: 9px }
+.tip {
+  scale: 0;
+  opacity: 0;
+  translate: 0 4px;
+  transition: scale calc(240 * var(--ms)), opacity calc(240 * var(--ms)), translate calc(240 * var(--ms));
+}
+.preview .tip {
+  scale: 1;
+  translate: 0;
+  opacity: 1;
+  transition-duration: calc(390 * var(--ms));
+  transition-timing-function: cubic-bezier(.3, .8, .48, 1.28);
+}
+button[aria-pressed="true"] .face { border-color: var(--accent) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
-<button type="button" aria-label="Save">
-  <span class="face">Save<span class="tip">Ctrl + S</span></span>
+<button aria-pressed="false" type="button" aria-label="Save" aria-keyshortcuts="Control+s Meta+s" aria-describedby="tip">
+  <span class="face">Save</span>
+  <span class="tip" id="tip" role="tooltip">Ctrl + S</span>
 </button>
 <script>
 const query = new URLSearchParams(location.search)
@@ -30,67 +51,36 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   : 1890
 const button = document.querySelector('button')
 const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-function track(t, points) {
-  for (let i = 1; i < points.length; i++) {
-    const [start, from] = points[i - 1]
-    const [end, to] = points[i]
-    if (t <= end) return mix(from, to, ramp(t, start, end))
+button.style.setProperty('--ms', duration / 1890 + 'ms')
+
+function isSelected() {
+  return button.getAttribute('aria-pressed') === 'true'
+}
+function preview(visible) {
+  button.classList.toggle('preview', visible)
+}
+button.onpointerenter = () => preview(true)
+button.onpointerleave = button.onpointercancel = () => preview(button.matches(':focus-visible'))
+button.onfocus = () => {
+  if (button.matches(':focus-visible')) preview(true)
+}
+button.onblur = () => preview(false)
+function save(saved) {
+  button.setAttribute('aria-pressed', saved)
+  face.textContent = saved ? 'Saved' : 'Save'
+}
+button.onclick = () => save(!isSelected())
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') preview(false)
+  if ((event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === 's') {
+    event.preventDefault()
+    save(true)
   }
-  return points.at(-1)[1]
-}
-function place(target, x, y, scale = 1, angle = 0) {
-  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
-}
-function show(target, visibility) {
-  target.style.opacity = clamp(visibility)
-}
-const tip = document.querySelector('.tip')
-
-function draw(t) {
-  const p = track(t, [[0, 0], [270, 1.06], [390, 1], [1650, 1], [1890, 0]])
-  place(tip, 0, 4 * (1 - p), p)
-  show(tip, p)
-}
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1890
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1040 : fraction * 1890)
-    frame = requestAnimationFrame(update)
-  }
-  update()
-}
-reduced.addEventListener('change', reset)
-
-button.onpointerenter = event => {
-  if (event.pointerType === 'mouse') play()
-}
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
-}
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
+})
 </script>
 </html>

@@ -6,7 +6,7 @@
   "order": 33,
   "kind": "study",
   "status": "refine",
-  "description": "Shake the login pill sideways and flash an orange rejection.",
+  "description": "Shake the login pill and keep its rejection visible until dismissed.",
   "tags": [
     "button",
     "tap",
@@ -30,5 +30,5 @@
   ],
   "duration": 2200,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 270, 720, 2090 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The number of oscillations is estimated."
+  "validation": "Offline Chrome in both modes tested rejection and dismissal. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison."
 }

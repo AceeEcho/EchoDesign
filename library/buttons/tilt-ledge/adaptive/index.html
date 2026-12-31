@@ -9,12 +9,21 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
-
+button:active .face { scale: .96 }
+button[aria-pressed="true"] .face::after {
+  content: "✓"; position: absolute; right: 7px; font-size: 10px; z-index: 1;
+}
+.face { transition: transform calc(250 * var(--ms)), box-shadow calc(250 * var(--ms)) }
+.tracking .face { transition-duration: calc(110 * var(--ms)) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
-<button type="button" aria-label="Tilt">
+<button aria-pressed="false" type="button" aria-label="Tilt">
   <span class="face">Tilt</span>
 </button>
 <script>
@@ -29,63 +38,43 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   : 2050
 const button = document.querySelector('button')
 const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
-function track(t, points) {
-  for (let i = 1; i < points.length; i++) {
-    const [start, from] = points[i - 1]
-    const [end, to] = points[i]
-    if (t <= end) return mix(from, to, ramp(t, start, end))
-  }
-  return points.at(-1)[1]
-}
+button.style.setProperty('--ms', duration / 2050 + 'ms')
 
-
-function draw(t) {
-  const lift = pulse(t, 0, 320, 1800, 2050)
-  const side = track(t, [[0, 0], [320, -1], [520, -1], [1100, 1], [1740, 1], [2050, 0]])
+function position(side = -.8, y = 0, visible = true) {
+  button.classList.toggle('tracking', visible)
+  const lift = visible ? 1 - y * .25 : 0
   face.style.transform = 'perspective(140px) rotateY(' + side * 20 + 'deg) rotateX(' + lift * 17 + 'deg) rotateZ(' + lift * 4 + 'deg)'
   face.style.boxShadow = -side * 4 + 'px ' + lift * 7 + 'px var(--accent)'
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
+function isSelected() {
+  return button.getAttribute('aria-pressed') === 'true'
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2050
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1128 : fraction * 2050)
-    frame = requestAnimationFrame(update)
-  }
-  update()
+function follow(event) {
+  if (isSelected() || (event.type !== 'click' && !event.isPrimary)) return
+  const rect = button.getBoundingClientRect()
+  const axis = value => Math.max(-1, Math.min(1, 2 * value - 1))
+  const x = axis((event.clientX - rect.left) / rect.width)
+  const y = axis((event.clientY - rect.top) / rect.height)
+  position(x, y)
 }
-reduced.addEventListener('change', reset)
-
-button.onpointerenter = event => {
-  if (event.pointerType === 'mouse') play()
+button.onpointerenter = button.onpointermove = button.onpointerdown = follow
+button.onpointerleave = button.onpointercancel = button.onblur = () => {
+  if (!isSelected()) position(0, 0, false)
 }
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+button.onfocus = () => {
+  if (button.matches(':focus-visible') && !isSelected()) position()
 }
 button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+  const selected = !isSelected()
+  if (!selected) position(0, 0, false)
+  else if (event.detail === 0) position()
+  else follow(event)
+  button.setAttribute('aria-pressed', selected)
 }
-reset()
 </script>
 </html>

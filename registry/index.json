@@ -7,7 +7,7 @@
     "order": 10,
     "kind": "study",
     "status": "refine",
-    "description": "Press twice to flatten a raised button against its orange base.",
+    "description": "Hold the raised button against its orange base and release to count a press.",
     "tags": [
       "button",
       "press",
@@ -31,7 +31,7 @@
     ],
     "duration": 1500,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 180, 680, 1000 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified hold depth and one count per release, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/reel-dhe3lchrsdh"
   },
   {
@@ -66,7 +66,7 @@
     ],
     "duration": 1600,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 160, 370, 620 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified contact-relative ripple and tap count, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/tap-wave"
   },
   {
@@ -101,7 +101,7 @@
     ],
     "duration": 1000,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 200, 420, 800 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified held squash and release count, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/jelly-press"
   },
   {
@@ -137,7 +137,7 @@
     ],
     "duration": 2100,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 500, 890, 1460 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The path replays the recorded gesture independently of live pointer coordinates.",
+    "validation": "Offline Chrome, both modes. Verified pointer tracking and pinned offset, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/dashed-magnet"
   },
   {
@@ -172,7 +172,7 @@
     ],
     "duration": 2050,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 455, 1090, 1680 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The rotation angles are a perspective approximation of the recorded sweep.",
+    "validation": "Offline Chrome, both modes. Verified pointer tilt and locked angle, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/tilt-ledge"
   },
   {
@@ -207,7 +207,7 @@
     ],
     "duration": 1700,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 600, 910, 1350 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified ring onset and ping count, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/echo-rings"
   },
   {
@@ -242,7 +242,7 @@
     ],
     "duration": 1850,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 245, 780, 1650 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified latched diagonal fill, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/slant-sweep"
   },
   {
@@ -278,7 +278,7 @@
     ],
     "duration": 2310,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 470, 920, 2030 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified latched SVG outline, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/paired-border"
   },
   {
@@ -313,7 +313,7 @@
     ],
     "duration": 1600,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 376, 740, 1150 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified local Pro selection, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/sparkle-glint"
   },
   {
@@ -349,7 +349,7 @@
     ],
     "duration": 2050,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 320, 850, 1710 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. Pixel order is deterministic and approximates the moving band.",
+    "validation": "Offline Chrome, both modes. Verified persistent canvas fill, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/pixel-front"
   },
   {
@@ -384,7 +384,7 @@
     ],
     "duration": 2500,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 580, 1260, 1970 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified pointer tracking and pinned light, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/spotlight-pass"
   },
   {
@@ -419,7 +419,7 @@
     ],
     "duration": 2150,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 340, 700, 1910 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified persistent water level, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/wave-reservoir"
   },
   {
@@ -454,7 +454,7 @@
     ],
     "duration": 1850,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 240, 690, 1480 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified latched letter positions, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/rolling-letters"
   },
   {
@@ -490,7 +490,7 @@
     ],
     "duration": 1420,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 390, 670, 1260 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified arrow hover and three-step wraparound, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/next-arrow"
   },
   {
@@ -525,7 +525,7 @@
     ],
     "duration": 1900,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 250, 680, 1660 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified mock purchase and undo, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/purchase-flip"
   },
   {
@@ -597,7 +597,7 @@
     ],
     "duration": 1890,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 220, 720, 1800 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes. Verified Save toggle, Escape and repeat-safe Ctrl+S, mouse, keyboard, emulated touch, state retention, repeated activation, reduced motion and narrow layout. Checked adaptive bounds. No new footage comparison. Geometry and timing remain approximate, with sequencing driven by input.",
     "path": "library/buttons/shortcut-tip"
   },
   {
@@ -608,7 +608,7 @@
     "order": 27,
     "kind": "study",
     "status": "refine",
-    "description": "Squeeze the wordmark left and separate a round plus button.",
+    "description": "Split the New pill on hover or focus and count each activation.",
     "tags": [
       "button",
       "hover",
@@ -632,7 +632,7 @@
     ],
     "duration": 2000,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 260, 720, 1620 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The neck uses a shrinking gradient bridge.",
+    "validation": "Offline Chrome in both modes tested hover, focus and creation count. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/plus-split"
   },
   {
@@ -643,7 +643,7 @@
     "order": 28,
     "kind": "study",
     "status": "refine",
-    "description": "Collapse Submit into a progress circle that resolves to a check.",
+    "description": "Submit locally and keep the check until reset.",
     "tags": [
       "button",
       "tap",
@@ -670,7 +670,7 @@
     ],
     "duration": 2500,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 860, 1570, 2210 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested submission, interruption and reset. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/submit-check"
   },
   {
@@ -681,7 +681,7 @@
     "order": 29,
     "kind": "study",
     "status": "refine",
-    "description": "Fill a download button behind a percentage and swap in a check.",
+    "description": "Pause or resume a simulated download and keep its final check.",
     "tags": [
       "button",
       "tap",
@@ -708,7 +708,7 @@
     ],
     "duration": 2600,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 950, 1550, 2320 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested progress, pause, resume, completion and reset. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/download-meter"
   },
   {
@@ -719,7 +719,7 @@
     "order": 30,
     "kind": "study",
     "status": "refine",
-    "description": "Hold to trace a perimeter and reveal a check inside the pill.",
+    "description": "Hold to trace the outline and keep the check until reset.",
     "tags": [
       "button",
       "hold",
@@ -746,7 +746,7 @@
     ],
     "duration": 2350,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 700, 1660, 2100 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested early release, touch cancellation, completed hold and reset. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/trace-confirm"
   },
   {
@@ -795,7 +795,7 @@
     "order": 32,
     "kind": "study",
     "status": "refine",
-    "description": "Roll Copy out of view and replace it with a checked label.",
+    "description": "Roll Copy into a persistent checked label and back.",
     "tags": [
       "button",
       "tap",
@@ -822,7 +822,7 @@
     ],
     "duration": 2030,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 220, 690, 1790 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested copy feedback and reversal. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/copy-roll"
   },
   {
@@ -833,7 +833,7 @@
     "order": 33,
     "kind": "study",
     "status": "refine",
-    "description": "Shake the login pill sideways and flash an orange rejection.",
+    "description": "Shake the login pill and keep its rejection visible until dismissed.",
     "tags": [
       "button",
       "tap",
@@ -857,7 +857,7 @@
     ],
     "duration": 2200,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 270, 720, 2090 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The number of oscillations is estimated.",
+    "validation": "Offline Chrome in both modes tested rejection and dismissal. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/login-shake"
   },
   {
@@ -868,7 +868,7 @@
     "order": 34,
     "kind": "study",
     "status": "refine",
-    "description": "Pop a heart and roll the last digit from eight to nine.",
+    "description": "Toggle a like and roll the count between 128 and 129.",
     "tags": [
       "button",
       "tap",
@@ -893,7 +893,7 @@
     ],
     "duration": 2400,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 320, 750, 2230 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested like, unlike and the rolling count. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/heart-counter"
   },
   {
@@ -904,7 +904,7 @@
     "order": 35,
     "kind": "study",
     "status": "refine",
-    "description": "Roll in a shopping cart and drop an item into it.",
+    "description": "Drop an item into the cart and toggle its local membership.",
     "tags": [
       "button",
       "tap",
@@ -929,7 +929,7 @@
     ],
     "duration": 2900,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 875, 1300, 1870 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested adding, interruption and removal. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/cart-drop"
   },
   {
@@ -978,7 +978,7 @@
     "order": 37,
     "kind": "study",
     "status": "refine",
-    "description": "Open a bin and pull the label into it one letter at a time.",
+    "description": "Pull the letters into a bin and offer Undo.",
     "tags": [
       "button",
       "tap",
@@ -1003,7 +1003,7 @@
     ],
     "duration": 1850,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 465, 860, 1650 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested deletion feedback and undo. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/letter-bin"
   },
   {
@@ -1014,7 +1014,7 @@
     "order": 38,
     "kind": "study",
     "status": "refine",
-    "description": "Ring the bell and pop a count above the right corner.",
+    "description": "Toggle a swinging bell and its three-alert badge.",
     "tags": [
       "button",
       "tap",
@@ -1039,7 +1039,7 @@
     ],
     "duration": 2000,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 420, 675, 1780 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested badge toggle and interruption. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/notification-swing"
   },
   {
@@ -1050,7 +1050,7 @@
     "order": 39,
     "kind": "study",
     "status": "refine",
-    "description": "Burst dark and orange confetti above a confirmation label.",
+    "description": "Celebrate a local claim with confetti and keep the success label.",
     "tags": [
       "button",
       "tap",
@@ -1074,7 +1074,7 @@
     ],
     "duration": 2010,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 420, 720, 1450 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. Particle count and trajectories approximate the observed spread.",
+    "validation": "Offline Chrome in both modes tested claim feedback and reset. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/claim-confetti"
   },
   {
@@ -1121,7 +1121,7 @@
     "order": 41,
     "kind": "study",
     "status": "refine",
-    "description": "Swap Play for a pause symbol and bouncing vertical bars.",
+    "description": "Play, pause and resume a seven-bar visualizer.",
     "tags": [
       "button",
       "tap",
@@ -1146,7 +1146,7 @@
     ],
     "duration": 2210,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 550, 1300, 2000 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested continuous bar motion, pause and repeated activation. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/play-bars"
   },
   {
@@ -1157,7 +1157,7 @@
     "order": 42,
     "kind": "study",
     "status": "refine",
-    "description": "Expand Add into a stepper and roll the count up twice.",
+    "description": "Expand Add into a quantity stepper with rolling digits.",
     "tags": [
       "button",
       "tap",
@@ -1181,7 +1181,7 @@
     ],
     "duration": 2490,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 940, 1690, 2200 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested increment, decrement, rapid changes and return to zero. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/quantity-pill"
   },
   {
@@ -1192,7 +1192,7 @@
     "order": 43,
     "kind": "study",
     "status": "refine",
-    "description": "Split one Share button into three circular targets.",
+    "description": "Split Share into three choices and keep the selected destination.",
     "tags": [
       "button",
       "tap",
@@ -1217,7 +1217,7 @@
     ],
     "duration": 2120,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 420, 900, 1720 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested all three choices, dismissal and reselection. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/share-trio"
   },
   {
@@ -1228,7 +1228,7 @@
     "order": 44,
     "kind": "study",
     "status": "refine",
-    "description": "Open a search field and type a short query beside the magnifier.",
+    "description": "Expand the magnifier into an editable search field.",
     "tags": [
       "button",
       "tap",
@@ -1253,7 +1253,7 @@
     ],
     "duration": 2400,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 780, 1420, 2150 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested text entry, editing, folding and reopening. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/search-type"
   },
   {
@@ -1264,7 +1264,7 @@
     "order": 45,
     "kind": "study",
     "status": "refine",
-    "description": "Lift a tray of reactions and drop a smile onto the button.",
+    "description": "Lift the reaction tray and drop the chosen icon into the pill.",
     "tags": [
       "button",
       "tap",
@@ -1291,7 +1291,7 @@
     ],
     "duration": 2890,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 480, 1090, 1570 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome in both modes tested all reactions, switching, removal and dismissal. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison.",
     "path": "library/buttons/reaction-drop"
   },
   {
@@ -1376,7 +1376,7 @@
     "kind": "variant",
     "parent": "orbit-menu",
     "status": "refine",
-    "description": "Drag across eight tools to enlarge one, then pull farther to reveal its actions.",
+    "description": "Tap a tool to select it and open its actions, or drag from Focus and release on a choice.",
     "tags": [
       "radial menu",
       "command wheel",
@@ -1408,7 +1408,7 @@
     ],
     "duration": 8009,
     "color": "#21bfff",
-    "validation": "Compared both previews in Edge with muted samples from the 8.009 s reel. Checked the stagger, Mail, Calendar actions, neutral return, Search actions and closing pulse. Mouse, keyboard, emulated touch, interruption, replay, reduced motion, narrow layout and adaptive limits passed. The replay omits the hand and captions. The glow, sector widths and text transitions are approximate.",
+    "validation": "Tested both modes offline in Edge with mouse, keyboard and emulated touch at 320 × 228 and 1280 × 800. Checked selection, cancellation, interrupted drags and replay, reduced motion, all eight action fans, adaptive limits and gallery layouts. This revision uses the recorded timing without a new footage comparison. The dial is enlarged and recenters to fit. Glow, sector widths and text motion remain approximate. The replay omits the hand and captions.",
     "path": "library/navigation/instagram-dhf0ghetga9"
   },
   {

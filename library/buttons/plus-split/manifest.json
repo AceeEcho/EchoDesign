@@ -6,7 +6,7 @@
   "order": 27,
   "kind": "study",
   "status": "refine",
-  "description": "Squeeze the wordmark left and separate a round plus button.",
+  "description": "Split the New pill on hover or focus and count each activation.",
   "tags": [
     "button",
     "hover",
@@ -30,5 +30,5 @@
   ],
   "duration": 2000,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 260, 720, 1620 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The neck uses a shrinking gradient bridge."
+  "validation": "Offline Chrome in both modes tested hover, focus and creation count. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison."
 }

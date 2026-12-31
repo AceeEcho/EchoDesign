@@ -9,13 +9,26 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; background: var(--paper); border: 1.6px solid var(--ink); color: var(--ink); }
+.face { width: 100%; height: 35px; background: var(--paper); position: relative; flex: none; border: 1.6px solid var(--ink); color: var(--ink); }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 svg { margin-left: 3px }
+button:active .face { scale: .96 }
+.face, svg { transition: width calc(310 * var(--ms)), transform calc(310 * var(--ms)), color calc(310 * var(--ms)) }
+.preview .face { width: 90px }
+.preview svg { transform: translateX(4px); color: var(--accent) }
+.preview .face, .preview svg { transition-duration: calc(280 * var(--ms)) }
+.steps { position: absolute; top: 55px; display: flex; gap: 4px }
+.steps i { width: 4px; height: 4px; border-radius: 50%; background: #bbb5aa }
+.steps .current { background: var(--accent) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
 <button type="button" aria-label="Next">
   <span class="face">Next <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+  <span class="steps" role="status" aria-label="Step 1 of 3"><i></i><i></i><i></i></span>
 </button>
 <script>
 const query = new URLSearchParams(location.search)
@@ -28,60 +41,32 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   ? Math.max(100, Math.min(20000, Number(value)))
   : 1420
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
-const tint = x => 'color-mix(in srgb, var(--accent) ' + x * 100 + '%, var(--ink))'
-function place(target, x, y, scale = 1, angle = 0) {
-  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
-}
-const arrow = document.querySelector('svg')
+button.style.setProperty('--ms', duration / 1420 + 'ms')
 
-function draw(t) {
-  const p = pulse(t, 0, 280, 1110, 1420)
-  face.style.width = 84 + p * 6 + 'px'
-  place(arrow, 4 * p, 0)
-  arrow.style.color = tint(p)
+function preview(visible) {
+  button.classList.toggle('preview', visible)
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
+button.onpointerenter = () => preview(true)
+button.onpointerleave = button.onpointercancel = () => preview(button.matches(':focus-visible'))
+button.onfocus = () => {
+  if (button.matches(':focus-visible')) preview(true)
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1420
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 781 : fraction * 1420)
-    frame = requestAnimationFrame(update)
-  }
-  update()
+button.onblur = () => preview(false)
+const steps = document.querySelector('.steps')
+let step = 0
+function showStep() {
+  Array.from(steps.children).forEach((dot, i) => dot.classList.toggle('current', i === step))
+  steps.setAttribute('aria-label', 'Step ' + (step + 1) + ' of ' + steps.childElementCount)
 }
-reduced.addEventListener('change', reset)
-
-button.onpointerenter = event => {
-  if (event.pointerType === 'mouse') play()
+button.onclick = () => {
+  step = (step + 1) % steps.childElementCount
+  showStep()
 }
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
-}
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
+showStep()
 </script>
 </html>

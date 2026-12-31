@@ -6,4 +6,4 @@ The pill measures about 71 × 35 px at rest, centered near (415, 165) px or (0.5
 
 Pull a button away from its dashed resting outline. The pointer moves clockwise from upper right to bottom, left and back up. The center departs by roughly 9 px near 3.2 s, crosses left near 3.6 s and returns by 4.8 s.
 
-Samples spaced roughly 200 ms apart constrain the staging. Boundaries, easing and drawing geometry are estimates. The path replays the recorded gesture independently of live pointer coordinates.
+Samples spaced roughly 200 ms apart constrain the staging. Boundaries, easing and drawing geometry are estimates. The preview follows live coordinates. The recorded path describes the reference gesture.

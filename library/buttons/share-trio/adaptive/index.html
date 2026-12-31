@@ -9,14 +9,30 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
-.disc { position: absolute; background: var(--ink); color: var(--accent); height: 32px; width: 32px; border-radius: 50%; display: grid; place-items: center }
+.control { width: 84px; position: relative; display: grid; place-items: center; font: bold 13px/1 Arial, sans-serif; color: var(--paper) }
+.caption { height: 35px }
+#choices { position: absolute; display: flex; align-items: center; justify-content: center }
+.choice { color: var(--accent); flex: none }
+.choice { width: 32px; height: 32px; border-radius: 50%; background: var(--ink) }
+.choice:focus-visible { outline: 2px solid var(--paper); outline-offset: -3px }
+.caption { z-index: 1 }
+.caption[inert] { pointer-events: none }
+.caption::before { color: var(--accent) }
+.caption.selected::before { content: '✓' }
 </style>
-<button type="button" aria-label="Share">
-  <span class="face"><span class="disc"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6M11 7l3-3a5 5 0 0 1 7 7l-3 3M13 17l-3 3a5 5 0 0 1-7-7l3-3"/></svg></span><span class="disc"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2ZM2 5l10 8 10-8"/></svg></span><span class="disc"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H11l-5 4v-4H3Z"/></svg></span><span class="layer caption">Share</span></span>
-</button>
+<div class="control" role="group" aria-label="Share">
+  <div class="face">
+    <button class="caption" type="button" aria-expanded="false" aria-controls="choices">Share</button>
+    <div id="choices" inert>
+      <button type="button" class="choice" aria-label="Link"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15l6-6M11 7l3-3a5 5 0 0 1 7 7l-3 3M13 17l-3 3a5 5 0 0 1-7-7l3-3"/></svg></button>
+      <button type="button" class="choice" aria-label="Mail"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2ZM2 5l10 8 10-8"/></svg></button>
+      <button type="button" class="choice" aria-label="Chat"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H11l-5 4v-4H3Z"/></svg></button>
+    </div>
+  </div>
+</div>
 <script>
 const query = new URLSearchParams(location.search)
 const color = query.get('color')
@@ -27,16 +43,15 @@ const value = query.get('duration')
 const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
   ? Math.max(100, Math.min(20000, Number(value)))
   : 2120
-const button = document.querySelector('button')
+const control = document.querySelector('.control')
 const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
-  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+  control.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
 const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
 const ease = x => x * x * (3 - 2 * x)
 const part = (t, a, b) => clamp((t - a) / (b - a))
 const ramp = (t, a, b) => ease(part(t, a, b))
@@ -48,43 +63,60 @@ function show(target, visibility) {
   target.style.opacity = clamp(visibility)
 }
 const caption = document.querySelector('.caption')
-const discs = document.querySelectorAll('.disc')
+const choices = document.querySelector('#choices')
+const buttons = Array.from(choices.querySelectorAll('button'))
 
 function draw(t) {
   const p = pulse(t, 0, 310, 1640, 2020)
   face.style.background = 'color-mix(in srgb, transparent ' + p * 100 + '%, var(--ink))'
   show(caption, 1 - pulse(t, 0, 160, 1860, 2120))
-  discs.forEach((disc, i) => {
-    place(disc, (i - 1) * (24 + p * 10), 0)
-    place(disc.firstElementChild, 0, 0, pulse(t, 290 + i * 100, 480 + i * 100, 1510, 1740))
+  buttons.forEach((button, i) => {
+    place(button, (i - 1) * (p * 10 - 8), 0)
+    place(button.firstElementChild, 0, 0, pulse(t, 290 + i * 100, 480 + i * 100, 1510, 1740))
   })
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2120
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 2120
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1166 : fraction * 2120)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+function expand(open) {
+  caption.setAttribute('aria-expanded', open)
+  choices.inert = !open
+  caption.inert = open
+  if (open) {
+    buttons[0].focus()
+    animate(0, 680, draw)
+  } else {
+    caption.focus()
+    animate(1510, 2120, draw)
+  }
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+caption.onclick = () => expand(true)
+buttons.forEach(button => {
+  button.onclick = () => {
+    const label = button.getAttribute('aria-label')
+    caption.textContent = label
+    caption.classList.add('selected')
+    caption.setAttribute('aria-label', label + ' selected, share again')
+    expand(false)
+  }
+})
+control.onkeydown = event => {
+  if (event.key === 'Escape' && !choices.inert) expand(false)
 }
-reset()
+document.addEventListener('pointerdown', event => {
+  if (!control.contains(event.target) && !choices.inert) expand(false)
+})
+draw(0)
 </script>
 </html>

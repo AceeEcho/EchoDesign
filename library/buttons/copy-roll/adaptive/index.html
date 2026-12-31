@@ -9,12 +9,12 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; background: var(--paper); border: 1.6px solid var(--ink); color: var(--ink);overflow: hidden; }
+.face { width: 100%; height: 35px; position: relative; flex: none; background: var(--paper); border: 1.6px solid var(--ink); color: var(--ink); overflow: hidden; }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 .copied svg { color: var(--accent) }
 </style>
-<button type="button" aria-label="Copy">
+<button type="button" aria-pressed="false" aria-label="Copy">
   <span class="face"><span class="layer copy"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h13v13H8zM7 16H3V3h13v4"/></svg>Copy</span><span class="layer copied"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg>Copied</span></span>
 </button>
 <script>
@@ -28,7 +28,6 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   ? Math.max(100, Math.min(20000, Number(value)))
   : 2030
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
@@ -58,30 +57,36 @@ function draw(t) {
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2030
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 2030
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1117 : fraction * 2030)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+let active = false
+let position = 0
+function render(t) {
+  position = t
+  draw(t)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+button.onclick = () => {
+  active = !active
+  button.setAttribute('aria-pressed', active)
+  button.setAttribute('aria-label', active ? 'Copied, reset' : 'Copy')
+  if (active) {
+    animate(position > 420 ? 0 : position, 420, render)
+  } else if (position >= 420) {
+    animate(1640, 2030, render)
+  } else {
+    animate(position, 0, render)
+  }
 }
-reset()
+render(0)
 </script>
 </html>
