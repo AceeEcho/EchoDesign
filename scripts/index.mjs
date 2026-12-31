@@ -29,7 +29,11 @@ export function collect(base='.') {
     check(Array.isArray(m.sources)&&(m.kind==='original'||m.sources.length>0||m.parent),'missing attribution')
     for(const source of m.sources) {
       const u=new URL(source.url)
-      check(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password&&str(source.time)&&str(source.creator),'source metadata')
+      check(u.protocol==='https:' && !u.username && !u.password && !u.port && !u.hash &&
+        !/(^|\.)(localhost|local|internal|chatgpt\.com|chat\.openai\.com|drive\.google\.com|docs\.google\.com|discord\.com|discordapp\.com|dropbox\.com|icloud\.com|onedrive\.live\.com|1drv\.ms)\.?$/i.test(u.hostname) &&
+        !/^\[|^[\d.]+$/.test(u.hostname) && u.hostname.includes('.') &&
+        (!u.search || (/^(www\.)?youtube\.com$/.test(u.hostname) && u.pathname==='/watch' && /^\?v=[\w-]{11}$/.test(u.search))) &&
+        str(source.time) && str(source.creator),'source metadata must use a public HTTPS link without credentials or tracking parameters')
     }
     if(m.kind==='variant')check(str(m.parent),'missing parent')
     const parts=file.slice(library.length+1).split(/[\\/]/).slice(0,-1)

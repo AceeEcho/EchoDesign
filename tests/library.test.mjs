@@ -33,6 +33,10 @@ test('new categories, pending entries, missing previews, cycles, source media',t
  const folder=join(tmp,'library/spatial/prism'),f=join(folder,'manifest.json')
  const m={...JSON.parse(readFileSync(f)),tags:['light'],techniques:['refraction'],stack:['GLSL'],description:'Spatial light',validation:'Waiting for clip',sources:[{url:'https://example.org/ui',creator:'unknown',time:'full'}]}
  const save=patch=>writeFileSync(f,JSON.stringify({...m,...patch}))
+ for(const url of ['https://example.org/?invite=example','https://127.0.0.1/','https://chatgpt.com/c/example','https://example.org/#private','https://drive.google.com/file/d/example']){
+  save({sources:[{url,creator:'unknown',time:'full'}]})
+  assert.throws(()=>collect(tmp),/source metadata/)
+ }
  save({});assert.equal(collect(tmp)[0].category,'Spatial')
  save({status:'ready'});assert.throws(()=>collect(tmp),/unfinished|missing/)
  save({parent:'prism',kind:'variant'});assert.throws(()=>collect(tmp),/cyclic/)
