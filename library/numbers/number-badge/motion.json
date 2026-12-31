@@ -1,0 +1,19 @@
+{
+  "duration": 400,
+  "easing": "Damped sine rotation and a piecewise radius change.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "3 → 4 → 3. Bell tilts and the badge contracts to a dot before expanding.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 26,
+      "name": "Badge",
+      "windows": "1.7–2.1, 4.7–5.1",
+      "observation": "3 → 4 → 3. Bell tilts and the badge contracts to a dot before expanding."
+    }
+  ]
+}

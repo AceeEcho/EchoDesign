@@ -1,0 +1,19 @@
+{
+  "duration": 550,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "36 → 58 → 36. The label and endpoint climb with the final line segment.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 22,
+      "name": "Sparkline",
+      "windows": "2.1–2.65, 5.1–5.65",
+      "observation": "36 → 58 → 36. The label and endpoint climb with the final line segment."
+    }
+  ]
+}

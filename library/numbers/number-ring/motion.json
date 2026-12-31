@@ -1,0 +1,19 @@
+{
+  "duration": 950,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "72% → 18% → 72%. Clockwise stroke starts at twelve. 33% at 1.12 s and 47% at 4 s.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 16,
+      "name": "Ring",
+      "windows": "0.55–1.5, 3.5–4.5",
+      "observation": "72% → 18% → 72%. Clockwise stroke starts at twelve. 33% at 1.12 s and 47% at 4 s."
+    }
+  ]
+}

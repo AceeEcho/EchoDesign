@@ -1,0 +1,19 @@
+{
+  "duration": 400,
+  "easing": "Cosine fold with a 35% delay on the second tile.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "09 → 10 → 09. The left tile folds first across a fixed horizontal seam.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 3,
+      "name": "Flip Card",
+      "windows": "2.2–2.6, 5.2–5.6",
+      "observation": "09 → 10 → 09. The left tile folds first across a fixed horizontal seam."
+    }
+  ]
+}

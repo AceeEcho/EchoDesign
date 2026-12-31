@@ -1,0 +1,19 @@
+{
+  "duration": 400,
+  "easing": "Smoothstep translation and a sine envelope for repeated silhouettes.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "42 → 47 → 42. Vertical streaks are visible near 2.6 and 5.5 s.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 7,
+      "name": "Motion Blur",
+      "windows": "2.4–2.8, 5.4–5.8",
+      "observation": "42 → 47 → 42. Vertical streaks are visible near 2.6 and 5.5 s."
+    }
+  ]
+}

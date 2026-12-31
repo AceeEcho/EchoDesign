@@ -1,0 +1,19 @@
+{
+  "duration": 1550,
+  "easing": "Piecewise deceleration through the recorded follower counts.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "980 → 12,480 → 980. 4,994 at 0.7 s and 11,963 at 1.48 s show deceleration.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 23,
+      "name": "Big Count",
+      "windows": "0.45–2.0, 3.5–4.9",
+      "observation": "980 → 12,480 → 980. 4,994 at 0.7 s and 11,963 at 1.48 s show deceleration."
+    }
+  ]
+}

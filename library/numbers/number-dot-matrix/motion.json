@@ -1,0 +1,19 @@
+{
+  "duration": 500,
+  "easing": "Row thresholds 10% apart with a 28% offset on the second digit.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "36 → 19 → 36. Lit dots change in place with a partial 39 visible at 3.5 s.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 12,
+      "name": "Dot Matrix",
+      "windows": "0.2–0.7, 3.2–3.7",
+      "observation": "36 → 19 → 36. Lit dots change in place with a partial 39 visible at 3.5 s."
+    }
+  ]
+}

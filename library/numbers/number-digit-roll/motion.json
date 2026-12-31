@@ -1,0 +1,19 @@
+{
+  "duration": 800,
+  "easing": "Smoothstep per digit with a 12% column delay.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "$2,480 → $3,150 → $2,480. Column offsets differ while the currency sign stays fixed.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 5,
+      "name": "Digit Roll",
+      "windows": "0.3–1.1, 3.3–4.1",
+      "observation": "$2,480 → $3,150 → $2,480. Column offsets differ while the currency sign stays fixed."
+    }
+  ]
+}

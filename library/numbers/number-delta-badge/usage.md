@@ -1,0 +1,7 @@
+# Delta Badge
+
+Use Show baseline and Show increase to switch between 1284 and 1146. The readout also activates the main button. Tab moves focus. Enter or Space activates a button. The chosen value persists until another action. Reloading or switching modes restores 1284. Reduced motion settles immediately.
+
+Open faithful/index.html or adaptive/index.html directly in a modern browser, or embed either file in a sandboxed iframe with allow-scripts. Canvas 2D, ResizeObserver and requestAnimationFrame are built in. No imports, packages or network access are required.
+
+Adaptive accepts color as six hex digits without # (default ef5025) and duration in milliseconds (default 1000, clamped to 100–20000). Try adaptive/index.html?color=2863cf&duration=2000. Duration changes only the transition. Choose an accent that remains legible against ivory and dark surfaces.

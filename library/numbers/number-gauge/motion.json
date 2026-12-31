@@ -1,0 +1,19 @@
+{
+  "duration": 1000,
+  "easing": "Sampled swing with 7.5% overshoot, clamped to the scale.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "40 → 120 → 40. Needle peaks near 126 at 8.83 s and dips to 33 near 11.75 s.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 17,
+      "name": "Gauge",
+      "windows": "2.3–3.3, 5.3–6.0 and 0–0.3",
+      "observation": "40 → 120 → 40. Needle peaks near 126 at 8.83 s and dips to 33 near 11.75 s."
+    }
+  ]
+}

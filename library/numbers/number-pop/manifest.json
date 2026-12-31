@@ -1,0 +1,34 @@
+{
+  "id": "number-pop",
+  "title": "Pop",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 54,
+  "kind": "study",
+  "status": "refine",
+  "description": "Shrink the outgoing number and spring the next one through a fading circle.",
+  "tags": [
+    "numbers",
+    "stepper",
+    "spring",
+    "burst"
+  ],
+  "techniques": [
+    "Pop"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 0.34–0.8, 3.34–3.8 s (first cycle)"
+    }
+  ],
+  "duration": 460,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 24 → 25. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

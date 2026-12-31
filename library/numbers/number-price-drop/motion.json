@@ -1,0 +1,19 @@
+{
+  "duration": 400,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "Crossed $29 with orange $19 → centered $29 → pair. Old price changes scale and position.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 19,
+      "name": "Price Drop",
+      "windows": "2.2–2.6, 5.0–5.35",
+      "observation": "Crossed $29 with orange $19 → centered $29 → pair. Old price changes scale and position."
+    }
+  ]
+}

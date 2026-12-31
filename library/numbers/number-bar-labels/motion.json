@@ -1,0 +1,19 @@
+{
+  "duration": 550,
+  "easing": "Smoothstep per bar with a 7% stagger.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "Four labels follow their bar tops. Right bar changes from about 70 to 40 and back.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 21,
+      "name": "Bar Labels",
+      "windows": "0–0.55, 3–3.55",
+      "observation": "Four labels follow their bar tops. Right bar changes from about 70 to 40 and back."
+    }
+  ]
+}

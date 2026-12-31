@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elevator</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #111217;
+  color: #fffdf8;
+  font: 600 clamp(16px, 3vw, 20px) "Segoe UI", sans-serif;
+}
+main { display: grid; justify-items: center; gap: clamp(8px, 3vh, 20px) }
+.readout {
+  position: relative;
+  width: min(92vw, calc((94dvh - 60px) * 1.5625), 520px);
+  aspect-ratio: 100 / 64;
+  border-radius: 7% / 11%;
+  background: #f2ede1;
+  overflow: hidden;
+}
+canvas { display: block; width: 100%; height: 100%; position: absolute }
+output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.controls { display: flex; align-items: center; gap: clamp(4px, 2vw, 12px) }
+button, input {
+  border: 1px solid #51525c;
+  border-radius: 24px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  background: #25262d;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:hover:enabled { border-color: currentColor }
+button:active:enabled { filter: brightness(1.3) }
+:focus-visible { outline: 2px solid white; outline-offset: 2px }
+button:disabled { opacity: .42; cursor: default }
+#minus, #plus { padding: 0; font-size: 24px }
+input {
+  appearance: textfield;
+  width: clamp(72px, 29vw, 106px);
+  text-align: center;
+  padding: 0 3px;
+  border-color: var(--accent);
+  cursor: text;
+}
+input::-webkit-inner-spin-button { display: none }
+#preset { padding: 0 10px; font-size: .9em; white-space: nowrap }
+@media (max-width: 290px) {
+  input { width: 62px }
+  #preset { padding: 0 6px; font-size: 14px }
+}
+@media (max-width: 239px) {
+  .controls { display: grid; grid-template-columns: auto auto auto }
+  #preset { grid-column: 1 / -1; height: 44px }
+  .readout { width: min(92vw, calc((94dvh - 110px) * 1.5625)) }
+}
+</style>
+<main aria-label="Elevator">
+  <div class="readout">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <output aria-label="Elevator"></output>
+  <div class="controls">
+    <button id="minus" aria-label="Decrease Elevator">−</button>
+    <input type="number" inputmode="numeric" min="1" max="9" step="1" aria-label="Elevator value">
+    <button id="plus" aria-label="Increase Elevator">+</button>
+    <button id="preset"></button>
+  </div>
+</main>
+<script>
+'use strict'
+
+const accent = '#ef5025'
+const duration = 1250
+document.documentElement.style.setProperty('--accent', accent)
+
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const output = document.querySelector('output')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let value = 1
+
+const ink = '#171312'
+const white = '#fffdf8'
+const clamp = v => Math.min(1, Math.max(0, v))
+const mix = (a, b, p) => a + (b - a) * p
+const smooth = p => p * p * (3 - 2 * p)
+const padded = (v, n = 2) => String(v).padStart(n, '0')
+const digits = (value, length) => padded(Math.round(value), length)
+
+function text(value, x, y, size, color = ink, weight = 700, align = 'center') {
+  ctx.fillStyle = color
+  ctx.font = weight + ' ' + size + 'px "Segoe UI", Arial, sans-serif'
+  ctx.textAlign = align
+  ctx.textBaseline = 'middle'
+  ctx.fillText(value, x, y - size * .04)
+}
+
+function box(x, y, w, h, r, fill, stroke, width = 1.3) {
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, r)
+  if (fill) { ctx.fillStyle = fill; ctx.fill() }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke() }
+}
+
+function clipped(x, y, w, h, draw) {
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(x, y, w, h)
+  ctx.clip()
+  draw()
+  ctx.restore()
+}
+
+function fade(alpha, draw) {
+  ctx.save()
+  ctx.globalAlpha *= clamp(alpha)
+  draw()
+  ctx.restore()
+}
+
+function triangle(x, y, direction, size = 4) {
+  ctx.fillStyle = accent
+  ctx.beginPath()
+  ctx.moveTo(x-size, y + direction*size*.7)
+  ctx.lineTo(x+size, y + direction*size*.7)
+  ctx.lineTo(x, y - direction*size)
+  ctx.fill()
+}
+
+function roll(value, x, y, size, color = ink, height = size, digits = true) {
+  const base = Math.floor(value), offset = value - base
+  const width = size * (digits ? 1.08 : 2.1)
+  clipped(x-width/2, y-height/2, width, height, () => {
+    for (const k of [0, 1]) {
+      const digit = digits ? (base+k+100)%10 : base+k
+      fade(1 - Math.abs(k-offset)*.6, () => text(digit, x, y + (k-offset)*height, size, color))
+    }
+  })
+}
+
+function elevator({value:n,dir}) {
+  box(-26,-20,52,40,5,ink)
+  triangle(-12,0,dir,5)
+  roll(n,9,0,21,white,31)
+}
+
+let animation, frame
+let direction = 1
+
+function phase(now) {
+  const elapsed = Math.max(0, now - animation.start) / duration
+  return clamp(animation.offset + (value === animation.to ? elapsed : -elapsed))
+}
+
+function valueAt({from, to}, p) {
+  return mix(from, to, smooth(p))
+}
+
+function tick(now) {
+  frame = null
+  if (!animation) return
+  const end = value === animation.to ? 1 : 0
+  if (phase(now) === end) animation = null
+  paint(now)
+  if (animation) frame = requestAnimationFrame(tick)
+}
+
+// Commit immediately. A quick reversal retraces the current transition.
+function change(next) {
+  next = Math.max(1, Math.min(9, Math.round(next)))
+  if (next === value) return sync()
+  const now = performance.now()
+  direction = Math.sign(next - value)
+  if (reduced.matches) {
+    animation = null
+  } else if (animation && (next === animation.from || next === animation.to)) {
+    animation.offset = phase(now)
+    animation.start = now
+  } else {
+    const current = animation ? valueAt(animation, phase(now)) : value
+    animation = { from: current, to: next, start: now, offset: 0 }
+  }
+  value = next
+  sync()
+  paint(now)
+  if (animation && !frame) frame = requestAnimationFrame(tick)
+}
+
+reduced.onchange = () => {
+  if (reduced.matches) {
+    animation = null
+    cancelAnimationFrame(frame)
+    frame = null
+    paint()
+  }
+}
+
+function paint(now = performance.now()) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  const scale = Math.min(canvas.width / 100, canvas.height / 64)
+  ctx.save()
+  ctx.translate(canvas.width / 2, canvas.height / 2)
+  ctx.scale(scale, scale)
+  if (animation) {
+    const {from, to} = animation
+    const p = phase(now)
+    elevator({ from, to, p, dir: direction, value: valueAt(animation, p) })
+  } else {
+    elevator({ from: value, to: value, p: 1, dir: direction, value })
+  }
+  ctx.restore()
+}
+
+const input = document.querySelector('input')
+const minus = document.querySelector('#minus')
+const plus = document.querySelector('#plus')
+const preset = document.querySelector('#preset')
+
+function sync() {
+  output.value = String(value)
+  input.value = value
+  input.setAttribute('aria-valuetext', output.value)
+  minus.disabled = value <= 1
+  plus.disabled = value >= 9
+  const next = value === 8 ? 1 : 8
+  preset.textContent = '→ ' + next
+  preset.setAttribute('aria-label', 'Set Elevator to ' + next)
+}
+
+minus.onclick = () => change(value - 1)
+plus.onclick = () => change(value + 1)
+preset.onclick = () => change(value === 8 ? 1 : 8)
+input.onchange = () => change(Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : value)
+input.onkeydown = event => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    input.onchange()
+    input.select()
+  }
+}
+
+document.onkeydown = event => {
+  if (event.target === input || event.altKey || event.ctrlKey || event.metaKey) return
+  const sign = { ArrowRight: 1, ArrowUp: 1, '+': 1, ArrowLeft: -1, ArrowDown: -1, '-': -1 }[event.key]
+  if (sign) {
+    event.preventDefault()
+    change(value + sign * 1)
+  }
+}
+
+sync()
+new ResizeObserver(([entry]) => {
+  const {width, height} = entry.contentRect
+  const ratio = Math.min(2, devicePixelRatio || 1)
+  canvas.width = Math.max(1, Math.round(width * ratio))
+  canvas.height = Math.max(1, Math.round(height * ratio))
+  paint()
+}).observe(canvas)
+</script>
+</html>

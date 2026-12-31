@@ -1,0 +1,34 @@
+{
+  "id": "number-progress",
+  "title": "Progress",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 60,
+  "kind": "study",
+  "status": "refine",
+  "description": "Adjust a percentage and follow the fill along its track.",
+  "tags": [
+    "numbers",
+    "slider",
+    "percentage",
+    "fill"
+  ],
+  "techniques": [
+    "Progress"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 1.5–2.6, 4.5–5.7 s (first cycle)"
+    }
+  ],
+  "duration": 1100,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 100 → 99. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

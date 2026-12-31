@@ -1,0 +1,34 @@
+{
+  "id": "number-big-count",
+  "title": "Big Count",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 68,
+  "kind": "study",
+  "status": "refine",
+  "description": "Adjust the follower total with a fast start and a slow finish.",
+  "tags": [
+    "numbers",
+    "stepper",
+    "followers",
+    "deceleration"
+  ],
+  "techniques": [
+    "Big Count"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 0.45–2.0, 3.5–4.9 s (first cycle)"
+    }
+  ],
+  "duration": 1550,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 980 → 981. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

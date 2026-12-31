@@ -1,0 +1,19 @@
+{
+  "duration": 1050,
+  "easing": "Smoothstep interpolation with a sine envelope on point scatter.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "Black 12 → orange 36 → black 12. A loose cloud appears around 2.6 s and again at 5.35 s.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 36,
+      "name": "Particles",
+      "windows": "2.05–3.1, 5.05–6.0",
+      "observation": "Black 12 → orange 36 → black 12. A loose cloud appears around 2.6 s and again at 5.35 s."
+    }
+  ]
+}

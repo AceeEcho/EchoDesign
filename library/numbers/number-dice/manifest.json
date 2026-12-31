@@ -1,0 +1,34 @@
+{
+  "id": "number-dice",
+  "title": "Dice",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 73,
+  "kind": "study",
+  "status": "refine",
+  "description": "Roll a die to a different face above a stationary shadow.",
+  "tags": [
+    "numbers",
+    "roll",
+    "random",
+    "pips"
+  ],
+  "techniques": [
+    "Dice"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 0–0.85, 3–3.85 s (first cycle)"
+    }
+  ],
+  "duration": 850,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 3 → a different face. Tested hold and repeated rolls, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}
