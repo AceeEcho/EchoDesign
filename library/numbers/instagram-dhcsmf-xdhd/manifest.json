@@ -5,14 +5,16 @@
   "added": "2026-12-30",
   "kind": "study",
   "status": "refine",
-  "description": "A six-by-six grid of number animations. Select a cell to enlarge it or return to the grid.",
+  "description": "Change 36 independent readouts with steppers, sliders, toggles and timers. Select a technique name for larger controls.",
   "tags": [
     "numbers",
     "counter",
     "digits",
     "typography",
     "data visualization",
-    "loop",
+    "interactive controls",
+    "stepper",
+    "timer",
     "rolling digits",
     "split flap",
     "number transitions"
@@ -69,5 +71,5 @@
   ],
   "duration": 6000,
   "color": "#ef5025",
-  "validation": "Compared both previews in isolated Edge with muted public playback at seven points in the first cycle. Checked the repeat, keyboard, emulated touch, pause, restart, reduced motion, narrow and wide layouts, and adaptive limits. The typeface, fast digit sequences, blur, dial rotation and particle paths are estimates. Small cells enlarge on activation."
+  "validation": "Tested all 36 cells in both previews in isolated offline Edge. Checked input, changed canvas output, retained values, rapid reversals, keyboard, emulated touch, accessible names, reduced motion, timers, responsive layouts and adaptive limits. Visually sampled both modes. The timing notes come from the earlier study. No new footage comparison. Controls and real-time timers are adaptations. Type, rapid digits, blur, dial rotation and particle paths remain approximate."
 }
