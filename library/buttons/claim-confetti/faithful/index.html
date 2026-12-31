@@ -9,20 +9,19 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 .burst { position: absolute; top: 0 }
 .burst span { position: absolute; width: 4px; height: 3px; background: var(--accent) }
 .burst span:nth-child(odd) { background: var(--ink) }
 </style>
-<button type="button" aria-label="Claim">
+<button type="button" aria-pressed="false" aria-label="Claim">
   <span class="face"><span class="caption">Claim</span><span class="burst"></span></span>
 </button>
 <script>
 const duration = 2010
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
@@ -46,7 +45,7 @@ burst.innerHTML = '<span></span>'.repeat(42)
 const pieces = Array.from(burst.children)
 
 function draw(t) {
-  caption.textContent = t >= 110 && t < 1880 ? 'Yay!' : 'Claim'
+  caption.textContent = t >= 110 ? 'Yay!' : 'Claim'
   const p = part(t, 70, 1530)
   pieces.forEach((piece, i) => {
     const vx = 98 * Math.sin(17 * i) + 11 * Math.cos(5 * i)
@@ -57,30 +56,24 @@ function draw(t) {
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2010
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 2010
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 470 : fraction * 2010)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+button.onclick = () => {
+  const claimed = button.getAttribute('aria-pressed') !== 'true'
+  button.setAttribute('aria-pressed', claimed)
+  button.setAttribute('aria-label', claimed ? 'Claimed, undo' : 'Claim')
+  animate(0, claimed ? 1530 : 0, draw)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
+draw(0)
 </script>
 </html>

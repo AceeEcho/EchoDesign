@@ -9,12 +9,12 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 .meter { width: 23px; height: 23px; border-radius: 50%; mask: radial-gradient(transparent 49%, black 53%) }
 </style>
-<button type="button" aria-label="Submit">
+<button type="button" aria-pressed="false" aria-label="Submit">
   <span class="face"><span class="layer caption">Submit</span><span class="meter"></span><span class="layer done"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></span></span>
 </button>
 <script>
@@ -64,30 +64,36 @@ function draw(t) {
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2500
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 2500
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1720 : fraction * 2500)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+let active = false
+let position = 0
+function render(t) {
+  position = t
+  draw(t)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+button.onclick = () => {
+  active = !active
+  button.setAttribute('aria-pressed', active)
+  button.setAttribute('aria-label', active ? 'Submitted, undo' : 'Submit')
+  if (active) {
+    animate(position > 1460 ? 0 : position, 1460, render)
+  } else if (position >= 1460) {
+    animate(2100, 2500, render)
+  } else {
+    animate(position, 0, render)
+  }
 }
-reset()
+render(0)
 </script>
 </html>

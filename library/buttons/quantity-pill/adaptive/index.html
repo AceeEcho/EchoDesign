@@ -9,18 +9,31 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 64px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
-.stepper { justify-content: space-between; padding: 4px }
-.minus, .plus { display: grid; place-items: center; width: 26px; height: 26px; font: 20px Arial; border-radius: 50%; background: var(--paper); color: var(--ink) }
+.stepper { justify-content: space-between; padding: 4px; gap: 2px }
+.minus, .plus { width: 26px; height: 26px; font: 20px Arial; background: var(--paper); color: var(--ink) }
 .plus { background: var(--accent); color: var(--paper) }
-.slot { height: 19px; overflow: hidden; line-height: 19px }
-.numerals { display: block }
+.slot { height: 19px; line-height: 19px; text-align: center; overflow: hidden; font-variant-numeric: tabular-nums }
+.numerals { display: block; white-space: pre }
+button:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px }
+.add:focus-visible { outline-color: var(--ink); outline-offset: 3px }
+button:disabled { opacity: 0.6; cursor: default }
+.control { width: 90px; position: relative; display: grid; place-items: center; font: bold 13px/1 Arial, sans-serif; color: var(--paper) }
+.add { width: 100%; height: 100% }
 </style>
-<button type="button" aria-label="Add">
-  <span class="face"><span class="layer add">Add</span><span class="layer stepper"><span class="minus">−</span><span class="slot"><span class="numerals">1<br>2<br>3</span></span><span class="plus">+</span></span></span>
-</button>
+<div class="control" role="group" aria-label="Quantity">
+  <output aria-label="Quantity" style="position:absolute; clip-path:inset(50%)">0</output>
+  <div class="face">
+    <button class="layer add" type="button">Add</button>
+    <div class="layer stepper" inert>
+      <button type="button" class="minus" aria-label="Decrease quantity">−</button>
+      <span class="slot" aria-hidden="true"><span class="numerals"></span></span>
+      <button type="button" class="plus" aria-label="Increase quantity">+</button>
+    </div>
+  </div>
+</div>
 <script>
 const query = new URLSearchParams(location.search)
 const color = query.get('color')
@@ -31,11 +44,11 @@ const value = query.get('duration')
 const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
   ? Math.max(100, Math.min(20000, Number(value)))
   : 2490
-const button = document.querySelector('button')
+const control = document.querySelector('.control')
 const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
-  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+  control.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
@@ -54,41 +67,65 @@ const stepper = document.querySelector('.stepper')
 const add = document.querySelector('.add')
 const numerals = document.querySelector('.numerals')
 const plus = document.querySelector('.plus')
+const minus = document.querySelector('.minus')
 
 function draw(t) {
-  const p = pulse(t, 0, 390, 2130, 2490)
+  const p = ramp(t, 0, 390)
   face.style.width = 64 + 26 * p + 'px'
   show(add, 1 - 2 * p)
   show(stepper, 2 * p - 1)
-  place(numerals, 0, -19 * (ramp(t, 820, 1080) + ramp(t, 1410, 1630)))
-  place(plus, 0, 0, 1 - 0.18 * (pulse(t, 690, 810, 840, 940) + pulse(t, 1270, 1380, 1400, 1500)))
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2490
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 2490
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1370 : fraction * 2490)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+let quantity = 0
+function change(delta) {
+  const previous = quantity
+  quantity = Math.max(0, Math.min(999, previous + delta))
+  if (quantity === previous) return
+  document.querySelector('output').value = quantity
+  plus.disabled = quantity === 999
+  if (!previous || !quantity) {
+    add.inert = quantity > 0
+    stepper.inert = !quantity
+    numerals.textContent = '1'
+    place(numerals, 0, 0)
+    place(plus, 0, 0)
+    place(minus, 0, 0)
+    animate(quantity ? 0 : 390, quantity ? 390 : 0, draw)
+    if (quantity) plus.focus()
+    else add.focus()
+    return
+  }
+  const increasing = delta > 0
+  const pressed = increasing ? plus : minus
+  if (plus.disabled) minus.focus()
+  draw(390)
+  place(increasing ? minus : plus, 0, 0)
+  numerals.textContent = increasing ? previous + '\n' + quantity : quantity + '\n' + previous
+  animate(0, 390, t => {
+    const p = ramp(t, 130, 390)
+    place(numerals, 0, -19 * (increasing ? p : 1 - p))
+    place(pressed, 0, 0, 1 - 0.18 * pulse(t, 0, 120, 150, 250))
+    if (t === 390) {
+      numerals.textContent = quantity
+      place(numerals, 0, 0)
+    }
+  })
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
+add.onclick = plus.onclick = () => change(1)
+minus.onclick = () => change(-1)
+draw(0)
 </script>
 </html>

@@ -15,14 +15,14 @@ span, svg { flex: none; pointer-events: none }
 .lid { transform-origin: 3px 6px }
 .letters { display: flex }
 svg { overflow: visible }
+.undo { position: absolute; left: 33px; color: var(--accent) }
 </style>
-<button type="button" aria-label="Delete">
-  <span class="face"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="lid" d="M2 6h20M9 6V3h6v3"/><path d="M5 7l2 15h10l2-15M10 10v8m4-8v8"/></svg><span class="letters">Delete</span></span>
+<button type="button" aria-pressed="false" aria-label="Delete">
+  <span class="face"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="lid" d="M2 6h20M9 6V3h6v3"/><path d="M5 7l2 15h10l2-15M10 10v8m4-8v8"/></svg><span class="letters">Delete</span><span class="undo">Undo</span></span>
 </button>
 <script>
 const duration = 1850
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
@@ -47,8 +47,10 @@ letters.replaceChildren(...Array.from(letters.textContent, ch => {
   letter.textContent = ch
   return letter
 }))
+const undo = document.querySelector('.undo')
 
 function draw(t) {
+  show(undo, pulse(t, 980, 1200, 1460, 1660))
   lid.style.transform = 'rotate(' + -45 * pulse(t, 0, 190, 930, 1200) + 'deg)'
   Array.from(letters.children).forEach((letter, i) => {
     const p = ramp(t, i * 108, 400 + i * 108)
@@ -60,30 +62,36 @@ function draw(t) {
 }
 
 let frame
-let started
-function reset() {
+function animate(from, to, render) {
   cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1850
+  const start = performance.now()
+  const length = Math.abs(to - from) * duration / 1850
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 540 : fraction * 1850)
-    frame = requestAnimationFrame(update)
+    const p = reduced.matches || !length ? 1 : clamp((performance.now() - start) / length)
+    render(from + (to - from) * p)
+    if (p < 1) frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
 
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+let active = false
+let position = 0
+function render(t) {
+  position = t
+  draw(t)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+button.onclick = () => {
+  active = !active
+  button.setAttribute('aria-pressed', active)
+  button.setAttribute('aria-label', active ? 'Undo deletion' : 'Delete')
+  if (active) {
+    animate(position > 1200 ? 0 : position, 1200, render)
+  } else if (position >= 1200) {
+    animate(1460, 1850, render)
+  } else {
+    animate(position, 0, render)
+  }
 }
-reset()
+render(0)
 </script>
 </html>

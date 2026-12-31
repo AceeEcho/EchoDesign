@@ -13,72 +13,59 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 .spot { width: 41px; height: 41px; border-radius: 50%; background: var(--accent) }
+button:active .face { scale: .96 }
+button[aria-pressed="true"] .face::after {
+  content: "✓"; position: absolute; right: 7px; font-size: 10px; z-index: 1;
+}
+.spot { scale: 0; transition: scale calc(300 * var(--ms)), transform calc(85 * var(--ms)) ease-out }
+.tracking .spot { scale: 1; transition-duration: calc(290 * var(--ms)), calc(85 * var(--ms)) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
-<button type="button" aria-label="Look">
-  <span class="face"><span class="spot"></span><span class="layer ">Look</span></span>
+<button aria-pressed="false" type="button" aria-label="Look">
+  <span class="face"><span class="spot"></span><span class="layer">Look</span></span>
 </button>
 <script>
 const duration = 2500
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
-function track(t, points) {
-  for (let i = 1; i < points.length; i++) {
-    const [start, from] = points[i - 1]
-    const [end, to] = points[i]
-    if (t <= end) return mix(from, to, ramp(t, start, end))
-  }
-  return points.at(-1)[1]
-}
-function place(target, x, y, scale = 1, angle = 0) {
-  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
-}
+button.style.setProperty('--ms', duration / 2500 + 'ms')
+
 const spot = document.querySelector('.spot')
-
-function draw(t) {
-  const x = track(t, [[0, -52], [370, -35], [1230, 32], [1460, 32], [2180, -19], [2500, -17]])
-  place(spot, x, 4, pulse(t, 0, 290, 2200, 2500))
+function position(x = 0, y = 0, visible = true) {
+  button.classList.toggle('tracking', visible)
+  if (visible) spot.style.transform = 'translate(' + x * 42 + 'px,' + y * 22 + 'px)'
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
+function isSelected() {
+  return button.getAttribute('aria-pressed') === 'true'
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2500
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1375 : fraction * 2500)
-    frame = requestAnimationFrame(update)
-  }
-  update()
+function follow(event) {
+  if (isSelected() || (event.type !== 'click' && !event.isPrimary)) return
+  const rect = button.getBoundingClientRect()
+  const axis = value => Math.max(-1, Math.min(1, 2 * value - 1))
+  const x = axis((event.clientX - rect.left) / rect.width)
+  const y = axis((event.clientY - rect.top) / rect.height)
+  position(x, y)
 }
-reduced.addEventListener('change', reset)
-
-button.onpointerenter = event => {
-  if (event.pointerType === 'mouse') play()
+button.onpointerenter = button.onpointermove = button.onpointerdown = follow
+button.onpointerleave = button.onpointercancel = button.onblur = () => {
+  if (!isSelected()) position(0, 0, false)
 }
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+button.onfocus = () => {
+  if (button.matches(':focus-visible') && !isSelected()) position()
 }
 button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+  const selected = !isSelected()
+  if (!selected) position(0, 0, false)
+  else if (event.detail === 0) position()
+  else follow(event)
+  button.setAttribute('aria-pressed', selected)
 }
-reset()
 </script>
 </html>

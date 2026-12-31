@@ -6,7 +6,7 @@
   "kind": "variant",
   "parent": "orbit-menu",
   "status": "refine",
-  "description": "Drag across eight tools to enlarge one, then pull farther to reveal its actions.",
+  "description": "Tap a tool to select it and open its actions, or drag from Focus and release on a choice.",
   "tags": [
     "radial menu",
     "command wheel",
@@ -38,5 +38,5 @@
   ],
   "duration": 8009,
   "color": "#21bfff",
-  "validation": "Compared both previews in Edge with muted samples from the 8.009 s reel. Checked the stagger, Mail, Calendar actions, neutral return, Search actions and closing pulse. Mouse, keyboard, emulated touch, interruption, replay, reduced motion, narrow layout and adaptive limits passed. The replay omits the hand and captions. The glow, sector widths and text transitions are approximate."
+  "validation": "Tested both modes offline in Edge with mouse, keyboard and emulated touch at 320 × 228 and 1280 × 800. Checked selection, cancellation, interrupted drags and replay, reduced motion, all eight action fans, adaptive limits and gallery layouts. This revision uses the recorded timing without a new footage comparison. The dial is enlarged and recenters to fit. Glow, sector widths and text motion remain approximate. The replay omits the hand and captions."
 }

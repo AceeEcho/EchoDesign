@@ -9,13 +9,27 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
-
+button:active .face { scale: .96 }
+.face {
+  position: absolute;
+  backface-visibility: hidden;
+  transform: perspective(240px) rotateX(0deg);
+  transition: transform calc(380 * var(--ms)) ease-in-out;
+}
+.back { background: var(--accent); transform: perspective(240px) rotateX(-180deg) }
+button[aria-pressed="true"] .face { transform: perspective(240px) rotateX(180deg); transition-duration: calc(390 * var(--ms)) }
+button[aria-pressed="true"] .back { transform: perspective(240px) rotateX(0deg) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
-<button type="button" aria-label="Buy">
+<button aria-pressed="false" type="button" aria-label="Buy (demo)">
   <span class="face">Buy</span>
+  <span class="face back">Thanks!</span>
 </button>
 <script>
 const query = new URLSearchParams(location.search)
@@ -28,53 +42,20 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   ? Math.max(100, Math.min(20000, Number(value)))
   : 1900
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+button.style.setProperty('--ms', duration / 1900 + 'ms')
 
-
-function draw(t) {
-  const turn = pulse(t, 0, 390, 1420, 1800)
-  const back = turn > 0.5
-  face.textContent = back ? 'Thanks!' : 'Buy'
-  face.style.background = back ? 'var(--accent)' : 'var(--ink)'
-  face.style.transform = 'perspective(240px) rotateX(' + (turn - Number(back)) * 180 + 'deg)'
+function isSelected() {
+  return button.getAttribute('aria-pressed') === 'true'
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
+button.onclick = () => {
+  const bought = !isSelected()
+  button.setAttribute('aria-pressed', bought)
+  button.setAttribute('aria-label', bought ? 'Thanks! Undo demo purchase' : 'Buy (demo)')
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1900
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1045 : fraction * 1900)
-    frame = requestAnimationFrame(update)
-  }
-  update()
-}
-reduced.addEventListener('change', reset)
-
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
-}
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
 </script>
 </html>

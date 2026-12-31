@@ -9,13 +9,20 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 62px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 .ring { border: 1.5px solid var(--accent) }
+.count { font-size: 9px; font-variant-numeric: tabular-nums; align-self: center }
+.count:empty { display: none }
+button:active .face { scale: .92 }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
 <button type="button" aria-label="Ping">
-  <span class="layer ring"></span><span class="layer ring"></span><span class="layer ring"></span><span class="face">Ping</span>
+  <span class="layer ring"></span><span class="layer ring"></span><span class="layer ring"></span><span class="face">Ping<sup class="count" role="status"></sup></span>
 </button>
 <script>
 const duration = 1700
@@ -27,6 +34,14 @@ function resize() {
 }
 resize()
 addEventListener('resize', resize)
+
+let count = 0
+const tally = document.querySelector('.count')
+function increment() {
+  count++
+  tally.textContent = count > 99 ? '99+' : count
+  tally.setAttribute('aria-label', String(count))
+}
 const clamp = x => Math.max(0, Math.min(1, x))
 const ease = x => x * x * (3 - 2 * x)
 const part = (t, a, b) => clamp((t - a) / (b - a))
@@ -50,31 +65,30 @@ function draw(t) {
   place(face, 0, 0, 1 - 0.08 * pulse(t, 0, 100, 150, 350))
 }
 
+const end = 1700
+const speed = end / duration
 let frame
-let started
-function reset() {
+function stop() {
   cancelAnimationFrame(frame)
   draw(0)
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1700
+function animate(start = 0) {
+  stop()
+  if (reduced.matches) return
+  const began = performance.now()
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 600 : fraction * 1700)
+    const t = start + (performance.now() - began) * speed
+    if (t >= end) return stop()
+    draw(t)
     frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
-
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+reduced.addEventListener('change', stop)
+stop()
+button.onclick = () => {
+  increment()
+  animate()
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
 </script>
 </html>

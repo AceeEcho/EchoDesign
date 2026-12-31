@@ -6,7 +6,7 @@
   "order": 45,
   "kind": "study",
   "status": "refine",
-  "description": "Lift a tray of reactions and drop a smile onto the button.",
+  "description": "Lift the reaction tray and drop the chosen icon into the pill.",
   "tags": [
     "button",
     "tap",
@@ -33,5 +33,5 @@
   ],
   "duration": 2890,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 480, 1090, 1570 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome in both modes tested all reactions, switching, removal and dismissal. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison."
 }

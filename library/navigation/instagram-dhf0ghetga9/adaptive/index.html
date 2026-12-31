@@ -8,27 +8,33 @@
 body { margin:0; height:100dvh; overflow:hidden; background:radial-gradient(circle,#fff 46%,#f6f7fb); font:500 12px "Segoe UI",sans-serif }
 button { cursor:pointer; border:none; color:inherit; font:inherit; background:none }
 button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
-#stage { position:absolute; left:50%; top:48.7%; transform:translate(-50%,-50%); width:min(100vw,100dvh); aspect-ratio:1; touch-action:none; user-select:none; container-type:inline-size }
-@media (min-height:320px) { #stage { width:min(100vw,max(320px,59.13dvh)) } }
-#dial { position:absolute; inset:0; width:100%; pointer-events:none; cursor:pointer }
+#stage { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(100vw,100dvh); aspect-ratio:1; user-select:none; container-type:inline-size }
+#dial { position:absolute; inset:0; width:100%; pointer-events:none; cursor:pointer; touch-action:none; opacity:0 }
 #stage.open #dial { pointer-events:auto }
-#launch { position:absolute; left:50%; top:50%; width:46.5%; height:12.35%; border-radius:40cqw; display:flex; align-items:center; padding:0 2.6% 0 1.6%; gap:2.3cqw; font-size:3.5cqw; color:white; background:#14151a; box-shadow:0 0 0 1px #fff,0 1px 0 2px #14151a28; transform:translate(-50%,-50%) scale(var(--scale,1)) }
+#launch { position:absolute; left:50%; top:50%; min-width:72%; height:19%; border-radius:40cqw; display:flex; align-items:center; padding:0 4% 0 2.5%; gap:3cqw; font-size:5.4cqw; white-space:nowrap; color:white; background:#14151a; box-shadow:0 0 0 1px #fff,0 1px 0 2px #14151a28; transform:translate(-50%,-50%) scale(var(--scale,1)); touch-action:none }
+#launch[data-action]:not([data-action=""]) #name { font-size:4.5cqw }
 .open #launch { pointer-events:none }
-.open.keyboard:has(#launch:focus-visible) #hub { stroke:#217da7; stroke-width:2 }
-#badge { margin-left:auto; font-size:2.35cqw; background:#292a32; border-radius:10cqw; padding:1.2cqw 2.6cqw }
-#orb { position:relative; width:8.7cqw; height:8.7cqw; display:grid; place-items:center; isolation:isolate }
+.open:has(#launch:focus-visible) #hub { stroke:#217da7; stroke-width:2 }
+#badge { margin-left:auto; font-size:3.7cqw; background:#292a32; border-radius:10cqw; padding:1.8cqw 3.6cqw }
+#orb { position:relative; width:13.5cqw; height:13.5cqw; display:grid; place-items:center; isolation:isolate }
 #orb::before,#orb::after { content:""; position:absolute; inset:0; border-radius:50%; z-index:-1 }
 #orb::before { background:conic-gradient(#191d26,var(--accent),#fff4bd,#ff701c,#191d26,#2857b0,#ffb333,#191d26); filter:blur(.55cqw); inset:-.5cqw; animation:spin var(--period) linear infinite }
 #orb::after { background:radial-gradient(#15161c 50%,#15161cb0) }
-#orb svg { width:4.3cqw; height:4.3cqw }
-#replay { position:absolute; right:6px; bottom:6px; width:38px; height:38px; border-radius:50%; color:#545963; display:grid; place-items:center }
+#orb svg { width:6.7cqw; height:6.7cqw }
+#replay { position:absolute; right:4px; bottom:4px; width:min(38px,14vmin); aspect-ratio:1; padding:0; border-radius:50%; color:#545963; display:grid; place-items:center }
+#replay:focus-visible { outline-offset:0 }
 #replay:hover { background:#e6e9f2 }
-#status { position:absolute; clip-path:inset(50%) }
+@media (max-width:360px), (max-height:360px) {
+  #actions text { font-size:11.5px }
+  #tools text { font-size:11px }
+  #readout .caption { font-size:9px }
+}
+#status,#keys { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 @keyframes spin { to { transform:rotate(360deg) } }
 @media(prefers-reduced-motion:reduce) { #orb::before { animation:none } }
 </style>
 <div id="stage">
-  <svg id="dial" viewBox="-170 -170 340 340" text-anchor="middle" fill="#15161b" aria-hidden="true">
+  <svg id="dial" viewBox="-132 -132 264 264" text-anchor="middle" fill="#15161b" role="group" aria-label="Tools and actions" aria-hidden="true">
     <defs>
       <linearGradient id="dark" x2="1" y2="1"><stop stop-color="#292a33"/><stop offset=".7" stop-color="#111216"/><stop offset="1" stop-color="#1c1d25"/></linearGradient>
       <linearGradient id="light" x1="0" y1=".5" x2="1" y2=".5">
@@ -41,17 +47,18 @@ button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
       <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.7"/></filter>
       <clipPath id="mask"><circle r="48"/></clipPath>
     </defs>
-    <g id="ticks"></g>
-    <g id="actions"></g>
+    <g id="ticks" aria-hidden="true"></g>
     <g id="tools"></g>
+    <g id="actions"></g>
     <circle id="hub" r="51" fill="white" stroke="#f1f1f3"/>
-    <g clip-path="url(#mask)"><g id="readout"></g></g>
+    <g clip-path="url(#mask)" aria-hidden="true"><g id="readout"></g></g>
   </svg>
-  <button id="launch" aria-expanded="false" aria-controls="dial" aria-describedby="status">
-    <span id="orb"></span><span id="name">Focus</span><span id="badge">Space</span>
+  <button id="launch" aria-expanded="false" aria-controls="dial" aria-describedby="keys status">
+    <span id="orb" aria-hidden="true"></span><span id="name">Focus</span><span id="badge" aria-hidden="true">Space</span>
   </button>
 </div>
-<div id="status" role="status"></div>
+<div id="keys">Left and Right browse. Up opens actions. Down returns. Enter or Space selects. Escape closes.</div>
+<div id="status" role="status" aria-atomic="true"></div>
 <button id="replay" aria-label="Replay" title="Replay (R)">
   <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 .8 6"/></svg>
 </button>
@@ -88,11 +95,21 @@ const items = [
     [['Files','Scan','local library'],['People','Lookup','your contacts'],['Web','Out','to the internet']]]
 ]
 const icon = i => `<path d="${items[i][3]}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>`
-function setButton(i, label) {
+// Browsing and replay never write the committed choice.
+let chosenTool = -1, chosenAction = -1
+function showChoice() {
+  const i = chosenTool < 0 ? 6 : chosenTool
+  const name = items[i][0]
+  const actionName = chosenAction < 0 ? '' : items[i][4][chosenAction][0]
+  const label = actionName ? name + ' › ' + actionName : name
   byId('orb').innerHTML = `<svg viewBox="-7 -7 14 14">${icon(i)}</svg>`
   byId('name').textContent = label
+  launch.dataset.tool = chosenTool < 0 ? '' : name
+  launch.dataset.action = actionName
+  launch.setAttribute('aria-label', 'Open dial, ' + label)
+  byId('status').textContent = chosenTool < 0 ? '' : 'Selected ' + label
 }
-setButton(6,'Focus')
+showChoice()
 
 const clamp = x => Math.max(0, Math.min(1,x))
 const ease = x => 1 - (1 - clamp(x)) ** 3
@@ -118,7 +135,8 @@ function surface(path, active, glow) {
 }
 
 let open = false, tool = -1, action = -1, pointer = null, replayStart = null
-let opened = -10000, closed = -10000, changed = -10000, pulled = -10000
+let opened = -10000, closed = -10000, changed = -10000
+let pinned = false, fan = false, fanChanged = -10000, fanStart = 0, pull = 0
 let previous = '', current = '', direction = 1, bearing = 0
 let previousLayout = [], target = [], layout = []
 const now = () => performance.now()/speed
@@ -136,30 +154,38 @@ function geometry(selected) {
 }
 layout = target = previousLayout = geometry(-1)
 
-function select(i,j=-1) {
+function select(i,j=-1,keepOpen=false) {
+  const showFan = keepOpen || j >= 0
+  pinned = keepOpen
+  queueFrame()
+  if (fan !== showFan) {
+    fan = showFan
+    fanStart = pull
+    fanChanged = now()
+    dirty = true
+  }
   const entry = items[i]
   const data = j < 0 ? entry : entry[4][j]
   const heading = data?.[1] ?? 'Where to?'
   const caption = data?.[2] ?? ''
   if (i === tool && j === action && current) return
-  if (i !== tool) {
-    previousLayout = layout
-    target = geometry(i)
-  } else previousLayout = target
-  if (j >= 0 && (action < 0 || i !== tool)) pulled = now()
+  previousLayout = layout
+  if (i !== tool) target = geometry(i)
   direction = i === tool ? Math.sign(j-action) : Math.sign(delta(angle(i)-angle(tool))) || -1
   dirty=true
   changed = now()
   previous = current
   current = caption
-    ? `<text y="2" font-size="${heading.length > 4 ? 20 : 28}" font-weight="600">${heading}</text><text y="14" font-size="8">${caption}</text>`
+    ? `<text y="2" font-size="${heading.length > 4 ? 20 : 28}" font-weight="600">${heading}</text><text class="caption" y="14" font-size="8">${caption}</text>`
     : '<text y="5" font-size="15" font-weight="600">Where to?</text>'
   if (previous===current) previous=''
   tool=i
   action=j
   document.body.dataset.tool = entry?.[0] ?? ''
   document.body.dataset.action = j < 0 ? '' : data[0]
-  byId('status').textContent = [entry?.[0],j < 0 ? '' : data[0],heading,caption].filter(Boolean).join(' ')
+  if (replayStart === null) {
+    byId('status').textContent = [entry?.[0],j < 0 ? '' : data[0],heading,caption].filter(Boolean).join(' ')
+  }
 }
 function expand() {
   queueFrame()
@@ -167,26 +193,49 @@ function expand() {
   opened=now()
   stage.classList.add('open')
   launch.setAttribute('aria-expanded','true')
+  launch.setAttribute('aria-label','Focus dial')
+  dial.setAttribute('aria-hidden','false')
   current=''
   select(-1)
+  pull=fanStart=0
+  dial.style.transform=''
+  dial.setAttribute('viewBox','-132 -132 264 264')
   previousLayout=layout=target
   previous=''
 }
-function closeDial(commit=false) {
+function closeDial() {
   if (!open) return
-  if (commit && tool>=0) {
-    const label = action < 0 ? items[tool][0] : items[tool][4][action][0]
-    setButton(tool,label)
-    byId('status').textContent = label
-  } else byId('status').textContent = ''
+  queueFrame()
   open=false
   closed=now()
   stage.classList.remove('open')
   launch.setAttribute('aria-expanded','false')
+  dial.setAttribute('aria-hidden','true')
   document.body.dataset.tool = document.body.dataset.action = ''
+  showChoice()
+}
+function choose(i,j=-1,dragged=false) {
+  if (i < 0) return closeDial()
+  const finish = dragged || j >= 0 || (pinned && i === tool)
+  chosenTool=i
+  chosenAction=j
+  showChoice()
+  dirty=true
+  if (finish) return closeDial()
+  select(i,-1,true)
+  launch.setAttribute('aria-label','Focus dial, ' + items[i][0] + ' selected')
+  byId('status').textContent = items[i][0] + ' selected. ' + items[i][4].map(a=>a[0]).join(', ')
 }
 
+function marker(radius) {
+  return `<circle cy="-${radius}" r="2.6" fill="${color}" stroke="white" stroke-width="1"/>`
+}
+
+// Grow the viewBox with the fan so its ticks always fit the shortest side.
 function drawTools(time) {
+  pull = fanStart + (Number(fan)-fanStart)*progress(time,fanChanged,160)
+  const half = 132 + 34*pull
+  dial.setAttribute('viewBox',`${-half} ${-half} ${2*half} ${2*half}`)
   const morph = progress(time,changed,160)
   layout = target.map((row,i) => row.map((end,k) => {
     const start = previousLayout[i][k]
@@ -198,29 +247,32 @@ function drawTools(time) {
     const reveal = progress(time,opened+i*43,150)
     const size = Math.min(1.13, .61+width*.009)
     const rotate = active ? upright(a) : 0
-    const offset = active ? items[i][0].length*2.8 : 0
+    const label = active && width > 56
+    const offset = label ? items[i][0].length*2.8 : 0
     const [x,y] = point(a,(r+59)/2)
     for (let n=0;n<9;n++) {
       const t = a+width*(n/9-.5)
-      const edge = active && action>=0 ? 151 : r+7
+      const edge = active && fan ? 121+30*pull : r+7
       const highlight = Math.abs(delta(t-bearing)) < 3
       const length = highlight ? 10 : n%3 === 0 ? 7 : 4
       ticks.push(`<path transform="rotate(${t})" d="M0 -${edge}v-${length}" opacity="${reveal}" stroke="${highlight ? color : n%3 === 0 ? '#aaaeb4' : '#dde0e6'}" stroke-width="${highlight ? 1.5 : .75}"/>`)
     }
-    return `<g data-tool="${items[i][0]}" opacity="${reveal}" transform="scale(${.76+.24*reveal})" color="${active ? 'white' : '#17181f'}">
-      <g transform="rotate(${a})">${surface(sector(width-3,59,r,9),active,active && action<0)}</g>
+    return `<g data-tool="${items[i][0]}" role="button" aria-label="${items[i][0]}" aria-pressed="${i===chosenTool}" opacity="${reveal}" transform="scale(${.76+.24*reveal})" color="${active ? 'white' : '#17181f'}">
+      <g transform="rotate(${a})">${surface(sector(width-3,59,r,9),active,active && !fan)}
+        ${i===chosenTool ? marker(r-5) : ''}</g>
       <g transform="translate(${x} ${y}) rotate(${rotate})">
         <g transform="translate(${-offset} 0) scale(${size})">${icon(i)}</g>
-        ${active ? `<text fill="white" x="9" y="3.6" font-size="10.5">${items[i][0]}</text>` : ''}
+        ${label ? `<text fill="white" x="9" y="3.6" font-size="10.5">${items[i][0]}</text>` : ''}
       </g></g>`
   }).join('')
   byId('ticks').innerHTML = ticks.join('')
-  const pull = progress(time,pulled,160)
-  byId('actions').innerHTML = action<0 ? '' : items[tool][4].map(([label],j) => {
+  byId('actions').innerHTML = !fan ? '' : items[tool][4].map(([label],j) => {
     const a = angle(tool)+(j-1)*28
     const active = j===action
-    return `<g data-action="${label}" transform="rotate(${a}) translate(0 ${(1-pull)*34})" opacity="${pull}">
+    const selected = tool===chosenTool && j===chosenAction
+    return `<g data-action="${label}" role="button" aria-label="${items[tool][0]} ${label}" aria-pressed="${selected}" transform="rotate(${a}) translate(0 -118) scale(1 ${pull}) translate(0 118)" opacity="${pull}">
       ${surface(sector(26,118,147,6),active,active)}
+      ${selected ? marker(143) : ''}
       <text transform="translate(0 -132) rotate(${upright(a)-a})" y="3" font-size="10" font-weight="600" fill="${active ? 'white' : '#16181e'}">${label}</text></g>`
   }).join('')
   const slide = x => `translate(${104*x} 0) rotate(${29*x})`
@@ -228,50 +280,66 @@ function drawTools(time) {
     `<g transform="${slide(-direction*morph)}">${previous}</g><g transform="${slide(direction*(1-morph))}">${current}</g>`
 }
 
-// The pointer can leave the dial while dragging. Keep the outer ring latched
-// until it moves inward, including the return through the Files sector.
-function aim(event) {
-  const rect = stage.getBoundingClientRect()
-  const x = ((event.clientX-rect.left)/rect.width-.5)*340
-  const y = ((event.clientY-rect.top)/rect.height-.5)*340
-  const radius = Math.hypot(x,y)
-  bearing = Math.atan2(x,-y)/radians
+// Use the painted sectors, including intermediate positions during a switch.
+function hitTest(event,dragging=false) {
+  const p = new DOMPoint(event.clientX,event.clientY).matrixTransform(dial.getScreenCTM().inverse())
+  const radius = Math.hypot(p.x,p.y)
+  bearing = Math.atan2(p.x,-p.y)/radians
   dirty=true
-  if (radius<45) return select(-1)
-  if (tool>=0) {
-    const d = delta(bearing-angle(tool))
-    // Keep the action through the narrow gap at the rim on an inward drag.
-    const inFan = action >= 0 ? Math.abs(d) < 44 && radius >= 99
-                              : Math.abs(d) < 42 && radius >= 113
-    if (inFan) {
-      return select(tool,d < -14 ? 0 : d > 14 ? 2 : 1)
+  if (radius < 54 || (!dragging && radius > 156)) return [-1,-1]
+  const i = layout.findIndex(([a,width])=>Math.abs(delta(bearing-a))<=width/2)
+  if (i < 0) return [-1,-1]
+  if (dragging || tool >= 0) {
+    // A fast drag can cross the entire tool ring between two pointer events.
+    const parent = tool < 0 ? i : tool
+    const d = delta(bearing-angle(parent))
+    const threshold = dragging && action >= 0 ? 99 : 116
+    if (Math.abs(d) < 42 && radius >= threshold) {
+      return [parent,d < -14 ? 0 : d > 14 ? 2 : 1]
     }
-    if (Math.abs(d)<42) return select(tool)
   }
-  const hit = layout.findIndex(([a,width])=>Math.abs(delta(bearing-a))<=width/2)
-  select(hit<0 ? Math.floor((bearing+360)%360/45) : hit)
+  if (!dragging && radius > layout[i][2]+6) return [-1,-1]
+  return [i,-1]
 }
-
+function movePointer(event) {
+  if (!open || replayStart!==null || !event.isPrimary) return
+  if (pointer) {
+    if (pointer.id!==event.pointerId) return
+    if (!pointer.moved && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)<5) return
+    pointer.moved=true
+  } else if (event.pointerType==='touch') return
+  const [i,j] = hitTest(event,!!pointer)
+  if (pinned && !pointer) select(tool,i===tool ? j : -1,true)
+  else select(i,j)
+}
+function interrupt() {
+  replayStart=null
+  if (pointer) {
+    const id=pointer.id
+    pointer=null
+    if (stage.hasPointerCapture(id)) stage.releasePointerCapture(id)
+  }
+}
 stage.onpointerdown = event => {
   if (!event.isPrimary || event.button!==0 || (!open && !launch.contains(event.target))) return
-  replayStart=null
-  stage.classList.remove('keyboard')
+  // Keep the launcher focused through the synthetic mouse events after a tap.
+  event.preventDefault()
+  interrupt()
   launch.focus({preventScroll:true})
-  pointer={id:event.pointerId,initial:!open,x:event.clientX,y:event.clientY}
+  const initial=!open
+  const hit=initial ? [-1,-1] : hitTest(event)
+  pointer={id:event.pointerId,initial,hit,x:event.clientX,y:event.clientY,moved:false}
   stage.setPointerCapture(event.pointerId)
-  if (!open) expand()
-  else aim(event)
+  if (initial) expand()
 }
-stage.onpointermove = event => {
-  if (!open || replayStart!==null || !event.isPrimary) return
-  if (pointer?.initial && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)<5) return
-  stage.classList.remove('keyboard')
-  aim(event)
-}
+stage.onpointermove = movePointer
 stage.onpointerup = event => {
   if (pointer?.id!==event.pointerId) return
-  if (!pointer.initial || tool>=0) closeDial(true)
+  if (!pointer.moved) movePointer(event)
+  const {initial,hit,moved}=pointer
   pointer=null
+  if (moved) choose(tool,action,true)
+  else if (!initial) choose(...hit)
 }
 stage.onpointercancel = stage.onlostpointercapture = event => {
   if (pointer?.id===event.pointerId) {
@@ -280,39 +348,56 @@ stage.onpointercancel = stage.onlostpointercapture = event => {
   }
 }
 document.addEventListener('pointerdown',event=>{
-  if (!stage.contains(event.target)) {
-    replayStart=null
+  if (event.isPrimary && !stage.contains(event.target)) {
+    interrupt()
     closeDial()
   }
 })
+// Assistive technology can activate a named sector without pointer events.
+dial.onclick = event => {
+  if (!open || event.detail!==0) return
+  interrupt()
+  launch.focus({preventScroll:true})
+  const button=event.target.closest('[role="button"]')
+  if (button?.dataset.action) choose(tool,items[tool][4].findIndex(a=>a[0]===button.dataset.action))
+  else choose(items.findIndex(item=>item[0]===button?.dataset.tool))
+}
+function activate() {
+  interrupt()
+  if (open) choose(tool,action)
+  else expand()
+}
 launch.onclick = event => {
-  if (event.detail===0) {
-    replayStart=null
-    if (open) closeDial(true)
-    else expand()
-  }
+  if (event.detail===0) activate()
+}
+launch.onblur = () => {
+  if (replayStart===null && !pointer) closeDial()
 }
 document.onkeydown = event => {
   if (event.altKey || event.ctrlKey || event.metaKey) return
-  if (event.key.toLowerCase()==='r') return replay()
+  if (event.key.toLowerCase()==='r' && !event.repeat) return replay()
   if (event.key==='Escape') {
-    replayStart=null
+    if (open || replayStart!==null) event.preventDefault()
+    interrupt()
     return closeDial()
   }
-  if (event.target===byId('replay') && [' ','Enter'].includes(event.key)) return
-  if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].includes(event.key)) return
+  const confirm = event.key===' ' || event.key==='Enter'
+  if (event.target===byId('replay') && confirm) return
+  if (!confirm && !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return
   event.preventDefault()
-  stage.classList.add('keyboard')
-  if (event.repeat && [' ','Enter'].includes(event.key)) return
-  replayStart=null
+  if (event.repeat && confirm) return
   launch.focus({preventScroll:true})
-  if (event.key===' ' || event.key==='Enter') return open ? closeDial(true) : expand()
+  if (confirm) return activate()
+  interrupt()
   if (!open) expand()
-  if (event.key==='ArrowDown') return select(action>=0 ? tool : -1)
-  if (event.key==='ArrowUp') return select(Math.max(0,tool),1)
-  const step = event.key==='ArrowRight' ? 1 : -1
-  if (action>=0) select(tool,(action+step+3)%3)
-  else select(tool<0 ? (step===1 ? 0 : 7) : (tool+step+8)%8)
+  if (event.key==='ArrowDown') select(fan ? tool : -1)
+  else if (event.key==='ArrowUp') select(Math.max(0,tool),1)
+  else {
+    const step = event.key==='ArrowRight' ? 1 : -1
+    if (fan) select(tool,action<0 ? (step===1 ? 0 : 2) : (action+step+3)%3)
+    else select(tool<0 ? (step===1 ? 0 : 7) : (tool+step+8)%8)
+  }
+  bearing=tool<0 ? 0 : angle(tool)+(action<0 ? 0 : action-1)*28
 }
 
 // Time in the source, tool index and optional action index.
@@ -326,7 +411,7 @@ function replay() {
   queueFrame()
   closeDial()
   closed=-10000
-  setButton(6,'Focus')
+  interrupt()
   cue=0
   replayStart=now()
   dirty=true
@@ -345,7 +430,7 @@ function frame() {
   while (cue<cues.length && elapsed>=cues[cue][0]) {
     const [,i,j]=cues[cue++]
     if (i==='open') expand()
-    else if (i==='close') closeDial(true)
+    else if (i==='close') closeDial()
     else {
       select(i,j)
       bearing=i<0 ? 0 : angle(i)+((j??1)-1)*28
@@ -361,23 +446,25 @@ function frame() {
   const pulse = (time-closed)/420
   launch.style.outline = !open && !reduce.matches && pulse<1 && !launch.matches(':focus-visible')
     ? `1px solid rgba(55,125,140,${.32*(1-pulse)})` : ''
-  launch.style.outlineOffset = !open && !reduce.matches && pulse<1 && !launch.matches(':focus-visible') ? 28*pulse+'px' : ''
+  launch.style.outlineOffset = !open && !reduce.matches && pulse<1 && !launch.matches(':focus-visible') ? Math.min(28,stage.clientWidth*.08)*pulse+'px' : ''
   dial.style.opacity=fade
   dial.style.transform=open ? '' : `scale(${.75+.25*fade})`
   if (fade>0) {
-    const [x,y] = point(angle(tool),tool<0 || reduce.matches ? 0 : 5)
-    dial.setAttribute('viewBox',`${-170-x} ${-170-y} 340 340`)
-    if (dirty || time-opened<470 || time-changed<200) {
+    if (dirty) {
       drawTools(time)
-      dirty=false
+      dirty=!reduce.matches && (time-opened<460 || time-changed<160 || time-fanChanged<160)
     }
     if (!open && tool>=0) {
       byId('tools').children[tool].style.filter=`grayscale(${1-fade}) brightness(${1+8*(1-fade)})`
     }
     if (!reduce.matches) byId('light').setAttribute('gradientTransform',`rotate(${performance.now()*.12/Math.max(.6,speed)} .5 .5)`)
   }
-  if (open || replayStart!==null || pulse<1) queueFrame()
+  if ((open && !reduce.matches) || replayStart!==null || (!reduce.matches && pulse<1)) queueFrame()
 }
+reduce.addEventListener('change',()=>{
+  dirty=true
+  queueFrame()
+})
 if (params.get('replay')==='1') replay()
 else frame()
 </script>

@@ -9,13 +9,18 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
-
+.count { font-size: 9px; font-variant-numeric: tabular-nums; align-self: center }
+.count:empty { display: none }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
 <button type="button" aria-label="Boing">
-  <span class="face">Boing</span>
+  <span class="face">Boing<sup class="count" role="status"></sup></span>
 </button>
 <script>
 const duration = 1000
@@ -27,6 +32,14 @@ function resize() {
 }
 resize()
 addEventListener('resize', resize)
+
+let count = 0
+const tally = document.querySelector('.count')
+function increment() {
+  count++
+  tally.textContent = count > 99 ? '99+' : count
+  tally.setAttribute('aria-label', String(count))
+}
 const clamp = x => Math.max(0, Math.min(1, x))
 const mix = (a, b, x) => a + (b - a) * x
 const ease = x => x * x * (3 - 2 * x)
@@ -43,38 +56,55 @@ function track(t, points) {
   return points.at(-1)[1]
 }
 
-
 function draw(t) {
   const stretch = track(t, [[0, 0], [200, 1], [430, -0.52], [640, 0.2], [820, -0.07], [1000, 0]])
   face.style.transform = 'scale(' + (1 + stretch * 0.15) + ',' + (1 - stretch * 0.24) + ')'
   face.style.background = tint(pulse(t, 0, 180, 760, 910))
 }
 
+const end = 1000
+const speed = end / duration
 let frame
-let started
-function reset() {
+function stop() {
   cancelAnimationFrame(frame)
   draw(0)
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1000
+function animate(start = 0, hold = false) {
+  stop()
+  if (reduced.matches) return
+  const began = performance.now()
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 200 : fraction * 1000)
+    const t = start + (performance.now() - began) * speed
+    if (t >= end) return stop()
+    if (hold && t >= 200) return draw(200)
+    draw(t)
     frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
-
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+reduced.addEventListener('change', stop)
+stop()
+let pressedAt
+function squash() {
+  pressedAt = performance.now()
+  animate(0, true)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+function cancelPress() {
+  if (pressedAt !== undefined) stop()
+  pressedAt = undefined
 }
-reset()
+button.onpointerdown = event => {
+  if (event.isPrimary && event.button === 0) squash()
+}
+button.onkeydown = event => {
+  if (event.key === ' ' && !event.repeat) squash()
+}
+button.onpointerleave = button.onpointercancel = button.onblur = cancelPress
+button.onclick = () => {
+  increment()
+  const elapsed = pressedAt === undefined ? 0 : (performance.now() - pressedAt) * speed
+  pressedAt = undefined
+  animate(Math.min(200, elapsed))
+}
 </script>
 </html>

@@ -9,26 +9,35 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 .mask { overflow: hidden }
 .glint { width: 14px; height: 55px; background: var(--accent); box-shadow: 6px 0 var(--ink), 9px 0 var(--accent) }
 .star { position: absolute; color: var(--accent); font-size: 16px }
+button:active .face { scale: .96 }
+button[aria-pressed="true"] .plan { color: var(--accent) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
-<button type="button" aria-label="Go Pro">
-  <span class="face"><span class="layer mask"><span class="glint"></span></span><span class="layer ">Go Pro</span><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span></span>
+<button aria-pressed="false" type="button" aria-label="Go Pro">
+  <span class="face"><span class="layer mask"><span class="glint"></span></span><span class="layer plan">Go Pro</span><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span></span>
 </button>
 <script>
 const duration = 1600
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
+
+function isSelected() {
+  return button.getAttribute('aria-pressed') === 'true'
+}
 const clamp = x => Math.max(0, Math.min(1, x))
 const mix = (a, b, x) => a + (b - a) * x
 const ease = x => x * x * (3 - 2 * x)
@@ -49,34 +58,38 @@ function draw(t) {
   })
 }
 
+const end = 1600
+const speed = end / duration
 let frame
-let started
-function reset() {
+function stop() {
   cancelAnimationFrame(frame)
   draw(0)
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1600
+function animate(start = 0) {
+  stop()
+  if (reduced.matches) return
+  const began = performance.now()
   function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 395 : fraction * 1600)
+    const t = start + (performance.now() - began) * speed
+    if (t >= end) return stop()
+    draw(t)
     frame = requestAnimationFrame(update)
   }
   update()
 }
-reduced.addEventListener('change', reset)
-
+reduced.addEventListener('change', stop)
+stop()
 button.onpointerenter = event => {
-  if (event.pointerType === 'mouse') play()
+  if (event.pointerType !== 'touch') animate()
 }
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+button.onfocus = () => {
+  if (button.matches(':focus-visible')) animate()
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+button.onclick = () => {
+  const selected = !isSelected()
+  button.setAttribute('aria-pressed', selected)
+  button.querySelector('.plan').textContent = selected ? 'Pro ✓' : 'Go Pro'
+  animate()
 }
-reset()
 </script>
 </html>

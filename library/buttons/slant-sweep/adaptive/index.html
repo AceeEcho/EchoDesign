@@ -9,12 +9,32 @@ body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: 
 button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
 button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; background: var(--paper); border: 1.6px solid var(--ink); color: var(--ink); }
+.face { width: 100%; height: 35px; background: var(--paper); position: relative; flex: none; border: 1.6px solid var(--ink); color: var(--ink); }
 .layer { position: absolute; inset: 0 }
 span, svg { flex: none; pointer-events: none }
 .wash { inset: -2px; background: var(--accent); color: var(--paper) }
+button:active .face { scale: .96 }
+button[aria-pressed="true"] .face::after {
+  content: "✓"; position: absolute; right: 7px; font-size: 10px; z-index: 1;
+}
+.face { transition: border-color calc(330 * var(--ms)) }
+.preview .face { border-color: var(--accent); transition-duration: calc(300 * var(--ms)) }
+.wash {
+  clip-path: polygon(0 0, 0 0, -25% 100%, -25% 100%);
+  transition: clip-path calc(390 * var(--ms)) ease-in-out;
+}
+.preview .wash { clip-path: polygon(0 0, 125% 0, 100% 100%, -25% 100%) }
+.clearing .wash {
+  clip-path: polygon(125% 0, 125% 0, 100% 100%, 100% 100%);
+  transition-duration: calc(330 * var(--ms));
+}
+button[aria-pressed="true"] .face::after { color: var(--paper) }
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important }
+  button:active .face { scale: 1 }
+}
 </style>
-<button type="button" aria-label="Hover">
+<button aria-pressed="false" type="button" aria-label="Hover">
   <span class="face">Hover<span class="layer wash">Hover</span></span>
 </button>
 <script>
@@ -28,57 +48,45 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   ? Math.max(100, Math.min(20000, Number(value)))
   : 1850
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
-const tint = x => 'color-mix(in srgb, var(--accent) ' + x * 100 + '%, var(--ink))'
+button.style.setProperty('--ms', duration / 1850 + 'ms')
+
 const wash = document.querySelector('.wash')
-
-function draw(t) {
-  const a = ramp(t, 0, 390) * 125 - 25
-  const b = ramp(t, 1520, 1850) * 125
-  wash.style.clipPath = 'polygon(' + b + '% 0,' + (a + 25) + '% 0,' + a + '% 100%,' + (b - 25) + '% 100%)'
-  face.style.borderColor = tint(pulse(t, 0, 300, 1520, 1850))
+function setEffect(visible) {
+  if (visible === button.classList.contains('preview')) return
+  button.classList.toggle('preview', visible)
+  button.classList.toggle('clearing', !visible && !reduced.matches)
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
+wash.ontransitionend = () => {
+  if (!button.classList.contains('clearing')) return
+  wash.style.transition = 'none'
+  button.classList.remove('clearing')
+  wash.getBoundingClientRect()
+  wash.style.transition = ''
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 1850
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 245 : fraction * 1850)
-    frame = requestAnimationFrame(update)
-  }
-  update()
+function isSelected() {
+  return button.getAttribute('aria-pressed') === 'true'
 }
-reduced.addEventListener('change', reset)
-
+function preview(visible) {
+  if (!isSelected()) setEffect(visible)
+}
 button.onpointerenter = event => {
-  if (event.pointerType === 'mouse') play()
+  if (event.pointerType !== 'touch') preview(true)
 }
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
+button.onpointerleave = button.onpointercancel = () => preview(button.matches(':focus-visible'))
+button.onfocus = () => {
+  if (button.matches(':focus-visible')) preview(true)
 }
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
+button.onblur = () => preview(false)
+button.onclick = () => {
+  const selected = !isSelected()
+  button.setAttribute('aria-pressed', selected)
+  setEffect(selected)
 }
-reset()
 </script>
 </html>

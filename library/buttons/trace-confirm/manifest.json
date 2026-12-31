@@ -6,7 +6,7 @@
   "order": 30,
   "kind": "study",
   "status": "refine",
-  "description": "Hold to trace a perimeter and reveal a check inside the pill.",
+  "description": "Hold to trace the outline and keep the check until reset.",
   "tags": [
     "button",
     "hold",
@@ -33,5 +33,5 @@
   ],
   "duration": 2350,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 700, 1660, 2100 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome in both modes tested early release, touch cancellation, completed hold and reset. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison."
 }

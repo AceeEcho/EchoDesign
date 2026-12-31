@@ -6,7 +6,7 @@
   "order": 44,
   "kind": "study",
   "status": "refine",
-  "description": "Open a search field and type a short query beside the magnifier.",
+  "description": "Expand the magnifier into an editable search field.",
   "tags": [
     "button",
     "tap",
@@ -31,5 +31,5 @@
   ],
   "duration": 2400,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 780, 1420, 2150 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome in both modes tested text entry, editing, folding and reopening. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison."
 }

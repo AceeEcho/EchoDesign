@@ -6,7 +6,7 @@
   "order": 35,
   "kind": "study",
   "status": "refine",
-  "description": "Roll in a shopping cart and drop an item into it.",
+  "description": "Drop an item into the cart and toggle its local membership.",
   "tags": [
     "button",
     "tap",
@@ -31,5 +31,5 @@
   ],
   "duration": 2900,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 875, 1300, 1870 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome in both modes tested adding, interruption and removal. Checked keyboard, emulated touch, reduced motion, narrow layout and adaptive bounds. Source timing and shapes remain estimates. No new footage comparison."
 }
