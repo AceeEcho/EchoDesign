@@ -15,7 +15,7 @@ test('registered previews and documentation load locally with sandbox restrictio
  await once(server,'listening')
  t.after(()=>server.close())
  const get=path=>fetch('http://127.0.0.1:'+server.address().port+'/'+path)
- for(const path of ['','gallery/app.js','gallery/style.css','registry/index.json'])assert.equal((await get(path)).status,200)
+ for(const path of ['','gallery/app.js','gallery/previews.js','gallery/style.css','registry/index.json'])assert.equal((await get(path)).status,200)
  for(const path of ['.git/config','package.json','scripts/gallery.mjs','gallery/../.env'])assert.equal((await get(path)).status,404)
  for(const x of collect().filter(x=>x.status!=='pending')){
   for(const mode of ['adaptive','faithful']){
@@ -63,6 +63,7 @@ test('Pages bundle works under a project path and contains all gallery files',()
  const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
  assert.equal(scripts.length,1)
  const code=scripts[0][1]
+ assert.doesNotMatch(code,/^import\s/m)
  execFileSync(process.execPath,['--input-type=module','--check'],{input:code})
  const data=JSON.parse(code.match(/^const bundled=(.+);$/m)[1])
  const entries=collect()

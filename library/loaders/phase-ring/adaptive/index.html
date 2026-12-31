@@ -14,7 +14,7 @@ body{background:radial-gradient(circle,#382618 0%,#18130f 60%)}button{background
 </style>
 <button aria-label="Pause or resume"><svg viewBox="-100 -100 200 200"></svg></button>
 <script>
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const params=new URLSearchParams(location.search)
 const color=/^[a-f\d]{6}$/i.test(params.get('color'))?'#'+params.get('color'):'#ffbe69'
 const duration=Math.max(100,Math.min(20000,Number(params.get('duration'))||2400))
@@ -28,8 +28,22 @@ const ticks=Array.from({length:64},(_,n)=>{
  const p=document.createElementNS(svg.namespaceURI,'path')
  p.setAttribute('transform','rotate('+n*360/64+')');svg.append(p);return p
 })
-let paused=reduce,t=0,last=0
+let paused=reduce.matches,t=0,last=0,next
+const control=document.querySelector('button')
+
+let inView = true
+function visible() { return inView && !document.hidden }
+document.addEventListener('visibilitychange', refresh)
+window.addEventListener('message', event => {
+  if (event.source !== parent || typeof event.data?.echoVisible !== 'boolean') return
+  if (inView === event.data.echoVisible) return
+  inView = event.data.echoVisible
+  refresh()
+})
+
 function frame(ms){
+ if(!paused)next=requestAnimationFrame(frame)
+ if(last && ms-last<16)return
  t+=last?(ms-last)/duration:0;last=ms
  ticks.forEach((p,n)=>{
  const a=(n/64-t)*2*Math.PI,v=(1+Math.cos(a))*.5
@@ -37,10 +51,15 @@ function frame(ms){
  p.setAttribute('d','M0 -'+inside+'v-'+(9+24*v**3))
  p.style.opacity=.22+.78*v
  })
- if(!paused)next=requestAnimationFrame(frame)
 }
-let next
-frame(0)
-document.querySelector('button').onclick=()=>{paused=!paused;last=0;if(!paused)frame(0);else cancelAnimationFrame(next)}
+function refresh(){
+ cancelAnimationFrame(next)
+ last=0
+ control.setAttribute('aria-label',paused?'Resume':'Pause')
+ if(visible())frame(0)
+}
+control.onclick=()=>{paused=!paused;refresh()}
+reduce.onchange=()=>{if(reduce.matches)paused=true;refresh()}
+refresh()
 </script>
 </html>

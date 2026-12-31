@@ -659,7 +659,18 @@ const title = heading.textContent
 const back = document.querySelector('#back')
 const status = document.querySelector('#status')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-let frame
+let frame, timer
+const active = new Set()
+
+let inView = true
+function visible() { return inView && !document.hidden }
+document.addEventListener('visibilitychange', refresh)
+window.addEventListener('message', event => {
+  if (event.source !== parent || typeof event.data?.echoVisible !== 'boolean') return
+  if (inView === event.data.echoVisible) return
+  inView = event.data.echoVisible
+  refresh()
+})
 
 function describe({draw,value}) {
   switch(draw) {
@@ -726,19 +737,45 @@ function phase(cell,now) {
 }
 
 function schedule() {
-  if (!frame) frame = requestAnimationFrame(tick)
+  clearTimeout(timer)
+  if (!visible() || frame || !active.size) return
+  // Reduced motion timers need only their next whole-second change.
+  if (reduced.matches) {
+    const now = performance.now()
+    let delay = 1000
+    for (const cell of active) {
+      const elapsed = now-cell.started
+      const fraction = (cell.base*1000*cell.timer+elapsed)%1000
+      delay = Math.min(delay,1000-(fraction+1000)%1000)
+    }
+    timer = setTimeout(()=>tick(performance.now()),Math.ceil(delay))
+  } else frame = requestAnimationFrame(tick)
 }
 function tick(now) {
   frame = null
-  for (const cell of cells) {
-    if (cell.running) advanceTimer(cell,now)
+  for (const cell of active) {
+    if (cell.running) {
+      if (reduced.matches || now-cell.lastPaint>=16) advanceTimer(cell,now)
+    }
     else if (cell.animation) {
       const end = cell.value===cell.animation.to ? 1 : 0
       if (reduced.matches || phase(cell,now)===end) cell.animation = null
       paint(cell,now)
     }
-    if (cell.running || cell.animation) schedule()
+    if (!cell.running && !cell.animation) active.delete(cell)
   }
+  schedule()
+}
+function refresh() {
+  cancelAnimationFrame(frame)
+  clearTimeout(timer)
+  frame = null
+  active.clear()
+  if (!visible()) return
+  for (const cell of cells) {
+    if (!cell.element.hidden && (cell.running || cell.animation)) active.add(cell)
+  }
+  tick(performance.now())
 }
 
 // Commit the target immediately. A reversal retraces the current pose.
@@ -768,7 +805,10 @@ function change(cell,next) {
   }
   sync(cell,true)
   paint(cell,now)
-  if (cell.animation) schedule()
+  if (cell.animation) {
+    active.add(cell)
+    schedule()
+  }
 }
 
 function advanceTimer(cell,now) {
@@ -778,7 +818,10 @@ function advanceTimer(cell,now) {
   if (cell.timer<0 && !cell.value) cell.running = false
   const changed = previous!==describe(cell)
   if (changed) sync(cell,!cell.running)
-  if (changed || !reduced.matches) paint(cell,now)
+  if (changed || !reduced.matches) {
+    paint(cell,now)
+    cell.lastPaint = now
+  }
 }
 function timerAction(cell,reset=false) {
   const now = performance.now()
@@ -787,11 +830,13 @@ function timerAction(cell,reset=false) {
   if (reset || (cell.timer<0 && !cell.value)) cell.value = cell.initial
   cell.running = !reset && !wasRunning
   cell.base = cell.value
-  cell.started = now
+  cell.started = cell.lastPaint = now
   sync(cell)
   status.textContent = cell.name+', '+(reset ? 'reset' : cell.running ? 'running' : 'paused')+', '+describe(cell)
   paint(cell,now)
-  if (cell.running) schedule()
+  if (cell.running) active.add(cell)
+  else active.delete(cell)
+  schedule()
 }
 
 function alternate(cell) {
@@ -939,18 +984,23 @@ function expandControls(cell) {
   return cell.editor || controls.firstElementChild
 }
 
-function resize() {
+function resize(force=false) {
   const now = performance.now()
-  for (const cell of cells) {
-    if (cell.element.hidden) continue
-    const bounds = cell.canvas.getBoundingClientRect()
+  const ratio = Math.min(3,devicePixelRatio || 1)
+  const sizes = cells.filter(cell=>!cell.element.hidden).map(cell=>[cell,cell.canvas.getBoundingClientRect()])
+  for (const [cell,bounds] of sizes) {
+    const width = Math.max(1,Math.round(bounds.width*ratio))
+    const height = Math.max(1,Math.round(bounds.height*ratio))
+    const changed = cell.canvas.width!==width || cell.canvas.height!==height
+    if (!force && !changed) continue
     if (cell.draw===stepper) {
       const keyWidth = Math.min(bounds.width,bounds.height*100/64)*.26
       cell.element.style.setProperty('--key',keyWidth+'px')
     }
-    const ratio = Math.min(3,devicePixelRatio || 1)
-    cell.canvas.width = Math.max(1,Math.round(bounds.width*ratio))
-    cell.canvas.height = Math.max(1,Math.round(bounds.height*ratio))
+    if (changed) {
+      cell.canvas.width = width
+      cell.canvas.height = height
+    }
     paint(cell,now)
   }
 }
@@ -968,6 +1018,7 @@ function select(index) {
   cells.forEach(cell => { cell.element.hidden = !!current && current!==cell })
   const focus = current ? expandControls(current) : previous?.open
   resize()
+  refresh()
   focus?.focus({preventScroll:true})
 }
 back.onclick = () => select(-1)
@@ -979,10 +1030,11 @@ document.addEventListener('keydown',event => {
 })
 reduced.onchange = () => {
   if (reduced.matches) for (const cell of cells) cell.animation = null
-  resize()
+  resize(true)
+  refresh()
 }
 select(selected)
-new ResizeObserver(resize).observe(grid)
+new ResizeObserver(()=>resize()).observe(grid)
 
 </script>
 </html>

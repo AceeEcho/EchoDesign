@@ -19,6 +19,7 @@ button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
 #orb { position:relative; width:13.5cqw; height:13.5cqw; display:grid; place-items:center; isolation:isolate }
 #orb::before,#orb::after { content:""; position:absolute; inset:0; border-radius:50%; z-index:-1 }
 #orb::before { background:conic-gradient(#191d26,var(--accent),#fff4bd,#ff701c,#191d26,#2857b0,#ffb333,#191d26); filter:blur(.55cqw); inset:-.5cqw; animation:spin var(--period) linear infinite }
+.suspended #orb::before, .open #orb::before { animation-play-state:paused }
 #orb::after { background:radial-gradient(#15161c 50%,#15161cb0) }
 #orb svg { width:6.7cqw; height:6.7cqw }
 #replay { position:absolute; right:4px; bottom:4px; width:min(38px,14vmin); aspect-ratio:1; padding:0; border-radius:50%; color:#545963; display:grid; place-items:center }
@@ -231,6 +232,16 @@ function marker(radius) {
   return `<circle cy="-${radius}" r="2.6" fill="${color}" stroke="white" stroke-width="1"/>`
 }
 
+// Keep the scale marks mounted through selection and fan transitions.
+const marks = Array.from({length:items.length*9}, () => {
+  const path = document.createElementNS(dial.namespaceURI,'path')
+  byId('ticks').append(path)
+  return path
+})
+function setMark(path,name,value) {
+  if (path.getAttribute(name)!==String(value)) path.setAttribute(name,value)
+}
+
 // Grow the viewBox with the fan so its ticks always fit the shortest side.
 function drawTools(time) {
   pull = fanStart + (Number(fan)-fanStart)*progress(time,fanChanged,160)
@@ -241,7 +252,6 @@ function drawTools(time) {
     const start = previousLayout[i][k]
     return start+(end-start)*morph
   }))
-  const ticks = []
   byId('tools').innerHTML = layout.map(([a,width,r],i) => {
     const active = i===tool
     const reveal = progress(time,opened+i*43,150)
@@ -255,7 +265,12 @@ function drawTools(time) {
       const edge = active && fan ? 121+30*pull : r+7
       const highlight = Math.abs(delta(t-bearing)) < 3
       const length = highlight ? 10 : n%3 === 0 ? 7 : 4
-      ticks.push(`<path transform="rotate(${t})" d="M0 -${edge}v-${length}" opacity="${reveal}" stroke="${highlight ? color : n%3 === 0 ? '#aaaeb4' : '#dde0e6'}" stroke-width="${highlight ? 1.5 : .75}"/>`)
+      const mark = marks[i*9+n]
+      setMark(mark,'transform','rotate('+t+')')
+      setMark(mark,'d','M0 -'+edge+'v-'+length)
+      setMark(mark,'opacity',reveal)
+      setMark(mark,'stroke',highlight ? color : n%3===0 ? '#aaaeb4' : '#dde0e6')
+      setMark(mark,'stroke-width',highlight ? 1.5 : .75)
     }
     return `<g data-tool="${items[i][0]}" role="button" aria-label="${items[i][0]}" aria-pressed="${i===chosenTool}" opacity="${reveal}" transform="scale(${.76+.24*reveal})" color="${active ? 'white' : '#17181f'}">
       <g transform="rotate(${a})">${surface(sector(width-3,59,r,9),active,active && !fan)}
@@ -265,7 +280,6 @@ function drawTools(time) {
         ${label ? `<text fill="white" x="9" y="3.6" font-size="10.5">${items[i][0]}</text>` : ''}
       </g></g>`
   }).join('')
-  byId('ticks').innerHTML = ticks.join('')
   byId('actions').innerHTML = !fan ? '' : items[tool][4].map(([label],j) => {
     const a = angle(tool)+(j-1)*28
     const active = j===action
@@ -417,14 +431,29 @@ function replay() {
   dirty=true
 }
 byId('replay').onclick=replay
-let scheduled=false
+let scheduled
+
+let inView = true
+function visible() { return inView && !document.hidden }
+document.addEventListener('visibilitychange', refresh)
+window.addEventListener('message', event => {
+  if (event.source !== parent || typeof event.data?.echoVisible !== 'boolean') return
+  if (inView === event.data.echoVisible) return
+  inView = event.data.echoVisible
+  refresh()
+})
+
+function refresh() {
+  stage.classList.toggle('suspended',!visible())
+  cancelAnimationFrame(scheduled)
+  scheduled=null
+  queueFrame()
+}
 function queueFrame() {
-  if (scheduled) return
-  scheduled=true
-  requestAnimationFrame(frame)
+  if (!scheduled && visible()) scheduled=requestAnimationFrame(frame)
 }
 function frame() {
-  scheduled=false
+  scheduled=null
   const time=now()
   const elapsed=replayStart===null ? -1 : time-replayStart
   while (cue<cues.length && elapsed>=cues[cue][0]) {
@@ -457,9 +486,12 @@ function frame() {
     if (!open && tool>=0) {
       byId('tools').children[tool].style.filter=`grayscale(${1-fade}) brightness(${1+8*(1-fade)})`
     }
-    if (!reduce.matches) byId('light').setAttribute('gradientTransform',`rotate(${performance.now()*.12/Math.max(.6,speed)} .5 .5)`)
+    if (!reduce.matches && tool>=0 && (!fan || action>=0)) byId('light').setAttribute('gradientTransform',`rotate(${performance.now()*.12/Math.max(.6,speed)} .5 .5)`)
   }
-  if ((open && !reduce.matches) || replayStart!==null || (!reduce.matches && pulse<1)) queueFrame()
+  // Only a highlighted surface uses the moving gradient.
+  const glow=tool>=0 && (!fan || action>=0)
+  const moving=open ? dirty || glow : pulse<1
+  if (replayStart!==null || (!reduce.matches && moving)) queueFrame()
 }
 reduce.addEventListener('change',()=>{
   dirty=true
