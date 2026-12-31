@@ -1,0 +1,19 @@
+{
+  "duration": 700,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "3.2 → 4.8 → 3.2. A fractional star edge follows the decimal.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 27,
+      "name": "Rating",
+      "windows": "1–1.7, 3.9–4.7",
+      "observation": "3.2 → 4.8 → 3.2. A fractional star edge follows the decimal."
+    }
+  ]
+}

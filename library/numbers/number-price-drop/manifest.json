@@ -1,0 +1,34 @@
+{
+  "id": "number-price-drop",
+  "title": "Price Drop",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 64,
+  "kind": "study",
+  "status": "refine",
+  "description": "Apply or remove a discount as the original price changes size and position.",
+  "tags": [
+    "numbers",
+    "toggle",
+    "currency",
+    "discount"
+  ],
+  "techniques": [
+    "Price Drop"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 2.2–2.6, 5.0–5.35 s (first cycle)"
+    }
+  ],
+  "duration": 400,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 19 → 29. Tested hold, repeat and reversal, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

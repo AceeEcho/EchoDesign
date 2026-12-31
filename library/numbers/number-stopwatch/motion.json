@@ -1,0 +1,19 @@
+{
+  "duration": 200,
+  "easing": "Linear elapsed time. The control outline changes over the configured duration.",
+  "interaction": "The duration affects the button transition only. The timer starts on input and measures real seconds.",
+  "phases": [
+    "0:00 → 0:45 → 0:00. Hand covers three quarters of a turn and reverses.",
+    "Advance only while running. Hold on pause and stop on reset."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 18,
+      "name": "Stopwatch",
+      "windows": "1.5–2.85, 4.5–5.75",
+      "observation": "0:00 → 0:45 → 0:00. Hand covers three quarters of a turn and reverses."
+    }
+  ]
+}

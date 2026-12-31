@@ -1296,61 +1296,1245 @@
   },
   {
     "id": "instagram-dhcsmf-xdhd",
-    "title": "36 ways to change a number",
+    "title": "Count Up",
     "category": "Numbers",
     "added": "2026-12-30",
+    "order": 46,
     "kind": "study",
     "status": "refine",
-    "description": "Change 36 independent readouts with steppers, sliders, toggles and timers. Select a technique name for larger controls.",
+    "description": "Change the count and watch the orange underline follow the digits.",
     "tags": [
       "numbers",
-      "counter",
-      "digits",
-      "typography",
-      "data visualization",
-      "interactive controls",
       "stepper",
-      "timer",
-      "rolling digits",
-      "split flap",
-      "number transitions"
+      "counter",
+      "underline"
     ],
     "techniques": [
-      "Count Up",
-      "Odometer",
-      "Flip Card",
-      "Slot Machine",
-      "Digit Roll",
-      "Scramble",
-      "Motion Blur",
-      "Push Up",
-      "Pop",
-      "Retype",
-      "Stagger",
-      "Dot Matrix",
-      "7-Segment",
-      "Countdown",
-      "Progress",
-      "Ring",
-      "Gauge",
-      "Stopwatch",
-      "Price Drop",
-      "Delta Badge",
-      "Bar Labels",
-      "Sparkline",
-      "Big Count",
-      "Stepper",
-      "Like +1",
-      "Badge",
-      "Rating",
-      "Dice",
-      "Abacus",
-      "Tally",
-      "Scoreboard",
-      "Calendar",
-      "Elevator",
-      "Dial",
-      "Ruler",
+      "Count Up"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.9–2.1, 3.9–5.1 s (first cycle)"
+      }
+    ],
+    "duration": 1200,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 36 → 37. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/instagram-dhcsmf-xdhd"
+  },
+  {
+    "id": "number-odometer",
+    "title": "Odometer",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 47,
+    "kind": "study",
+    "status": "refine",
+    "description": "Roll four wheels through a carry in the red units window.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "mechanical",
+      "carry"
+    ],
+    "techniques": [
+      "Odometer"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.3–1.5, 3.3–4.5 s (first cycle)"
+      }
+    ],
+    "duration": 1200,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 136 → 137. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-odometer"
+  },
+  {
+    "id": "number-flip-card",
+    "title": "Flip Card",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 48,
+    "kind": "study",
+    "status": "refine",
+    "description": "Fold the two tiles across their center seams, left tile first.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "split",
+      "flap"
+    ],
+    "techniques": [
+      "Flip Card"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 2.2–2.6, 5.2–5.6 s (first cycle)"
+      }
+    ],
+    "duration": 400,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 9 → 10. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-flip-card"
+  },
+  {
+    "id": "number-slot-machine",
+    "title": "Slot Machine",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 49,
+    "kind": "study",
+    "status": "refine",
+    "description": "Spin three reels to a chosen value. The reels stop in sequence and highlight 777.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "reels",
+      "jackpot"
+    ],
+    "techniques": [
+      "Slot Machine"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.9–2.2, 3.9–5.2 s (first cycle)"
+      }
+    ],
+    "duration": 1300,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 128 → 129. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-slot-machine"
+  },
+  {
+    "id": "number-digit-roll",
+    "title": "Digit Roll",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 50,
+    "kind": "study",
+    "status": "refine",
+    "description": "Roll the price one column at a time around a fixed currency sign.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "currency",
+      "rolling"
+    ],
+    "techniques": [
+      "Digit Roll"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.3–1.1, 3.3–4.1 s (first cycle)"
+      }
+    ],
+    "duration": 800,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 2480 → 2481. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-digit-roll"
+  },
+  {
+    "id": "number-scramble",
+    "title": "Scramble",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 51,
+    "kind": "study",
+    "status": "refine",
+    "description": "Resolve a four-digit code from left to right through a flurry of orange digits.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "code",
+      "random"
+    ],
+    "techniques": [
+      "Scramble"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 2.1–3.2, 5.1–6.0 and 0–0.2 s (first cycle)"
+      }
+    ],
+    "duration": 1100,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 2026 → 2027. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-scramble"
+  },
+  {
+    "id": "number-motion-blur",
+    "title": "Motion Blur",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 52,
+    "kind": "study",
+    "status": "refine",
+    "description": "Swap two numbers through a short vertical blur.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "vertical",
+      "streaks"
+    ],
+    "techniques": [
+      "Motion Blur"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 2.4–2.8, 5.4–5.8 s (first cycle)"
+      }
+    ],
+    "duration": 400,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 42 → 43. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-motion-blur"
+  },
+  {
+    "id": "number-push-up",
+    "title": "Push Up",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 53,
+    "kind": "study",
+    "status": "refine",
+    "description": "Slide a digit through a clipped window with a direction arrow.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "vertical",
+      "clipping"
+    ],
+    "techniques": [
+      "Push Up"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1.1–1.4, 4.1–4.4 s (first cycle)"
+      }
+    ],
+    "duration": 300,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 7 → 8. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-push-up"
+  },
+  {
+    "id": "number-pop",
+    "title": "Pop",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 54,
+    "kind": "study",
+    "status": "refine",
+    "description": "Shrink the outgoing number and spring the next one through a fading circle.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "spring",
+      "burst"
+    ],
+    "techniques": [
+      "Pop"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.34–0.8, 3.34–3.8 s (first cycle)"
+      }
+    ],
+    "duration": 460,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 24 → 25. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-pop"
+  },
+  {
+    "id": "number-retype",
+    "title": "Retype",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 55,
+    "kind": "study",
+    "status": "refine",
+    "description": "Erase four digits and type the new value behind a moving caret.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "typing",
+      "caret"
+    ],
+    "techniques": [
+      "Retype"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 2.2–3.1, 5.2–6.0 s (first cycle)"
+      }
+    ],
+    "duration": 900,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 2048 → 2049. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-retype"
+  },
+  {
+    "id": "number-stagger",
+    "title": "Stagger",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 56,
+    "kind": "study",
+    "status": "refine",
+    "description": "Tip and fade three digits in sequence from the left.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "typography",
+      "rotation"
+    ],
+    "techniques": [
+      "Stagger"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1.4–1.85, 4.4–4.85 s (first cycle)"
+      }
+    ],
+    "duration": 450,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 256 → 257. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-stagger"
+  },
+  {
+    "id": "number-dot-matrix",
+    "title": "Dot Matrix",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 57,
+    "kind": "study",
+    "status": "refine",
+    "description": "Switch a pair of five-by-seven dot displays one row at a time.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "LED",
+      "pixels"
+    ],
+    "techniques": [
+      "Dot Matrix"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.2–0.7, 3.2–3.7 s (first cycle)"
+      }
+    ],
+    "duration": 500,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 36 → 37. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-dot-matrix"
+  },
+  {
+    "id": "number-7-segment",
+    "title": "7-Segment",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 58,
+    "kind": "study",
+    "status": "refine",
+    "description": "Light the segments of a two-digit display at each integer.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "LED",
+      "display"
+    ],
+    "techniques": [
+      "7-Segment"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.4–1.5, 3.5–4.6 s (first cycle)"
+      }
+    ],
+    "duration": 1100,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 28 → 29. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-7-segment"
+  },
+  {
+    "id": "number-countdown",
+    "title": "Countdown",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 59,
+    "kind": "study",
+    "status": "refine",
+    "description": "Start, pause or reset a ten-second countdown with a draining ring.",
+    "tags": [
+      "numbers",
+      "timer control",
+      "timer",
+      "circular"
+    ],
+    "techniques": [
+      "Countdown"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 5.3–6.0 and 0–0.7, 2.4–3.0 s (first cycle)"
+      }
+    ],
+    "duration": 200,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 10 → 9 or lower. Tested start, pause, hold, resume and reset, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-countdown"
+  },
+  {
+    "id": "number-progress",
+    "title": "Progress",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 60,
+    "kind": "study",
+    "status": "refine",
+    "description": "Adjust a percentage and follow the fill along its track.",
+    "tags": [
+      "numbers",
+      "slider",
+      "percentage",
+      "fill"
+    ],
+    "techniques": [
+      "Progress"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1.5–2.6, 4.5–5.7 s (first cycle)"
+      }
+    ],
+    "duration": 1100,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 100 → 99. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-progress"
+  },
+  {
+    "id": "number-ring",
+    "title": "Ring",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 61,
+    "kind": "study",
+    "status": "refine",
+    "description": "Set a percentage on a clockwise ring starting at twelve.",
+    "tags": [
+      "numbers",
+      "slider",
+      "percentage",
+      "circular"
+    ],
+    "techniques": [
+      "Ring"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.55–1.5, 3.5–4.5 s (first cycle)"
+      }
+    ],
+    "duration": 950,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 72 → 73. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-ring"
+  },
+  {
+    "id": "number-gauge",
+    "title": "Gauge",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 62,
+    "kind": "study",
+    "status": "refine",
+    "description": "Swing a needle across the scale and let it settle after a small overshoot.",
+    "tags": [
+      "numbers",
+      "slider",
+      "needle",
+      "overshoot"
+    ],
+    "techniques": [
+      "Gauge"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 2.3–3.3, 5.3–6.0 and 0–0.3 s (first cycle)"
+      }
+    ],
+    "duration": 1000,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 40 → 41. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-gauge"
+  },
+  {
+    "id": "number-stopwatch",
+    "title": "Stopwatch",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 63,
+    "kind": "study",
+    "status": "refine",
+    "description": "Time an interval with a sweeping second hand and a digital readout.",
+    "tags": [
+      "numbers",
+      "timer control",
+      "timer",
+      "clock"
+    ],
+    "techniques": [
+      "Stopwatch"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1.5–2.85, 4.5–5.75 s (first cycle)"
+      }
+    ],
+    "duration": 200,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 0 → 1 or higher. Tested start, pause, hold, resume and reset, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-stopwatch"
+  },
+  {
+    "id": "number-price-drop",
+    "title": "Price Drop",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 64,
+    "kind": "study",
+    "status": "refine",
+    "description": "Apply or remove a discount as the original price changes size and position.",
+    "tags": [
+      "numbers",
+      "toggle",
+      "currency",
+      "discount"
+    ],
+    "techniques": [
+      "Price Drop"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 2.2–2.6, 5.0–5.35 s (first cycle)"
+      }
+    ],
+    "duration": 400,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 19 → 29. Tested hold, repeat and reversal, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-price-drop"
+  },
+  {
+    "id": "number-delta-badge",
+    "title": "Delta Badge",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 65,
+    "kind": "study",
+    "status": "refine",
+    "description": "Switch between the baseline and a higher total with a percentage badge.",
+    "tags": [
+      "numbers",
+      "toggle",
+      "percentage",
+      "increase"
+    ],
+    "techniques": [
+      "Delta Badge"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1.2–2.2, 3.5–4.5 s (first cycle)"
+      }
+    ],
+    "duration": 1000,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 1284 → 1146. Tested hold, repeat and reversal, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-delta-badge"
+  },
+  {
+    "id": "number-bar-labels",
+    "title": "Bar Labels",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 66,
+    "kind": "study",
+    "status": "refine",
+    "description": "Switch datasets and follow four labels as the bars change height.",
+    "tags": [
+      "numbers",
+      "toggle",
+      "chart",
+      "bars"
+    ],
+    "techniques": [
+      "Bar Labels"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0–0.55, 3–3.55 s (first cycle)"
+      }
+    ],
+    "duration": 550,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 70 → 40. Tested hold, repeat and reversal, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-bar-labels"
+  },
+  {
+    "id": "number-sparkline",
+    "title": "Sparkline",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 67,
+    "kind": "study",
+    "status": "refine",
+    "description": "Move the last point of a sparkline together with its value.",
+    "tags": [
+      "numbers",
+      "slider",
+      "chart",
+      "line"
+    ],
+    "techniques": [
+      "Sparkline"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 2.1–2.65, 5.1–5.65 s (first cycle)"
+      }
+    ],
+    "duration": 550,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 36 → 37. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-sparkline"
+  },
+  {
+    "id": "number-big-count",
+    "title": "Big Count",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 68,
+    "kind": "study",
+    "status": "refine",
+    "description": "Adjust the follower total with a fast start and a slow finish.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "followers",
+      "deceleration"
+    ],
+    "techniques": [
+      "Big Count"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.45–2.0, 3.5–4.9 s (first cycle)"
+      }
+    ],
+    "duration": 1550,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 980 → 981. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-big-count"
+  },
+  {
+    "id": "number-stepper",
+    "title": "Stepper",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 69,
+    "kind": "study",
+    "status": "refine",
+    "description": "Roll the quantity one unit at a time between two tinted controls.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "quantity",
+      "pill"
+    ],
+    "techniques": [
+      "Stepper"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 5.7–6.0 and 0–0.7, 2.75–3.65 s (first cycle)"
+      }
+    ],
+    "duration": 300,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 3 → 4. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-stepper"
+  },
+  {
+    "id": "number-like-plus-one",
+    "title": "Like +1",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 70,
+    "kind": "study",
+    "status": "refine",
+    "description": "Toggle a heart to add or remove a like as the total rolls.",
+    "tags": [
+      "numbers",
+      "toggle",
+      "heart",
+      "likes"
+    ],
+    "techniques": [
+      "Like +1"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.55–0.81, 2.8–3.2 s (first cycle)"
+      }
+    ],
+    "duration": 380,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 100 → 99. Tested hold, repeat and reversal, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-like-plus-one"
+  },
+  {
+    "id": "number-badge",
+    "title": "Badge",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 71,
+    "kind": "study",
+    "status": "refine",
+    "description": "Change the notification count as the bell swings and its badge contracts.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "notifications",
+      "bell"
+    ],
+    "techniques": [
+      "Badge"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1.7–2.1, 4.7–5.1 s (first cycle)"
+      }
+    ],
+    "duration": 400,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 3 → 4. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-badge"
+  },
+  {
+    "id": "number-rating",
+    "title": "Rating",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 72,
+    "kind": "study",
+    "status": "refine",
+    "description": "Set a rating in tenths and fill the stars up to the fractional edge.",
+    "tags": [
+      "numbers",
+      "slider",
+      "fractional",
+      "stars"
+    ],
+    "techniques": [
+      "Rating"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1–1.7, 3.9–4.7 s (first cycle)"
+      }
+    ],
+    "duration": 700,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 3.2 → 3.3. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-rating"
+  },
+  {
+    "id": "number-dice",
+    "title": "Dice",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 73,
+    "kind": "study",
+    "status": "refine",
+    "description": "Roll a die to a different face above a stationary shadow.",
+    "tags": [
+      "numbers",
+      "roll",
+      "random",
+      "pips"
+    ],
+    "techniques": [
+      "Dice"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0–0.85, 3–3.85 s (first cycle)"
+      }
+    ],
+    "duration": 850,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 3 → a different face. Tested hold and repeated rolls, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-dice"
+  },
+  {
+    "id": "number-abacus",
+    "title": "Abacus",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 74,
+    "kind": "study",
+    "status": "refine",
+    "description": "Slide two rows of beads to show the tens and units of a number.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "beads",
+      "rails"
+    ],
+    "techniques": [
+      "Abacus"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1.8–2.6, 4.8–5.6 s (first cycle)"
+      }
+    ],
+    "duration": 800,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 36 → 37. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-abacus"
+  },
+  {
+    "id": "number-tally",
+    "title": "Tally",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 75,
+    "kind": "study",
+    "status": "refine",
+    "description": "Add strokes and cross each group of five with an orange slash.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "strokes",
+      "groups"
+    ],
+    "techniques": [
+      "Tally"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.6–1.5, 3.7–4.8 s (first cycle)"
+      }
+    ],
+    "duration": 900,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 13 → 14. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-tally"
+  },
+  {
+    "id": "number-scoreboard",
+    "title": "Scoreboard",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 76,
+    "kind": "study",
+    "status": "refine",
+    "description": "Change the home score while the away score stays fixed.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "sports",
+      "score"
+    ],
+    "techniques": [
+      "Scoreboard"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 1–1.25, 4.6–4.85 s (first cycle)"
+      }
+    ],
+    "duration": 250,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 2 → 3. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-scoreboard"
+  },
+  {
+    "id": "number-calendar",
+    "title": "Calendar",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 77,
+    "kind": "study",
+    "status": "refine",
+    "description": "Turn a December page beneath a fixed month header.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "date",
+      "page"
+    ],
+    "techniques": [
+      "Calendar"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.15–0.6, 3.15–3.6 s (first cycle)"
+      }
+    ],
+    "duration": 450,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 21 → 22. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-calendar"
+  },
+  {
+    "id": "number-elevator",
+    "title": "Elevator",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 78,
+    "kind": "study",
+    "status": "refine",
+    "description": "Choose a floor and roll the readout in the direction of travel.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "floor",
+      "arrow"
+    ],
+    "techniques": [
+      "Elevator"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 5–6.0 and 0–0.25, 2–3.3 s (first cycle)"
+      }
+    ],
+    "duration": 1250,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 1 → 2. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-elevator"
+  },
+  {
+    "id": "number-dial",
+    "title": "Dial",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 79,
+    "kind": "study",
+    "status": "refine",
+    "description": "Rotate a wheel of digits under a fixed pointer.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "wheel",
+      "pointer"
+    ],
+    "techniques": [
+      "Dial"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.8–1.5, 3.8–4.45 s (first cycle)"
+      }
+    ],
+    "duration": 700,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 7 → 8. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-dial"
+  },
+  {
+    "id": "number-ruler",
+    "title": "Ruler",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 80,
+    "kind": "study",
+    "status": "refine",
+    "description": "Move centimeter ticks under a stationary index line.",
+    "tags": [
+      "numbers",
+      "slider",
+      "length",
+      "ticks"
+    ],
+    "techniques": [
+      "Ruler"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051 · 0.1–1, 3.1–4 s (first cycle)"
+      }
+    ],
+    "duration": 900,
+    "color": "#ef5025",
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 175 → 176. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-ruler"
+  },
+  {
+    "id": "number-particles",
+    "title": "Particles",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "order": 81,
+    "kind": "study",
+    "status": "refine",
+    "description": "Scatter the dots of a two-digit number and gather them into the next one.",
+    "tags": [
+      "numbers",
+      "stepper",
+      "points",
+      "scatter"
+    ],
+    "techniques": [
       "Particles"
     ],
     "stack": [
@@ -1362,13 +2546,13 @@
       {
         "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
         "creator": "builtbyzeroth",
-        "time": "00:00.000–00:12.051"
+        "time": "00:00.000–00:12.051 · 2.05–3.1, 5.05–6.0 s (first cycle)"
       }
     ],
-    "duration": 6000,
+    "duration": 1050,
     "color": "#ef5025",
-    "validation": "Tested all 36 cells in both previews in isolated offline Edge. Checked input, changed canvas output, retained values, rapid reversals, keyboard, emulated touch, accessible names, reduced motion, timers, responsive layouts and adaptive limits. Visually sampled both modes. The timing notes come from the earlier study. No new footage comparison. Controls and real-time timers are adaptations. Type, rapid digits, blur, dial rotation and particle paths remain approximate.",
-    "path": "library/numbers/instagram-dhcsmf-xdhd"
+    "validation": "Isolated offline Edge, Faithful and Adaptive. 12 → 13. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test.",
+    "path": "library/numbers/number-particles"
   },
   {
     "id": "instagram-dhf0ghetga9",

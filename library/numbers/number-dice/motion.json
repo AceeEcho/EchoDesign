@@ -1,0 +1,19 @@
+{
+  "duration": 850,
+  "easing": "Quadratic ease-out rotation with a sine lift.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "Three pips → six → three. The cube face rotates above a shadow and the six pips turn orange.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 28,
+      "name": "Dice",
+      "windows": "0–0.85, 3–3.85",
+      "observation": "Three pips → six → three. The cube face rotates above a shadow and the six pips turn orange."
+    }
+  ]
+}

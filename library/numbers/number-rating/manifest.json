@@ -1,0 +1,34 @@
+{
+  "id": "number-rating",
+  "title": "Rating",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 72,
+  "kind": "study",
+  "status": "refine",
+  "description": "Set a rating in tenths and fill the stars up to the fractional edge.",
+  "tags": [
+    "numbers",
+    "slider",
+    "fractional",
+    "stars"
+  ],
+  "techniques": [
+    "Rating"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 1–1.7, 3.9–4.7 s (first cycle)"
+    }
+  ],
+  "duration": 700,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 3.2 → 3.3. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

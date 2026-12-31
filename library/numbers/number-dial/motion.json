@@ -1,0 +1,19 @@
+{
+  "duration": 700,
+  "easing": "Smoothstep with an extra revolution.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "A numbered wheel turns under a stationary top pointer, from about 7 to 3 and back.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 34,
+      "name": "Dial",
+      "windows": "0.8–1.5, 3.8–4.45",
+      "observation": "A numbered wheel turns under a stationary top pointer, from about 7 to 3 and back."
+    }
+  ]
+}

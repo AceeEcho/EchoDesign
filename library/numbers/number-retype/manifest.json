@@ -1,0 +1,34 @@
+{
+  "id": "number-retype",
+  "title": "Retype",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 55,
+  "kind": "study",
+  "status": "refine",
+  "description": "Erase four digits and type the new value behind a moving caret.",
+  "tags": [
+    "numbers",
+    "stepper",
+    "typing",
+    "caret"
+  ],
+  "techniques": [
+    "Retype"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 2.2–3.1, 5.2–6.0 s (first cycle)"
+    }
+  ],
+  "duration": 900,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 2048 → 2049. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

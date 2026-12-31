@@ -1,0 +1,34 @@
+{
+  "id": "number-tally",
+  "title": "Tally",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 75,
+  "kind": "study",
+  "status": "refine",
+  "description": "Add strokes and cross each group of five with an orange slash.",
+  "tags": [
+    "numbers",
+    "stepper",
+    "strokes",
+    "groups"
+  ],
+  "techniques": [
+    "Tally"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 0.6–1.5, 3.7–4.8 s (first cycle)"
+    }
+  ],
+  "duration": 900,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 13 → 14. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

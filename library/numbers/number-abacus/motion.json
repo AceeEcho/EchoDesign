@@ -1,0 +1,19 @@
+{
+  "duration": 800,
+  "easing": "Staggered smoothstep bead travel.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "36 → 14 → 36. Beads slide horizontally across two rails as the number changes below.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 29,
+      "name": "Abacus",
+      "windows": "1.8–2.6, 4.8–5.6",
+      "observation": "36 → 14 → 36. Beads slide horizontally across two rails as the number changes below."
+    }
+  ]
+}

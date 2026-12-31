@@ -1,0 +1,19 @@
+{
+  "duration": 1200,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "0136 → 0128 → 0136. The red units window rolls across the carry.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 2,
+      "name": "Odometer",
+      "windows": "0.3–1.5, 3.3–4.5",
+      "observation": "0136 → 0128 → 0136. The red units window rolls across the carry."
+    }
+  ]
+}

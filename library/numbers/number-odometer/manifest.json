@@ -1,0 +1,34 @@
+{
+  "id": "number-odometer",
+  "title": "Odometer",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 47,
+  "kind": "study",
+  "status": "refine",
+  "description": "Roll four wheels through a carry in the red units window.",
+  "tags": [
+    "numbers",
+    "stepper",
+    "mechanical",
+    "carry"
+  ],
+  "techniques": [
+    "Odometer"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 0.3–1.5, 3.3–4.5 s (first cycle)"
+    }
+  ],
+  "duration": 1200,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 136 → 137. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

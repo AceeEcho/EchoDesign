@@ -1,0 +1,19 @@
+{
+  "duration": 380,
+  "easing": "Smoothstep count with a sine pulse on the heart.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "100 → 99 → 100. Heart empties, then fills with a burst as the count moves vertically.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 25,
+      "name": "Like +1",
+      "windows": "0.55–0.81, 2.8–3.2",
+      "observation": "100 → 99 → 100. Heart empties, then fills with a burst as the count moves vertically."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "number-delta-badge",
+  "title": "Delta Badge",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 65,
+  "kind": "study",
+  "status": "refine",
+  "description": "Switch between the baseline and a higher total with a percentage badge.",
+  "tags": [
+    "numbers",
+    "toggle",
+    "percentage",
+    "increase"
+  ],
+  "techniques": [
+    "Delta Badge"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 1.2–2.2, 3.5–4.5 s (first cycle)"
+    }
+  ],
+  "duration": 1000,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 1284 → 1146. Tested hold, repeat and reversal, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}

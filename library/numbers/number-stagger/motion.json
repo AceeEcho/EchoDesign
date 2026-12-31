@@ -1,0 +1,19 @@
+{
+  "duration": 450,
+  "easing": "Sine dip and fade with a 17% delay per column.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "256 → 128 → 256. Digits dip, rotate and fade successively from the left.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 11,
+      "name": "Stagger",
+      "windows": "1.4–1.85, 4.4–4.85",
+      "observation": "256 → 128 → 256. Digits dip, rotate and fade successively from the left."
+    }
+  ]
+}

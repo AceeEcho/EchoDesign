@@ -1,0 +1,19 @@
+{
+  "duration": 450,
+  "easing": "Quadratic fall and fade with linear rotation.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "21 → 22 → 21. Outgoing page tilts clockwise and falls left below the fixed month band.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 32,
+      "name": "Calendar",
+      "windows": "0.15–0.6, 3.15–3.6",
+      "observation": "21 → 22 → 21. Outgoing page tilts clockwise and falls left below the fixed month band."
+    }
+  ]
+}

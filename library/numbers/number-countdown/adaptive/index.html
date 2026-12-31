@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Countdown</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: #111217;
+  color: #fffdf8;
+  font: 600 clamp(16px, 3vw, 20px) "Segoe UI", sans-serif;
+}
+main { display: grid; justify-items: center; gap: clamp(8px, 3vh, 20px) }
+.readout {
+  position: relative;
+  width: min(92vw, calc((94dvh - 60px) * 1.5625), 520px);
+  aspect-ratio: 100 / 64;
+  border-radius: 7% / 11%;
+  background: #f2ede1;
+  overflow: hidden;
+}
+canvas { display: block; width: 100%; height: 100%; position: absolute }
+output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.controls { display: flex; align-items: center; gap: clamp(4px, 2vw, 12px) }
+button {
+  border: 1px solid #51525c;
+  border-radius: 24px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  background: #25262d;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:hover:enabled { border-color: currentColor }
+button:active:enabled { filter: brightness(1.3) }
+:focus-visible { outline: 2px solid white; outline-offset: 2px }
+label { cursor: pointer; touch-action: manipulation }
+#action { background: var(--accent); color: var(--on-accent); max-width: 93vw }
+@media (prefers-reduced-motion: no-preference) {
+  #action { transition: box-shadow var(--duration) }
+  #action[aria-pressed="true"] { box-shadow: 0 0 0 3px #111217, 0 0 0 5px var(--accent) }
+}
+</style>
+<main aria-label="Countdown">
+  <label for="action" class="readout">
+    <canvas aria-hidden="true"></canvas>
+  </label>
+  <output aria-label="Countdown" role="timer"></output>
+  <div class="controls">
+    <button id="action"></button>
+    <button id="reset">Reset</button>
+  </div>
+</main>
+<script>
+'use strict'
+
+const params = new URLSearchParams(location.search)
+const color = params.get('color')
+const accent = /^[a-f0-9]{6}$/i.test(color) ? '#' + color : '#ef5025'
+const requested = params.get('duration')?.trim()
+const duration = requested && Number.isFinite(Number(requested))
+  ? Math.max(100, Math.min(20000, Number(requested))) : 200
+document.documentElement.style.setProperty('--accent', accent)
+document.documentElement.style.setProperty('--duration', duration + 'ms')
+const [r, g, b] = accent.slice(1).match(/../g).map(pair => {
+  const channel = parseInt(pair, 16) / 255
+  return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4
+})
+const onAccent = .2126*r + .7152*g + .0722*b > .179 ? '#000000' : '#ffffff'
+document.documentElement.style.setProperty('--on-accent', onAccent)
+
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const output = document.querySelector('output')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let value = 10
+
+const ink = '#171312'
+const track = '#ded8cd'
+const pi = Math.PI, turn = 2 * pi
+
+function text(value, x, y, size, color = ink, weight = 700, align = 'center') {
+  ctx.fillStyle = color
+  ctx.font = weight + ' ' + size + 'px "Segoe UI", Arial, sans-serif'
+  ctx.textAlign = align
+  ctx.textBaseline = 'middle'
+  ctx.fillText(value, x, y - size * .04)
+}
+
+function arc(x, y, r, color, width = 0, start = -pi/2, sweep = turn) {
+  ctx.beginPath()
+  ctx.arc(x, y, r, start, start + sweep)
+  if (width) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke() }
+  else { ctx.fillStyle = color; ctx.fill() }
+}
+
+function ring(value, fraction) {
+  arc(0,0,20,track,3.3)
+  ctx.lineCap = 'round'
+  arc(0,0,20,accent,3.3,-pi/2,turn*fraction)
+  text(value,0,0,String(value).length>3 ? 11 : String(value).length>2 ? 14 : 18)
+}
+
+function countdown({value}) {
+  ring(Math.ceil(value),value/10)
+}
+
+function paint() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  const scale = Math.min(canvas.width / 100, canvas.height / 64)
+  ctx.save()
+  ctx.translate(canvas.width / 2, canvas.height / 2)
+  ctx.scale(scale, scale)
+  countdown({ value })
+  ctx.restore()
+}
+
+const action = document.querySelector('#action')
+const reset = document.querySelector('#reset')
+let running = false
+let started, base, frame, timeout
+
+function sync() {
+  const label = Math.ceil(value) + ' seconds'
+  const state = label + (running ? ', running' : value === 0 ? ', finished' : value === 10 ? ', stopped' : ', paused')
+  if (output.value === state) return
+  output.value = state
+  action.textContent = running ? 'Pause' : value === 0 ? 'Restart' : value === 10 ? 'Start' : 'Resume'
+  action.setAttribute('aria-label', action.textContent)
+  action.setAttribute('aria-pressed', running)
+}
+
+function advance() {
+  const elapsed = (performance.now() - started) / 1000
+  value = Math.max(0, base - elapsed)
+  if (value === 0) running = false
+}
+
+function update() {
+  cancelAnimationFrame(frame)
+  clearTimeout(timeout)
+  if (running) advance()
+  sync()
+  paint()
+  if (!running) return
+  if (reduced.matches) {
+    const remaining = value - Math.ceil(value) + 1
+    timeout = setTimeout(update, Math.ceil(remaining * 1000))
+  } else {
+    frame = requestAnimationFrame(update)
+  }
+}
+
+action.onclick = () => {
+  if (running) {
+    advance()
+    running = false
+  } else {
+    if (value === 0) value = 10
+    base = value
+    started = performance.now()
+    running = true
+  }
+  update()
+}
+reset.onclick = () => {
+  running = false
+  value = 10
+  update()
+}
+reduced.onchange = update
+
+sync()
+new ResizeObserver(([entry]) => {
+  const {width, height} = entry.contentRect
+  const ratio = Math.min(2, devicePixelRatio || 1)
+  canvas.width = Math.max(1, Math.round(width * ratio))
+  canvas.height = Math.max(1, Math.round(height * ratio))
+  paint()
+}).observe(canvas)
+</script>
+</html>

@@ -1,0 +1,19 @@
+{
+  "duration": 900,
+  "easing": "Discrete steps with deletion over the first 40%.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "2048 → 1024 → 2048. The caret retreats to the left and advances with each new digit.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 10,
+      "name": "Retype",
+      "windows": "2.2–3.1, 5.2–6.0",
+      "observation": "2048 → 1024 → 2048. The caret retreats to the left and advances with each new digit."
+    }
+  ]
+}

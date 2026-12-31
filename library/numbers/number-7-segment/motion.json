@@ -1,0 +1,19 @@
+{
+  "duration": 1100,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "28 → 36 → 28. Orange bars switch at integer steps over faint inactive segments.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 13,
+      "name": "7-Segment",
+      "windows": "0.4–1.5, 3.5–4.6",
+      "observation": "28 → 36 → 28. Orange bars switch at integer steps over faint inactive segments."
+    }
+  ]
+}

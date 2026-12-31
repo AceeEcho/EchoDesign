@@ -1,0 +1,19 @@
+{
+  "duration": 1300,
+  "easing": "Power ease-out with staggered stops at 66%, 83% and 100%.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "128 → 777 → 128. Three reels coast to separate stops. The sevens turn orange during the hold.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 4,
+      "name": "Slot Machine",
+      "windows": "0.9–2.2, 3.9–5.2",
+      "observation": "128 → 777 → 128. Three reels coast to separate stops. The sevens turn orange during the hold."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "duration": 1000,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "1,284 → 1,146 → 1,284. A 12% badge disappears before the count falls and returns after it rises.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 20,
+      "name": "Delta Badge",
+      "windows": "1.2–2.2, 3.5–4.5",
+      "observation": "1,284 → 1,146 → 1,284. A 12% badge disappears before the count falls and returns after it rises."
+    }
+  ]
+}

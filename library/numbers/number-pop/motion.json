@@ -1,0 +1,19 @@
+{
+  "duration": 460,
+  "easing": "Piecewise scale through 0.65, 1.28, 0.94 and 1.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "24 → 25 → 24. Small at 0.40 s, enlarged near 0.52 s, settled by 0.83 s. A thin circle expands and fades.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 9,
+      "name": "Pop",
+      "windows": "0.34–0.8, 3.34–3.8",
+      "observation": "24 → 25 → 24. Small at 0.40 s, enlarged near 0.52 s, settled by 0.83 s. A thin circle expands and fades."
+    }
+  ]
+}

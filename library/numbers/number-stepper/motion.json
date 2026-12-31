@@ -1,0 +1,19 @@
+{
+  "duration": 300,
+  "easing": "Smoothstep interpolation between committed values.",
+  "interaction": "Each input sets a persistent target. A reversal can retrace the active transition. Reduced motion skips interpolation.",
+  "phases": [
+    "3 → 6 → 3. Side controls tint while the center digit rolls in steps.",
+    "Settle on the selected value and hold until the next action."
+  ],
+  "units": "The original windows are estimates in seconds within a six-second cycle. Times above six seconds refer to the repeat. Interactive duration is in milliseconds.",
+  "sourceCycleMs": 6000,
+  "effects": [
+    {
+      "effect": 24,
+      "name": "Stepper",
+      "windows": "5.7–6.0 and 0–0.7, 2.75–3.65",
+      "observation": "3 → 6 → 3. Side controls tint while the center digit rolls in steps."
+    }
+  ]
+}

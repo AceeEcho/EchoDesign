@@ -1,0 +1,34 @@
+{
+  "id": "number-stagger",
+  "title": "Stagger",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "order": 56,
+  "kind": "study",
+  "status": "refine",
+  "description": "Tip and fade three digits in sequence from the left.",
+  "tags": [
+    "numbers",
+    "stepper",
+    "typography",
+    "rotation"
+  ],
+  "techniques": [
+    "Stagger"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051 · 1.4–1.85, 4.4–4.85 s (first cycle)"
+    }
+  ],
+  "duration": 450,
+  "color": "#ef5025",
+  "validation": "Isolated offline Edge, Faithful and Adaptive. 256 → 257. Tested repeat, hold, reversal and limits, keyboard, emulated touch, reduced motion, narrow layout, adaptive limits, gallery card and both expanded modes. Checked canvas changes and accessible state. No fresh frame comparison or physical touch test."
+}
