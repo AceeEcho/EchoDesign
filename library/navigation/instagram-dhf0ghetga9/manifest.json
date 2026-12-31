@@ -1,6 +1,7 @@
 {
   "id": "instagram-dhf0ghetga9",
   "title": "Focus dial",
+  "workspace": true,
   "category": "Navigation",
   "added": "2026-12-30",
   "kind": "variant",
@@ -38,5 +39,5 @@
   ],
   "duration": 8009,
   "color": "#21bfff",
-  "validation": "Tested both modes offline in Edge with mouse, keyboard and emulated touch at 320 × 228 and 1280 × 800. Checked selection, cancellation, interrupted drags and replay, reduced motion, all eight action fans, adaptive limits and gallery layouts. This revision uses the recorded timing without a new footage comparison. The dial is enlarged and recenters to fit. Glow, sector widths and text motion remain approximate. The replay omits the hand and captions."
+  "validation": "Tested both modes in isolated Edge 159, standalone and in the offline gallery. Mouse and emulated touch selected all 24 actions, including near the inner and outer edges. Checked all eight drag paths, quick reversals through the hub, cancellation, keyboard focus, reduced motion, adaptive limits and replay. Focus › Long persisted through idle and a full replay. Expanded stages measured 1298 × 910 at 1920 × 1080, 982 × 614 at 1366 × 768 and 390 × 396 at 390 × 844. Checked action labels and ticks down to 320 × 568 and 568 × 320. At all three sizes, covered and offscreen previews paused the orb and recorded no frame callbacks or SVG mutations in 300 ms samples. The cached preview resumed on return. Tested document hiding with a simulated visibility change. No physical touchscreen or new footage comparison. Glow, sector geometry and text motion remain approximate."
 }

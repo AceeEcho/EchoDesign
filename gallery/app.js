@@ -166,6 +166,15 @@ for(const v of ['faithful','adaptive'])$('#'+v).onclick=()=>setMode(v)
 for(const v of ['inspect','code','notes'])$('#'+v).onclick=()=>inspect(v)
 $('#reset').onclick=play
 $('#fullscreen').onclick=()=>$('.stage').requestFullscreen()
+function showInspector(show){
+ $('#inspector').setAttribute('aria-expanded',show)
+ $('#details').hidden=!show
+}
+$('#inspector').onclick=()=>{
+ const details=$('#details')
+ showInspector(details.hidden)
+ if(!details.hidden)details.scrollIntoView({block:'nearest'})
+}
 $('#copy').onclick=e=>{
  const detail=entry.status==='pending'?'Pending. Inspect the original before implementation.':mode+' mode, '+duration+' ms, accent '+color+'. Read usage.md and motion.json.'
  copy('Use EchoDesign / '+entry.title+' ('+entry.id+'). '+detail+' Follow AGENTS.md in https://github.com/AceeEcho/EchoDesign/tree/main/'+entry.path+' (repository root for instructions).',e.currentTarget)
@@ -175,6 +184,9 @@ function route(){
  if(!entry){dialog.close();return}
  $('#category').textContent=entry.category+'  /  '+({study:'Reference study',variant:'Variant',original:'Original demo'})[entry.kind]
  $('dialog h2').textContent=entry.title
+ const workspace=entry.workspace===true && entry.status!=='pending'
+ dialog.classList.toggle('workspace',workspace)
+ showInspector(!workspace || matchMedia('(min-height: 680px)').matches)
  syncHeart($('#save'),entry)
  $('.under').hidden=entry.status==='pending';$('#code').hidden=entry.status==='pending'
  tab='inspect';setMode('faithful')
