@@ -6,21 +6,23 @@
   "order": 36,
   "kind": "study",
   "status": "refine",
-  "description": "Launch a paper plane diagonally as the label changes to Sent.",
+  "description": "Fold an envelope into a paper plane and launch it. Press Sent! to reset.",
   "tags": [
     "button",
     "tap",
     "paper plane",
-    "launch"
+    "launch",
+    "fold",
+    "envelope"
   ],
   "techniques": [
+    "fold",
     "paper plane",
     "launch"
   ],
   "stack": [
     "CSS",
-    "JavaScript",
-    "SVG"
+    "JavaScript"
   ],
   "sources": [
     {
@@ -31,5 +33,5 @@
   ],
   "duration": 2200,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 490, 750, 1950 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked the fold stages, label clearance during flight, persistent confirmation and reset. The fold is an adaptation. No fresh source comparison."
 }

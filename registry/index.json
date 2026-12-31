@@ -536,10 +536,11 @@
     "order": 25,
     "kind": "study",
     "status": "refine",
-    "description": "Peel the right edge back to uncover a heart.",
+    "description": "Peel back the cover to like, then press again to undo.",
     "tags": [
       "button",
-      "hover",
+      "like",
+      "toggle",
       "fold",
       "diagonal reveal"
     ],
@@ -561,7 +562,7 @@
     ],
     "duration": 1910,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 350, 850, 1720 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. A clipped flat flap approximates the curled underside.",
+    "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked the peeled and covered states, including rapid reversals. The paper curl is approximate. No fresh source comparison.",
     "path": "library/buttons/heart-peel"
   },
   {
@@ -756,7 +757,7 @@
     "order": 31,
     "kind": "study",
     "status": "refine",
-    "description": "Drag a lock across a pill to reveal an open state.",
+    "description": "Drag to unlock. Tap the open lock or drag back to relock.",
     "tags": [
       "button",
       "slide",
@@ -783,7 +784,7 @@
     ],
     "duration": 2220,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 400, 1000, 1860 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked tracking, reversal, early release, Escape, lost capture, touch cancellation and the open shackle. Geometry is approximate. No fresh source comparison.",
     "path": "library/buttons/slide-lock"
   },
   {
@@ -939,21 +940,23 @@
     "order": 36,
     "kind": "study",
     "status": "refine",
-    "description": "Launch a paper plane diagonally as the label changes to Sent.",
+    "description": "Fold an envelope into a paper plane and launch it. Press Sent! to reset.",
     "tags": [
       "button",
       "tap",
       "paper plane",
-      "launch"
+      "launch",
+      "fold",
+      "envelope"
     ],
     "techniques": [
+      "fold",
       "paper plane",
       "launch"
     ],
     "stack": [
       "CSS",
-      "JavaScript",
-      "SVG"
+      "JavaScript"
     ],
     "sources": [
       {
@@ -964,7 +967,7 @@
     ],
     "duration": 2200,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 490, 750, 1950 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked the fold stages, label clearance during flight, persistent confirmation and reset. The fold is an adaptation. No fresh source comparison.",
     "path": "library/buttons/send-flight"
   },
   {
@@ -1083,7 +1086,7 @@
     "kind": "variant",
     "parent": "elastic-switch",
     "status": "refine",
-    "description": "Slide a sun over the horizon and reveal a cratered moon and stars.",
+    "description": "Switch between a sun and clouds by day and a cratered moon and stars at night.",
     "tags": [
       "button",
       "tap",
@@ -1107,7 +1110,7 @@
     ],
     "duration": 2200,
     "color": "#ff5020",
-    "validation": "Offline Edge comparison in both modes at 260, 1000, 1930 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked the switch value, both icon states and rapid reversals. The sky and icon shapes are approximate. No fresh source comparison.",
     "path": "library/buttons/sun-moon-track"
   },
   {

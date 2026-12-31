@@ -6,7 +6,7 @@
   "order": 31,
   "kind": "study",
   "status": "refine",
-  "description": "Drag a lock across a pill to reveal an open state.",
+  "description": "Drag to unlock. Tap the open lock or drag back to relock.",
   "tags": [
     "button",
     "slide",
@@ -33,5 +33,5 @@
   ],
   "duration": 2220,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 400, 1000, 1860 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked tracking, reversal, early release, Escape, lost capture, touch cancellation and the open shackle. Geometry is approximate. No fresh source comparison."
 }

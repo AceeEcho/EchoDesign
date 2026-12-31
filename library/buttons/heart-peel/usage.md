@@ -1,7 +1,7 @@
 # Heart peel
 
-Open either index.html directly or embed it in a sandboxed iframe with allow-scripts. The complete example is inline and needs no imports or packages. Use a modern browser with CSS color-mix and requestAnimationFrame.
+Click, tap or press Space or Enter to toggle Like. The heart stays exposed while liked. Activate again to cover it. The button exposes the choice through aria-pressed.
 
-Move over the button to preview the gesture. Click or tap to replay. Space or Enter replays the recorded sequence. Reduced motion shows a static response. This is a timed visual demonstration with no external side effects.
+Open either index.html directly or use a sandboxed iframe with allow-scripts. Both versions run offline without imports in modern browsers supporting CSS transitions. State lasts until changed or reloaded. Reduced motion skips timed movement.
 
-Faithful uses 1910 ms and #ff5020. For a slower blue variation, use adaptive/index.html?color=2674ef&duration=2865. Color accepts six hexadecimal digits without a hash. Duration clamps to 100–20000 ms. Invalid values use the defaults. Edit draw() to adapt the sequence. A clipped flat flap approximates the curled underside.
+Faithful uses #ff5020 and the original 1910 ms timing window. For a slower blue variation, open adaptive/index.html?color=2674ef&duration=2865. Use six hex digits without a hash. Duration clamps to 100–20000 ms. Invalid values use defaults. Duration scales the movement phases in motion.json. Waiting for input takes as long as needed.

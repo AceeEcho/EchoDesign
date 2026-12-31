@@ -6,86 +6,125 @@
 <style>
 :root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
 body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
-button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
-button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 44px;
+  border: 0;
+  border-radius: 50px;
+  padding: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+  touch-action: manipulation;
+  font: bold 13px/1 Arial, sans-serif;
+  user-select: none;
+}
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
-.layer { position: absolute; inset: 0 }
-span, svg { flex: none; pointer-events: none }
-.plane { display: grid }
+.face {
+  position: relative;
+  width: 100%;
+  height: 35px;
+  border-radius: inherit;
+  background: var(--ink);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important; animation: none !important }
+}
+.face { display: flex; align-items: center }
+.caption { position: absolute; left: 0; width: 58px }
+.sent { position: absolute; inset-inline: 0; opacity: 0 }
+.plane {
+  position: absolute;
+  left: 52px;
+  width: 20px;
+  height: 20px;
+  color: var(--paper);
+}
+.plane > span { position: absolute; inset: 0; background: currentColor }
+.sheet { clip-path: polygon(0 16%, 100% 16%, 100% 84%, 0 84%) }
+.crease { clip-path: polygon(0 16%, 100% 16%, 50% 65%); filter: brightness(.4) }
+.flap { clip-path: polygon(0 16%, 100% 16%, 50% 56%); transform-origin: 50% 16% }
+
+/* The final poses also apply when animations are disabled. */
+button { --flight: calc(var(--duration) * 1000 / 2200) }
+.complete .caption { opacity: 0; animation: clear-label var(--flight) }
+.complete .sent { opacity: 1; animation: confirm var(--flight) }
+.complete .plane { opacity: 0; animation: launch var(--flight) }
+.complete .sheet { animation: lower-wing var(--flight) }
+.complete .crease { animation: spine var(--flight) }
+.complete .flap { animation: upper-wing var(--flight) }
+
+@keyframes clear-label {
+  0%, 25% { opacity: 1 }
+  46%, 100% { opacity: 0 }
+}
+@keyframes confirm {
+  0%, 72% { opacity: 0 }
+  100% { opacity: 1 }
+}
+@keyframes launch {
+  0% { color: var(--paper); opacity: 1; transform: none }
+  14% { color: var(--accent) }
+  21% { transform: translateY(4px) }
+  46% { transform: none }
+  58% { transform: translate(2px, -1px) rotate(-33deg) }
+  73% { opacity: 1 }
+  94%, 100% { color: var(--accent); opacity: 0; transform: translate(36px, -31px) rotate(-33deg) }
+}
+@keyframes lower-wing {
+  0%, 21% { clip-path: polygon(0 16%, 100% 16%, 100% 84%, 0 84%) }
+  46%, 100% { clip-path: polygon(23% 51%, 100% 50%, 100% 50%, 0 94%) }
+}
+@keyframes spine {
+  0% { clip-path: polygon(0 16%, 100% 16%, 50% 65%) }
+  21% { clip-path: polygon(0 16%, 100% 16%, 50% 16%) }
+  46%, 100% { clip-path: polygon(23% 45%, 100% 50%, 23% 71%) }
+}
+@keyframes upper-wing {
+  0% { transform: scaleY(1) }
+  21% { transform: scaleY(-1); clip-path: polygon(0 16%, 100% 16%, 50% 56%) }
+  46%, 100% { transform: translateY(34%) scaleY(-1); clip-path: polygon(23% 16%, 100% 16%, 0 60%) }
+}
 </style>
 <button type="button" aria-label="Send">
-  <span class="face"><span class="caption">Send</span><span class="plane"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3l20 9L2 21l4-9Z"/></svg></span></span>
+  <span class="face" aria-hidden="true">
+    <span class="caption">Send</span>
+    <span class="plane">
+      <span class="sheet"></span>
+      <span class="crease"></span>
+      <span class="flap"></span>
+    </span>
+    <span class="sent">Sent!</span>
+  </span>
 </button>
 <script>
 const query = new URLSearchParams(location.search)
 const color = query.get('color')
 if (/^[a-f0-9]{6}$/i.test(color)) {
   document.documentElement.style.setProperty('--accent', '#' + color)
+  if (color.match(/../g).every(pair => parseInt(pair, 16) < 100)) {
+    document.querySelector('.plane').style.filter = 'drop-shadow(0 0 .7px var(--paper))'
+  }
 }
 const value = query.get('duration')
 const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
   ? Math.max(100, Math.min(20000, Number(value)))
   : 2200
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+button.style.setProperty('--duration', duration + 'ms')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
-function place(target, x, y, scale = 1, angle = 0) {
-  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
-}
-function show(target, visibility) {
-  target.style.opacity = clamp(visibility)
-}
-const caption = document.querySelector('.caption')
-const plane = document.querySelector('.plane')
 
-function draw(t) {
-  const p = ramp(t, 340, 1000)
-  const resetPhase = ramp(t, 1870, 2200)
-  const sent = pulse(t, 250, 500, 1860, 2130)
-  caption.textContent = sent > 0.5 ? 'Sent!' : 'Send'
-  place(caption, 10 * sent, 0)
-  plane.style.color = t > 70 && t < 1770 ? 'var(--accent)' : 'var(--paper)'
-  const flight = p * (1 - resetPhase)
-  place(plane, 36 * flight, -31 * flight, 1, -33 * ramp(t, 0, 520) * (1 - resetPhase))
-  show(plane, 1 - ramp(t, 730, 940) + resetPhase)
+button.onclick = () => {
+  const sent = button.classList.toggle('complete')
+  button.ariaLabel = sent ? 'Sent! Reset' : 'Send'
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2200
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 600 : fraction * 2200)
-    frame = requestAnimationFrame(update)
-  }
-  update()
-}
-reduced.addEventListener('change', reset)
-
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
-}
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
 </script>
 </html>

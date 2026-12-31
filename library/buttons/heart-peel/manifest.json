@@ -6,10 +6,11 @@
   "order": 25,
   "kind": "study",
   "status": "refine",
-  "description": "Peel the right edge back to uncover a heart.",
+  "description": "Peel back the cover to like, then press again to undo.",
   "tags": [
     "button",
-    "hover",
+    "like",
+    "toggle",
     "fold",
     "diagonal reveal"
   ],
@@ -31,5 +32,5 @@
   ],
   "duration": 1910,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 350, 850, 1720 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. A clipped flat flap approximates the curled underside."
+  "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked the peeled and covered states, including rapid reversals. The paper curl is approximate. No fresh source comparison."
 }
