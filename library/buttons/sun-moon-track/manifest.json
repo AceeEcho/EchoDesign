@@ -1,0 +1,35 @@
+{
+  "id": "sun-moon-track",
+  "title": "Day and night",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 40,
+  "kind": "variant",
+  "parent": "elastic-switch",
+  "status": "refine",
+  "description": "Slide a sun over the horizon and reveal a cratered moon and stars.",
+  "tags": [
+    "button",
+    "tap",
+    "toggle",
+    "celestial morph"
+  ],
+  "techniques": [
+    "toggle",
+    "celestial morph"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:02.940–00:05.140"
+    }
+  ],
+  "duration": 2200,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 260, 1000, 1930 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

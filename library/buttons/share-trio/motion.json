@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Split one Share button into three circular targets.",
+    "Three disks separate by 6.2 s. Link, mail and chat appear in order through 6.6 s. The disks rejoin near 7.8 s."
+  ],
+  "sourceWindow": "00:05.960–00:08.080",
+  "sourceFps": 30,
+  "cell": 34,
+  "centerPx": [
+    415,
+    765
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2120,
+  "comparisonOffsetsMs": [
+    420,
+    900,
+    1720
+  ],
+  "gesture": "tap"
+}

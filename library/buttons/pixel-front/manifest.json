@@ -1,0 +1,35 @@
+{
+  "id": "pixel-front",
+  "title": "Pixel fill",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 19,
+  "kind": "study",
+  "status": "refine",
+  "description": "Spread an irregular band of square pixels across the pill.",
+  "tags": [
+    "button",
+    "hover",
+    "pixel dissolve",
+    "wavefront"
+  ],
+  "techniques": [
+    "pixel dissolve",
+    "wavefront"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "Canvas"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:01.130–00:03.180"
+    }
+  ],
+  "duration": 2050,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 320, 850, 1710 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. Pixel order is deterministic and approximates the moving band."
+}

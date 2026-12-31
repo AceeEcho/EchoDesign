@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Like burst</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+.heart { display: grid }
+.count { display: flex; height: 17px; line-height: 17px; overflow: hidden }
+.specks { position: absolute; left: 23px; color: var(--accent) }
+.specks span { position: absolute; font-size: 8px }
+</style>
+<button type="button" aria-label="Like">
+  <span class="face"><span class="heart"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg></span><span class="count">12<span class="digit">8<br>9</span></span><span class="specks"></span></span>
+</button>
+<script>
+const duration = 2400
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const mix = (a, b, x) => a + (b - a) * x
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+function track(t, points) {
+  for (let i = 1; i < points.length; i++) {
+    const [start, from] = points[i - 1]
+    const [end, to] = points[i]
+    if (t <= end) return mix(from, to, ramp(t, start, end))
+  }
+  return points.at(-1)[1]
+}
+function place(target, x, y, scale = 1, angle = 0) {
+  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
+}
+function show(target, visibility) {
+  target.style.opacity = clamp(visibility)
+}
+const heart = document.querySelector('.heart')
+const digit = document.querySelector('.digit')
+const specks = document.querySelector('.specks')
+specks.innerHTML = '<span>♥</span><span>•</span><span>•</span>'.repeat(6)
+
+function draw(t) {
+  const p = pulse(t, 120, 340, 2130, 2370)
+  heart.style.color = p > 0.5 ? 'var(--accent)' : 'var(--paper)'
+  heart.querySelector('svg').style.fill = p > 0.5 ? 'currentColor' : 'none'
+  place(heart, 0, 0, track(t, [[0, 1], [90, 0.2], [290, 1.42], [510, 1]]))
+  place(digit, 0, -17 * p)
+  Array.from(specks.children).forEach((dot, i) => {
+    const travel = part(t, 110, 920 + i * 22)
+    const r = Math.sqrt(travel) * (27 + i % 4 * 5)
+    place(dot, Math.sin(i * 2.4) * r, Math.cos(i * 2.4) * r - 7, 1 - travel)
+    show(dot, pulse(travel, 0, 0.1, 0.5, 1))
+  })
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 2400
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 520 : fraction * 2400)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

@@ -1,0 +1,37 @@
+{
+  "id": "trace-confirm",
+  "title": "Hold to confirm",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 30,
+  "kind": "study",
+  "status": "refine",
+  "description": "Hold to trace a perimeter and reveal a check inside the pill.",
+  "tags": [
+    "button",
+    "hold",
+    "long press",
+    "stroke progress",
+    "confirmation"
+  ],
+  "techniques": [
+    "long press",
+    "stroke progress",
+    "confirmation"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:04.590–00:06.940"
+    }
+  ],
+  "duration": 2350,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 700, 1660, 2100 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

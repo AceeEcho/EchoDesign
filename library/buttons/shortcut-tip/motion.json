@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Pop a keyboard shortcut above the Save button.",
+    "The orange tag grows around its lower point from 4.4 to 4.7 s. It spans about 64 px and recedes by 6.2 s."
+  ],
+  "sourceWindow": "00:04.360–00:06.250",
+  "sourceFps": 30,
+  "cell": 17,
+  "centerPx": [
+    526,
+    414
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1890,
+  "comparisonOffsetsMs": [
+    220,
+    720,
+    1800
+  ],
+  "gesture": "hover"
+}

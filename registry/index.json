@@ -192,93 +192,1412 @@
     "path": "library/loaders/phase-ring"
   },
   {
-    "id": "instagram-dhcsmf-xdhd",
-    "title": "Instagram reference: DhcSMF-xDhd",
-    "category": "Pending References",
+    "id": "reel-dhe3lchrsdh",
+    "title": "Press down",
+    "category": "Buttons",
     "added": "2026-12-30",
+    "order": 10,
     "kind": "study",
-    "status": "pending",
-    "description": "Reference queued for actual visual motion inspection and classification.",
+    "status": "refine",
+    "description": "Press twice to flatten a raised button against its orange base.",
     "tags": [
-      "instagram",
-      "pending reference"
+      "button",
+      "press",
+      "depth",
+      "physical press"
     ],
     "techniques": [
-      "unknown"
+      "depth",
+      "physical press"
     ],
     "stack": [
-      "unknown"
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:00.000–00:01.500"
+      }
+    ],
+    "duration": 1500,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 180, 680, 1000 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/reel-dhe3lchrsdh"
+  },
+  {
+    "id": "tap-wave",
+    "title": "Tap ripple",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 11,
+    "kind": "study",
+    "status": "refine",
+    "description": "Two expanding disks alternate the button fill under a fixed label.",
+    "tags": [
+      "button",
+      "tap",
+      "ripple",
+      "circular reveal"
+    ],
+    "techniques": [
+      "ripple",
+      "circular reveal"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:05.000–00:06.600"
+      }
+    ],
+    "duration": 1600,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 160, 370, 620 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/tap-wave"
+  },
+  {
+    "id": "jelly-press",
+    "title": "Jelly press",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 12,
+    "kind": "study",
+    "status": "refine",
+    "description": "Squash the pill wide, then spring through a taller orange pose.",
+    "tags": [
+      "button",
+      "tap",
+      "squash and stretch",
+      "overshoot"
+    ],
+    "techniques": [
+      "squash and stretch",
+      "overshoot"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:03.930–00:04.930"
+      }
+    ],
+    "duration": 1000,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 200, 420, 800 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/jelly-press"
+  },
+  {
+    "id": "dashed-magnet",
+    "title": "Magnetic pull",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 13,
+    "kind": "variant",
+    "parent": "magnetic-action",
+    "status": "refine",
+    "description": "Pull a button away from its dashed resting outline.",
+    "tags": [
+      "button",
+      "hover",
+      "cursor attraction",
+      "dashed outline"
+    ],
+    "techniques": [
+      "cursor attraction",
+      "dashed outline"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:02.700–00:04.800"
+      }
+    ],
+    "duration": 2100,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 500, 890, 1460 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The path replays the recorded gesture independently of live pointer coordinates.",
+    "path": "library/buttons/dashed-magnet"
+  },
+  {
+    "id": "tilt-ledge",
+    "title": "Tilt on a ledge",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 14,
+    "kind": "study",
+    "status": "refine",
+    "description": "Tilt the pill across a bright lower edge as the pointer crosses it.",
+    "tags": [
+      "button",
+      "hover",
+      "perspective",
+      "directional shadow"
+    ],
+    "techniques": [
+      "perspective",
+      "directional shadow"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:01.760–00:03.810"
+      }
+    ],
+    "duration": 2050,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 455, 1090, 1680 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The rotation angles are a perspective approximation of the recorded sweep.",
+    "path": "library/buttons/tilt-ledge"
+  },
+  {
+    "id": "echo-rings",
+    "title": "Echo rings",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 15,
+    "kind": "study",
+    "status": "refine",
+    "description": "Send three fading pill outlines outward in succession.",
+    "tags": [
+      "button",
+      "tap",
+      "concentric outlines",
+      "stagger"
+    ],
+    "techniques": [
+      "concentric outlines",
+      "stagger"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:01.030–00:02.730"
+      }
+    ],
+    "duration": 1700,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 600, 910, 1350 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/echo-rings"
+  },
+  {
+    "id": "slant-sweep",
+    "title": "Fill sweep",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 16,
+    "kind": "study",
+    "status": "refine",
+    "description": "Sweep color across the label behind a slanted edge.",
+    "tags": [
+      "button",
+      "hover",
+      "diagonal wipe",
+      "mask"
+    ],
+    "techniques": [
+      "diagonal wipe",
+      "mask"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:04.150–00:06.000"
+      }
+    ],
+    "duration": 1850,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 245, 780, 1650 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/slant-sweep"
+  },
+  {
+    "id": "paired-border",
+    "title": "Border draw",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 17,
+    "kind": "study",
+    "status": "refine",
+    "description": "Draw two matching arcs from opposite corners of a capsule.",
+    "tags": [
+      "button",
+      "hover",
+      "stroke dash",
+      "perimeter trace"
+    ],
+    "techniques": [
+      "stroke dash",
+      "perimeter trace"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:03.120–00:05.430"
+      }
+    ],
+    "duration": 2310,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 470, 920, 2030 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/paired-border"
+  },
+  {
+    "id": "sparkle-glint",
+    "title": "Shine",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 18,
+    "kind": "study",
+    "status": "refine",
+    "description": "Run a pair of diagonal highlights across a button before the corners sparkle.",
+    "tags": [
+      "button",
+      "hover",
+      "specular sweep",
+      "sparkle stagger"
+    ],
+    "techniques": [
+      "specular sweep",
+      "sparkle stagger"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:02.280–00:03.880"
+      }
+    ],
+    "duration": 1600,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 376, 740, 1150 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/sparkle-glint"
+  },
+  {
+    "id": "pixel-front",
+    "title": "Pixel fill",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 19,
+    "kind": "study",
+    "status": "refine",
+    "description": "Spread an irregular band of square pixels across the pill.",
+    "tags": [
+      "button",
+      "hover",
+      "pixel dissolve",
+      "wavefront"
+    ],
+    "techniques": [
+      "pixel dissolve",
+      "wavefront"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "Canvas"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:01.130–00:03.180"
+      }
+    ],
+    "duration": 2050,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 320, 850, 1710 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. Pixel order is deterministic and approximates the moving band.",
+    "path": "library/buttons/pixel-front"
+  },
+  {
+    "id": "spotlight-pass",
+    "title": "Spotlight",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 20,
+    "kind": "study",
+    "status": "refine",
+    "description": "Move an orange spotlight beneath a fixed label and sweep it back.",
+    "tags": [
+      "button",
+      "hover",
+      "spotlight",
+      "clipped disk"
+    ],
+    "techniques": [
+      "spotlight",
+      "clipped disk"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:05.750–00:08.250"
+      }
+    ],
+    "duration": 2500,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 580, 1260, 1970 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/spotlight-pass"
+  },
+  {
+    "id": "wave-reservoir",
+    "title": "Liquid fill",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 21,
+    "kind": "study",
+    "status": "refine",
+    "description": "Raise a rippling liquid surface through an outlined button and drain it.",
+    "tags": [
+      "button",
+      "hover",
+      "liquid surface",
+      "wave mask"
+    ],
+    "techniques": [
+      "liquid surface",
+      "wave mask"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:05.490–00:07.640"
+      }
+    ],
+    "duration": 2150,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 340, 700, 1910 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/wave-reservoir"
+  },
+  {
+    "id": "rolling-letters",
+    "title": "Text roll",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 22,
+    "kind": "study",
+    "status": "refine",
+    "description": "Roll the letters upward in sequence to reveal an accent copy.",
+    "tags": [
+      "button",
+      "hover",
+      "letter stagger",
+      "vertical roll"
+    ],
+    "techniques": [
+      "letter stagger",
+      "vertical roll"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:02.190–00:04.040"
+      }
+    ],
+    "duration": 1850,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 240, 690, 1480 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/rolling-letters"
+  },
+  {
+    "id": "next-arrow",
+    "title": "Arrow slide",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 23,
+    "kind": "study",
+    "status": "refine",
+    "description": "Shift the arrow right as the outline expands slightly.",
+    "tags": [
+      "button",
+      "hover",
+      "arrow translation",
+      "expansion"
+    ],
+    "techniques": [
+      "arrow translation",
+      "expansion"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:01.320–00:02.740"
+      }
+    ],
+    "duration": 1420,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 390, 670, 1260 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/next-arrow"
+  },
+  {
+    "id": "purchase-flip",
+    "title": "Purchase flip",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 24,
+    "kind": "study",
+    "status": "refine",
+    "description": "Flip the Buy button around a horizontal axis to reveal a thank-you message.",
+    "tags": [
+      "button",
+      "tap",
+      "horizontal axis",
+      "face swap"
+    ],
+    "techniques": [
+      "horizontal axis",
+      "face swap"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:00.550–00:02.450"
+      }
+    ],
+    "duration": 1900,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 250, 680, 1660 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/purchase-flip"
+  },
+  {
+    "id": "heart-peel",
+    "title": "Heart peel",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 25,
+    "kind": "study",
+    "status": "refine",
+    "description": "Peel the right edge back to uncover a heart.",
+    "tags": [
+      "button",
+      "hover",
+      "fold",
+      "diagonal reveal"
+    ],
+    "techniques": [
+      "fold",
+      "diagonal reveal"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:05.300–00:07.210"
+      }
+    ],
+    "duration": 1910,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 350, 850, 1720 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. A clipped flat flap approximates the curled underside.",
+    "path": "library/buttons/heart-peel"
+  },
+  {
+    "id": "shortcut-tip",
+    "title": "Shortcut tooltip",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 26,
+    "kind": "study",
+    "status": "refine",
+    "description": "Pop a keyboard shortcut above the Save button.",
+    "tags": [
+      "button",
+      "hover",
+      "tooltip",
+      "scale in"
+    ],
+    "techniques": [
+      "tooltip",
+      "scale in"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:04.360–00:06.250"
+      }
+    ],
+    "duration": 1890,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 220, 720, 1800 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/shortcut-tip"
+  },
+  {
+    "id": "plus-split",
+    "title": "Gooey split",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 27,
+    "kind": "study",
+    "status": "refine",
+    "description": "Squeeze the wordmark left and separate a round plus button.",
+    "tags": [
+      "button",
+      "hover",
+      "pill fission",
+      "elastic bridge"
+    ],
+    "techniques": [
+      "pill fission",
+      "elastic bridge"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:03.380–00:05.380"
+      }
+    ],
+    "duration": 2000,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 260, 720, 1620 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The neck uses a shrinking gradient bridge.",
+    "path": "library/buttons/plus-split"
+  },
+  {
+    "id": "submit-check",
+    "title": "Load to check",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 28,
+    "kind": "study",
+    "status": "refine",
+    "description": "Collapse Submit into a progress circle that resolves to a check.",
+    "tags": [
+      "button",
+      "tap",
+      "circle morph",
+      "progress arc",
+      "checkmark"
+    ],
+    "techniques": [
+      "circle morph",
+      "progress arc",
+      "checkmark"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:00.730–00:03.230"
+      }
+    ],
+    "duration": 2500,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 860, 1570, 2210 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/submit-check"
+  },
+  {
+    "id": "download-meter",
+    "title": "Download progress",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 29,
+    "kind": "study",
+    "status": "refine",
+    "description": "Fill a download button behind a percentage and swap in a check.",
+    "tags": [
+      "button",
+      "tap",
+      "progress fill",
+      "percentage",
+      "download"
+    ],
+    "techniques": [
+      "progress fill",
+      "percentage",
+      "download"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:05.650–00:08.250"
+      }
+    ],
+    "duration": 2600,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 950, 1550, 2320 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/download-meter"
+  },
+  {
+    "id": "trace-confirm",
+    "title": "Hold to confirm",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 30,
+    "kind": "study",
+    "status": "refine",
+    "description": "Hold to trace a perimeter and reveal a check inside the pill.",
+    "tags": [
+      "button",
+      "hold",
+      "long press",
+      "stroke progress",
+      "confirmation"
+    ],
+    "techniques": [
+      "long press",
+      "stroke progress",
+      "confirmation"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:04.590–00:06.940"
+      }
+    ],
+    "duration": 2350,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 700, 1660, 2100 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/trace-confirm"
+  },
+  {
+    "id": "slide-lock",
+    "title": "Slide to unlock",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 31,
+    "kind": "study",
+    "status": "refine",
+    "description": "Drag a lock across a pill to reveal an open state.",
+    "tags": [
+      "button",
+      "slide",
+      "drag",
+      "unlock",
+      "track fill"
+    ],
+    "techniques": [
+      "drag",
+      "unlock",
+      "track fill"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:03.740–00:05.960"
+      }
+    ],
+    "duration": 2220,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 400, 1000, 1860 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/slide-lock"
+  },
+  {
+    "id": "copy-roll",
+    "title": "Copy confirmation",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 32,
+    "kind": "study",
+    "status": "refine",
+    "description": "Roll Copy out of view and replace it with a checked label.",
+    "tags": [
+      "button",
+      "tap",
+      "label swap",
+      "vertical slide",
+      "checkmark"
+    ],
+    "techniques": [
+      "label swap",
+      "vertical slide",
+      "checkmark"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:02.580–00:04.610"
+      }
+    ],
+    "duration": 2030,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 220, 690, 1790 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/copy-roll"
+  },
+  {
+    "id": "login-shake",
+    "title": "Error shake",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 33,
+    "kind": "study",
+    "status": "refine",
+    "description": "Shake the login pill sideways and flash an orange rejection.",
+    "tags": [
+      "button",
+      "tap",
+      "shake",
+      "error feedback"
+    ],
+    "techniques": [
+      "shake",
+      "error feedback"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:01.530–00:03.730"
+      }
+    ],
+    "duration": 2200,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 270, 720, 2090 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The number of oscillations is estimated.",
+    "path": "library/buttons/login-shake"
+  },
+  {
+    "id": "heart-counter",
+    "title": "Like burst",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 34,
+    "kind": "study",
+    "status": "refine",
+    "description": "Pop a heart and roll the last digit from eight to nine.",
+    "tags": [
+      "button",
+      "tap",
+      "particle burst",
+      "counter roll"
+    ],
+    "techniques": [
+      "particle burst",
+      "counter roll"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:04.720–00:07.120"
+      }
+    ],
+    "duration": 2400,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 320, 750, 2230 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/heart-counter"
+  },
+  {
+    "id": "cart-drop",
+    "title": "Add to cart",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 35,
+    "kind": "study",
+    "status": "refine",
+    "description": "Roll in a shopping cart and drop an item into it.",
+    "tags": [
+      "button",
+      "tap",
+      "cart translation",
+      "falling item"
+    ],
+    "techniques": [
+      "cart translation",
+      "falling item"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:03.780–00:06.680"
+      }
+    ],
+    "duration": 2900,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 875, 1300, 1870 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/cart-drop"
+  },
+  {
+    "id": "send-flight",
+    "title": "Send flight",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 36,
+    "kind": "study",
+    "status": "refine",
+    "description": "Launch a paper plane diagonally as the label changes to Sent.",
+    "tags": [
+      "button",
+      "tap",
+      "paper plane",
+      "launch"
+    ],
+    "techniques": [
+      "paper plane",
+      "launch"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:02.860–00:05.060"
+      }
+    ],
+    "duration": 2200,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 490, 750, 1950 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/send-flight"
+  },
+  {
+    "id": "letter-bin",
+    "title": "Delete letters",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 37,
+    "kind": "study",
+    "status": "refine",
+    "description": "Open a bin and pull the label into it one letter at a time.",
+    "tags": [
+      "button",
+      "tap",
+      "stagger",
+      "letter removal"
+    ],
+    "techniques": [
+      "stagger",
+      "letter removal"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:01.830–00:03.680"
+      }
+    ],
+    "duration": 1850,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 465, 860, 1650 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/letter-bin"
+  },
+  {
+    "id": "notification-swing",
+    "title": "Bell ring",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 38,
+    "kind": "study",
+    "status": "refine",
+    "description": "Ring the bell and pop a count above the right corner.",
+    "tags": [
+      "button",
+      "tap",
+      "bell swing",
+      "badge overshoot"
+    ],
+    "techniques": [
+      "bell swing",
+      "badge overshoot"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:00.980–00:02.980"
+      }
+    ],
+    "duration": 2000,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 420, 675, 1780 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/notification-swing"
+  },
+  {
+    "id": "claim-confetti",
+    "title": "Claim confetti",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 39,
+    "kind": "study",
+    "status": "refine",
+    "description": "Burst dark and orange confetti above a confirmation label.",
+    "tags": [
+      "button",
+      "tap",
+      "confetti",
+      "ballistic motion"
+    ],
+    "techniques": [
+      "confetti",
+      "ballistic motion"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:05.810–00:07.820"
+      }
+    ],
+    "duration": 2010,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 420, 720, 1450 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. Particle count and trajectories approximate the observed spread.",
+    "path": "library/buttons/claim-confetti"
+  },
+  {
+    "id": "sun-moon-track",
+    "title": "Day and night",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 40,
+    "kind": "variant",
+    "parent": "elastic-switch",
+    "status": "refine",
+    "description": "Slide a sun over the horizon and reveal a cratered moon and stars.",
+    "tags": [
+      "button",
+      "tap",
+      "toggle",
+      "celestial morph"
+    ],
+    "techniques": [
+      "toggle",
+      "celestial morph"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:02.940–00:05.140"
+      }
+    ],
+    "duration": 2200,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 260, 1000, 1930 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/sun-moon-track"
+  },
+  {
+    "id": "play-bars",
+    "title": "Play and pause",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 41,
+    "kind": "study",
+    "status": "refine",
+    "description": "Swap Play for a pause symbol and bouncing vertical bars.",
+    "tags": [
+      "button",
+      "tap",
+      "play pause",
+      "waveform"
+    ],
+    "techniques": [
+      "play pause",
+      "waveform"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:01.930–00:04.140"
+      }
+    ],
+    "duration": 2210,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 550, 1300, 2000 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/play-bars"
+  },
+  {
+    "id": "quantity-pill",
+    "title": "Quantity stepper",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 42,
+    "kind": "study",
+    "status": "refine",
+    "description": "Expand Add into a stepper and roll the count up twice.",
+    "tags": [
+      "button",
+      "tap",
+      "stepper",
+      "number roll"
+    ],
+    "techniques": [
+      "stepper",
+      "number roll"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:00.940–00:03.430"
+      }
+    ],
+    "duration": 2490,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 940, 1690, 2200 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/quantity-pill"
+  },
+  {
+    "id": "share-trio",
+    "title": "Share split",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 43,
+    "kind": "study",
+    "status": "refine",
+    "description": "Split one Share button into three circular targets.",
+    "tags": [
+      "button",
+      "tap",
+      "split",
+      "icon stagger"
+    ],
+    "techniques": [
+      "split",
+      "icon stagger"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:05.960–00:08.080"
+      }
+    ],
+    "duration": 2120,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 420, 900, 1720 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/share-trio"
+  },
+  {
+    "id": "search-type",
+    "title": "Search expand",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 44,
+    "kind": "study",
+    "status": "refine",
+    "description": "Open a search field and type a short query beside the magnifier.",
+    "tags": [
+      "button",
+      "tap",
+      "search reveal",
+      "typewriter"
+    ],
+    "techniques": [
+      "search reveal",
+      "typewriter"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:04.860–00:07.260"
+      }
+    ],
+    "duration": 2400,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 780, 1420, 2150 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/search-type"
+  },
+  {
+    "id": "reaction-drop",
+    "title": "Reaction picker",
+    "category": "Buttons",
+    "added": "2026-12-30",
+    "order": 45,
+    "kind": "study",
+    "status": "refine",
+    "description": "Lift a tray of reactions and drop a smile onto the button.",
+    "tags": [
+      "button",
+      "tap",
+      "reaction tray",
+      "selection",
+      "stagger"
+    ],
+    "techniques": [
+      "reaction tray",
+      "selection",
+      "stagger"
+    ],
+    "stack": [
+      "CSS",
+      "JavaScript",
+      "SVG"
+    ],
+    "sources": [
+      {
+        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+        "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+        "time": "00:03.870–00:06.760"
+      }
+    ],
+    "duration": 2890,
+    "color": "#ff5020",
+    "validation": "Offline Edge comparison in both modes at 480, 1090, 1570 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing.",
+    "path": "library/buttons/reaction-drop"
+  },
+  {
+    "id": "instagram-dhcsmf-xdhd",
+    "title": "36 ways to change a number",
+    "category": "Numbers",
+    "added": "2026-12-30",
+    "kind": "study",
+    "status": "refine",
+    "description": "A six-by-six grid of number animations. Select a cell to enlarge it or return to the grid.",
+    "tags": [
+      "numbers",
+      "counter",
+      "digits",
+      "typography",
+      "data visualization",
+      "loop",
+      "rolling digits",
+      "split flap",
+      "number transitions"
+    ],
+    "techniques": [
+      "Count Up",
+      "Odometer",
+      "Flip Card",
+      "Slot Machine",
+      "Digit Roll",
+      "Scramble",
+      "Motion Blur",
+      "Push Up",
+      "Pop",
+      "Retype",
+      "Stagger",
+      "Dot Matrix",
+      "7-Segment",
+      "Countdown",
+      "Progress",
+      "Ring",
+      "Gauge",
+      "Stopwatch",
+      "Price Drop",
+      "Delta Badge",
+      "Bar Labels",
+      "Sparkline",
+      "Big Count",
+      "Stepper",
+      "Like +1",
+      "Badge",
+      "Rating",
+      "Dice",
+      "Abacus",
+      "Tally",
+      "Scoreboard",
+      "Calendar",
+      "Elevator",
+      "Dial",
+      "Ruler",
+      "Particles"
+    ],
+    "stack": [
+      "Canvas 2D",
+      "JavaScript",
+      "CSS"
     ],
     "sources": [
       {
         "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
-        "creator": "unknown",
-        "time": "unknown"
+        "creator": "builtbyzeroth",
+        "time": "00:00.000–00:12.051"
       }
     ],
-    "duration": 0,
-    "color": "#666666",
-    "validation": "The required GPT-6.3 Astra session could not access playback because browser and execution tools were unavailable. No technique, timing, or implementation claimed.",
-    "path": "library/pending-references/instagram-dhcsmf-xdhd"
+    "duration": 6000,
+    "color": "#ef5025",
+    "validation": "Compared both previews in isolated Edge with muted public playback at seven points in the first cycle. Checked the repeat, keyboard, emulated touch, pause, restart, reduced motion, narrow and wide layouts, and adaptive limits. The typeface, fast digit sequences, blur, dial rotation and particle paths are estimates. Small cells enlarge on activation.",
+    "path": "library/numbers/instagram-dhcsmf-xdhd"
   },
   {
     "id": "instagram-dhf0ghetga9",
-    "title": "Instagram reference: Dhf0gHETGA9",
-    "category": "Pending References",
+    "title": "Focus dial",
+    "category": "Navigation",
     "added": "2026-12-30",
-    "kind": "study",
-    "status": "pending",
-    "description": "Reference queued for actual visual motion inspection and classification.",
+    "kind": "variant",
+    "parent": "orbit-menu",
+    "status": "refine",
+    "description": "Drag across eight tools to enlarge one, then pull farther to reveal its actions.",
     "tags": [
-      "instagram",
-      "pending reference"
+      "radial menu",
+      "command wheel",
+      "marking menu",
+      "fisheye",
+      "drag",
+      "nested actions",
+      "Instagram"
     ],
     "techniques": [
-      "unknown"
+      "clockwise stagger",
+      "angular magnification",
+      "radial submenus",
+      "traveling edge glow",
+      "masked text roll",
+      "outline pulse"
     ],
     "stack": [
-      "unknown"
+      "SVG",
+      "JavaScript",
+      "CSS"
     ],
     "sources": [
       {
         "url": "https://www.instagram.com/reel/Dhf0gHETGA9/",
         "creator": "uixalaminhasan",
-        "time": "unknown"
+        "time": "00:00.000–00:08.009"
       }
     ],
-    "duration": 0,
-    "color": "#666666",
-    "validation": "Source page metadata verified; moving footage could not be inspected in the required GPT-6.3 Astra session because browser and execution tools were unavailable. No technique, timing, or implementation claimed.",
-    "path": "library/pending-references/instagram-dhf0ghetga9"
-  },
-  {
-    "id": "reel-dhe3lchrsdh",
-    "title": "Instagram reference: Dhe3LcHRSDH",
-    "category": "Pending References",
-    "added": "2026-12-30",
-    "kind": "study",
-    "status": "pending",
-    "description": "Reference queued for actual visual motion inspection and classification.",
-    "tags": [
-      "instagram",
-      "pending reference"
-    ],
-    "techniques": [
-      "unknown"
-    ],
-    "stack": [
-      "unknown"
-    ],
-    "sources": [
-      {
-        "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
-        "creator": "unknown",
-        "time": "unknown"
-      }
-    ],
-    "duration": 0,
-    "color": "#666666",
-    "validation": "The required GPT-6.3 Astra session could not access playback because browser and execution tools were unavailable. No technique, timing, or implementation claimed.",
-    "path": "library/pending-references/reel-dhe3lchrsdh"
+    "duration": 8009,
+    "color": "#21bfff",
+    "validation": "Compared both previews in Edge with muted samples from the 8.009 s reel. Checked the stagger, Mail, Calendar actions, neutral return, Search actions and closing pulse. Mouse, keyboard, emulated touch, interruption, replay, reduced motion, narrow layout and adaptive limits passed. The replay omits the hand and captions. The glow, sector widths and text transitions are approximate.",
+    "path": "library/navigation/instagram-dhf0ghetga9"
   }
 ]

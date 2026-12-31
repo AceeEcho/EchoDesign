@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Load to check</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+.meter { width: 23px; height: 23px; border-radius: 50%; mask: radial-gradient(transparent 49%, black 53%) }
+</style>
+<button type="button" aria-label="Submit">
+  <span class="face"><span class="layer caption">Submit</span><span class="meter"></span><span class="layer done"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l6 6L20 6"/></svg></span></span>
+</button>
+<script>
+const query = new URLSearchParams(location.search)
+const color = query.get('color')
+if (/^[a-f0-9]{6}$/i.test(color)) {
+  document.documentElement.style.setProperty('--accent', '#' + color)
+}
+const value = query.get('duration')
+const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
+  ? Math.max(100, Math.min(20000, Number(value)))
+  : 2500
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const mix = (a, b, x) => a + (b - a) * x
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+const tint = x => 'color-mix(in srgb, var(--accent) ' + x * 100 + '%, var(--ink))'
+function place(target, x, y, scale = 1, angle = 0) {
+  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
+}
+function show(target, visibility) {
+  target.style.opacity = clamp(visibility)
+}
+const caption = document.querySelector('.caption')
+const meter = document.querySelector('.meter')
+const done = document.querySelector('.done')
+
+function draw(t) {
+  const p = pulse(t, 0, 290, 2170, 2500)
+  const success = pulse(t, 1330, 1460, 2100, 2260)
+  face.style.width = 84 - 47 * p + 'px'
+  face.style.background = tint(success)
+  show(caption, 1 - p * 2)
+  show(meter, p - success)
+  meter.style.background = 'conic-gradient(var(--accent) ' + ramp(t, 390, 1300) * 360 + 'deg, #393633 0)'
+  place(done, 0, 0, success * 1.15)
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 2500
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 1720 : fraction * 2500)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

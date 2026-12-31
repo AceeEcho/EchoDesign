@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Run a pair of diagonal highlights across a button before the corners sparkle.",
+    "The glint travels from the left edge at 2.4 s to the right by 2.8 s. Four stars peak in sequence from 2.8 to 3.5 s."
+  ],
+  "sourceWindow": "00:02.280–00:03.880",
+  "sourceFps": 30,
+  "cell": 9,
+  "centerPx": [
+    304,
+    285
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1600,
+  "comparisonOffsetsMs": [
+    376,
+    740,
+    1150
+  ],
+  "gesture": "hover"
+}

@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Flip the Buy button around a horizontal axis to reveal a thank-you message.",
+    "At 0.8 s the orange side is vertically compressed. It lands by 1 s and flips back around 2.2 s."
+  ],
+  "sourceWindow": "00:00.550–00:02.450",
+  "sourceFps": 30,
+  "cell": 15,
+  "centerPx": [
+    304,
+    405
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1900,
+  "comparisonOffsetsMs": [
+    250,
+    680,
+    1660
+  ],
+  "gesture": "tap"
+}

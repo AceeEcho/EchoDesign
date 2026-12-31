@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Expand Add into a stepper and roll the count up twice.",
+    "The control reaches about 90 px wide by 1.4 s. The count reaches two near 2 s and three near 2.6 s. The side controls withdraw by 3.4 s."
+  ],
+  "sourceWindow": "00:00.940–00:03.430",
+  "sourceFps": 30,
+  "cell": 33,
+  "centerPx": [
+    304,
+    765
+  ],
+  "restSizePx": [
+    64,
+    35
+  ],
+  "durationMs": 2490,
+  "comparisonOffsetsMs": [
+    940,
+    1690,
+    2200
+  ],
+  "gesture": "tap"
+}

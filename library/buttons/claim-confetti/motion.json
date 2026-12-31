@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Burst dark and orange confetti above a confirmation label.",
+    "The label changes just before 6 s. Flecks spread above the top edge, crest around 6.4 s and fall past both ends by 7.2 s."
+  ],
+  "sourceWindow": "00:05.810–00:07.820",
+  "sourceFps": 30,
+  "cell": 30,
+  "centerPx": [
+    637,
+    645
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2010,
+  "comparisonOffsetsMs": [
+    420,
+    720,
+    1450
+  ],
+  "gesture": "tap"
+}

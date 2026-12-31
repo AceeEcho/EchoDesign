@@ -1,0 +1,35 @@
+{
+  "id": "send-flight",
+  "title": "Send flight",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 36,
+  "kind": "study",
+  "status": "refine",
+  "description": "Launch a paper plane diagonally as the label changes to Sent.",
+  "tags": [
+    "button",
+    "tap",
+    "paper plane",
+    "launch"
+  ],
+  "techniques": [
+    "paper plane",
+    "launch"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:02.860–00:05.060"
+    }
+  ],
+  "duration": 2200,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 490, 750, 1950 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Open a search field and type a short query beside the magnifier.",
+    "The icon expands to a 96 px pill by 5.2 s. The query advances from two letters near 5.8 s to four at 6.2 s. The field folds back by 7.2 s."
+  ],
+  "sourceWindow": "00:04.860–00:07.260",
+  "sourceFps": 30,
+  "cell": 35,
+  "centerPx": [
+    526,
+    765
+  ],
+  "restSizePx": [
+    38,
+    35
+  ],
+  "durationMs": 2400,
+  "comparisonOffsetsMs": [
+    780,
+    1420,
+    2150
+  ],
+  "gesture": "tap"
+}

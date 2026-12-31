@@ -1,0 +1,42 @@
+{
+  "id": "instagram-dhf0ghetga9",
+  "title": "Focus dial",
+  "category": "Navigation",
+  "added": "2026-12-30",
+  "kind": "variant",
+  "parent": "orbit-menu",
+  "status": "refine",
+  "description": "Drag across eight tools to enlarge one, then pull farther to reveal its actions.",
+  "tags": [
+    "radial menu",
+    "command wheel",
+    "marking menu",
+    "fisheye",
+    "drag",
+    "nested actions",
+    "Instagram"
+  ],
+  "techniques": [
+    "clockwise stagger",
+    "angular magnification",
+    "radial submenus",
+    "traveling edge glow",
+    "masked text roll",
+    "outline pulse"
+  ],
+  "stack": [
+    "SVG",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhf0gHETGA9/",
+      "creator": "uixalaminhasan",
+      "time": "00:00.000–00:08.009"
+    }
+  ],
+  "duration": 8009,
+  "color": "#21bfff",
+  "validation": "Compared both previews in Edge with muted samples from the 8.009 s reel. Checked the stagger, Mail, Calendar actions, neutral return, Search actions and closing pulse. Mouse, keyboard, emulated touch, interruption, replay, reduced motion, narrow layout and adaptive limits passed. The replay omits the hand and captions. The glow, sector widths and text transitions are approximate."
+}

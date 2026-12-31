@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gooey split</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 82px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; background: none; }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+.bridge, .plus, .word { position: absolute; display: grid; place-items: center; border-radius: 30px }
+.plus { height: 33px; width: 33px; background: var(--accent); font-size: 22px }
+.word { height: 35px; background: var(--ink) }
+.bridge { width: 29px; height: 26px; left: 39px; background: linear-gradient(90deg, var(--ink), var(--accent)) }
+</style>
+<button type="button" aria-label="New">
+  <span class="face"><span class="bridge"></span><span class="plus">+</span><span class="word">New</span></span>
+</button>
+<script>
+const query = new URLSearchParams(location.search)
+const color = query.get('color')
+if (/^[a-f0-9]{6}$/i.test(color)) {
+  document.documentElement.style.setProperty('--accent', '#' + color)
+}
+const value = query.get('duration')
+const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
+  ? Math.max(100, Math.min(20000, Number(value)))
+  : 2000
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+function place(target, x, y, scale = 1, angle = 0) {
+  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
+}
+const bridge = document.querySelector('.bridge')
+const word = document.querySelector('.word')
+const plus = document.querySelector('.plus')
+
+function draw(t) {
+  const p = pulse(t, 0, 510, 1500, 2000)
+  word.style.width = 82 - 30 * p + 'px'
+  place(word, -18 * p, 0)
+  place(plus, 33 * p, 0, p, -145 * (1 - p))
+  bridge.style.transform = 'scaleY(' + (1 - ramp(p, 0.38, 0.82)) + ')'
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 2000
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 1100 : fraction * 2000)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerenter = event => {
+  if (event.pointerType === 'mouse') play()
+}
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Raise a rippling liquid surface through an outlined button and drain it.",
+    "A low wave appears at 5.6 s. The crest reaches the rim around 6 s and the fill drops through halfway near 7.4 s."
+  ],
+  "sourceWindow": "00:05.490–00:07.640",
+  "sourceFps": 30,
+  "cell": 12,
+  "centerPx": [
+    637,
+    285
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2150,
+  "comparisonOffsetsMs": [
+    340,
+    700,
+    1910
+  ],
+  "gesture": "hover"
+}

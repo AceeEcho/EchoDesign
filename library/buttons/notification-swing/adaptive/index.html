@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bell ring</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+svg { transform-origin: 50% 10% }
+.badge { position: absolute; right: -6px; top: -9px; width: 18px; height: 18px; background: var(--accent); border: 1.6px solid var(--paper); display: grid; place-items: center; font-size: 10px; border-radius: 50% }
+</style>
+<button type="button" aria-label="Notify">
+  <span class="face"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18l-3-4V9a6 6 0 0 0-12 0v5ZM10 21h4M12 3V1"/></svg>Notify<span class="badge">3</span></span>
+</button>
+<script>
+const query = new URLSearchParams(location.search)
+const color = query.get('color')
+if (/^[a-f0-9]{6}$/i.test(color)) {
+  document.documentElement.style.setProperty('--accent', '#' + color)
+}
+const value = query.get('duration')
+const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
+  ? Math.max(100, Math.min(20000, Number(value)))
+  : 2000
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const mix = (a, b, x) => a + (b - a) * x
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+function track(t, points) {
+  for (let i = 1; i < points.length; i++) {
+    const [start, from] = points[i - 1]
+    const [end, to] = points[i]
+    if (t <= end) return mix(from, to, ramp(t, start, end))
+  }
+  return points.at(-1)[1]
+}
+function place(target, x, y, scale = 1, angle = 0) {
+  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
+}
+const badge = document.querySelector('.badge')
+const bell = document.querySelector('svg')
+
+function draw(t) {
+  bell.style.transform = 'rotate(' + Math.sin(t / 55) * 23 * (1 - ramp(t, 290, 1100)) + 'deg)'
+  place(badge, 0, 0, track(t, [[0, 0], [240, 0], [420, 1.24], [620, 0.94], [730, 1], [1710, 1], [2000, 0]]))
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 2000
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 1100 : fraction * 2000)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

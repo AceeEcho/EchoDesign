@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Roll the letters upward in sequence to reveal an accent copy.",
+    "At 2.4 s the first letters have crossed halfway while the last remain white. A second roll from 3.5 to 4 s restores the label."
+  ],
+  "sourceWindow": "00:02.190–00:04.040",
+  "sourceFps": 30,
+  "cell": 13,
+  "centerPx": [
+    82,
+    405
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1850,
+  "comparisonOffsetsMs": [
+    240,
+    690,
+    1480
+  ],
+  "gesture": "hover"
+}

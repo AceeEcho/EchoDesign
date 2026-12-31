@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Shake the login pill sideways and flash an orange rejection.",
+    "At 1.8 s the orange button is displaced roughly 7 px right. It oscillates toward center, holds the error label and resets near 3.6 s."
+  ],
+  "sourceWindow": "00:01.530–00:03.730",
+  "sourceFps": 30,
+  "cell": 24,
+  "centerPx": [
+    637,
+    525
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2200,
+  "comparisonOffsetsMs": [
+    270,
+    720,
+    2090
+  ],
+  "gesture": "tap"
+}

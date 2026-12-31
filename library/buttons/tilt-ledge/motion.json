@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Tilt the pill across a bright lower edge as the pointer crosses it.",
+    "The left rim rises around 2.2 s. The visible ledge moves from the right to the left between 2.4 and 3.2 s and recedes by 3.8 s."
+  ],
+  "sourceWindow": "00:01.760–00:03.810",
+  "sourceFps": 30,
+  "cell": 5,
+  "centerPx": [
+    526,
+    165
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2050,
+  "comparisonOffsetsMs": [
+    455,
+    1090,
+    1680
+  ],
+  "gesture": "hover"
+}

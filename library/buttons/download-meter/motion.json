@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Fill a download button behind a percentage and swap in a check.",
+    "The counter reads about 17% at 6.2 s, 66% at 6.6 s and 99% at 7 s. Confirmation appears near 7.2 s and clears by 8.2 s."
+  ],
+  "sourceWindow": "00:05.650–00:08.250",
+  "sourceFps": 30,
+  "cell": 20,
+  "centerPx": [
+    193,
+    525
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2600,
+  "comparisonOffsetsMs": [
+    950,
+    1550,
+    2320
+  ],
+  "gesture": "tap"
+}

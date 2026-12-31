@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Squeeze the wordmark left and separate a round plus button.",
+    "An orange lobe emerges around 3.6 s. A gap opens by 3.8 s and closes around 5 s as the plus shrinks."
+  ],
+  "sourceWindow": "00:03.380–00:05.380",
+  "sourceFps": 30,
+  "cell": 18,
+  "centerPx": [
+    637,
+    405
+  ],
+  "restSizePx": [
+    82,
+    35
+  ],
+  "durationMs": 2000,
+  "comparisonOffsetsMs": [
+    260,
+    720,
+    1620
+  ],
+  "gesture": "hover"
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spotlight</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; overflow: hidden; }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+.spot { width: 41px; height: 41px; border-radius: 50%; background: var(--accent) }
+</style>
+<button type="button" aria-label="Look">
+  <span class="face"><span class="spot"></span><span class="layer ">Look</span></span>
+</button>
+<script>
+const duration = 2500
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const mix = (a, b, x) => a + (b - a) * x
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+function track(t, points) {
+  for (let i = 1; i < points.length; i++) {
+    const [start, from] = points[i - 1]
+    const [end, to] = points[i]
+    if (t <= end) return mix(from, to, ramp(t, start, end))
+  }
+  return points.at(-1)[1]
+}
+function place(target, x, y, scale = 1, angle = 0) {
+  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
+}
+const spot = document.querySelector('.spot')
+
+function draw(t) {
+  const x = track(t, [[0, -52], [370, -35], [1230, 32], [1460, 32], [2180, -19], [2500, -17]])
+  place(spot, x, 4, pulse(t, 0, 290, 2200, 2500))
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 2500
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 1375 : fraction * 2500)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerenter = event => {
+  if (event.pointerType === 'mouse') play()
+}
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

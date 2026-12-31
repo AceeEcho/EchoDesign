@@ -1,0 +1,34 @@
+{
+  "id": "echo-rings",
+  "title": "Echo rings",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 15,
+  "kind": "study",
+  "status": "refine",
+  "description": "Send three fading pill outlines outward in succession.",
+  "tags": [
+    "button",
+    "tap",
+    "concentric outlines",
+    "stagger"
+  ],
+  "techniques": [
+    "concentric outlines",
+    "stagger"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:01.030–00:02.730"
+    }
+  ],
+  "duration": 1700,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 600, 910, 1350 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

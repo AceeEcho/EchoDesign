@@ -1,0 +1,34 @@
+{
+  "id": "plus-split",
+  "title": "Gooey split",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 27,
+  "kind": "study",
+  "status": "refine",
+  "description": "Squeeze the wordmark left and separate a round plus button.",
+  "tags": [
+    "button",
+    "hover",
+    "pill fission",
+    "elastic bridge"
+  ],
+  "techniques": [
+    "pill fission",
+    "elastic bridge"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:03.380–00:05.380"
+    }
+  ],
+  "duration": 2000,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 260, 720, 1620 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. The neck uses a shrinking gradient bridge."
+}

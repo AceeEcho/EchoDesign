@@ -1,0 +1,35 @@
+{
+  "id": "paired-border",
+  "title": "Border draw",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 17,
+  "kind": "study",
+  "status": "refine",
+  "description": "Draw two matching arcs from opposite corners of a capsule.",
+  "tags": [
+    "button",
+    "hover",
+    "stroke dash",
+    "perimeter trace"
+  ],
+  "techniques": [
+    "stroke dash",
+    "perimeter trace"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:03.120–00:05.430"
+    }
+  ],
+  "duration": 2310,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 470, 920, 2030 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

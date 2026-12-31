@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Pop a heart and roll the last digit from eight to nine.",
+    "The heart compresses near 4.8 s, overshoots at 5 s and releases small dots and hearts. The count settles by 5.2 s and resets around 7 s."
+  ],
+  "sourceWindow": "00:04.720–00:07.120",
+  "sourceFps": 30,
+  "cell": 25,
+  "centerPx": [
+    82,
+    645
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2400,
+  "comparisonOffsetsMs": [
+    320,
+    750,
+    2230
+  ],
+  "gesture": "tap"
+}

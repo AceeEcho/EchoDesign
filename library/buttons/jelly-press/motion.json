@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Squash the pill wide, then spring through a taller orange pose.",
+    "At 4.13 s the pill is roughly 115% wide and 76% high. The shape reverses near 4.33 s and settles near 4.8 s."
+  ],
+  "sourceWindow": "00:03.930–00:04.930",
+  "sourceFps": 30,
+  "cell": 3,
+  "centerPx": [
+    304,
+    165
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1000,
+  "comparisonOffsetsMs": [
+    200,
+    420,
+    800
+  ],
+  "gesture": "tap"
+}

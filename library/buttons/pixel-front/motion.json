@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Spread an irregular band of square pixels across the pill.",
+    "At 1.4 s scattered blocks cover the left half. Solid orange arrives by 1.8 s. A dark wave follows from 2.6 to 3.2 s."
+  ],
+  "sourceWindow": "00:01.130–00:03.180",
+  "sourceFps": 30,
+  "cell": 10,
+  "centerPx": [
+    415,
+    285
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2050,
+  "comparisonOffsetsMs": [
+    320,
+    850,
+    1710
+  ],
+  "gesture": "hover"
+}

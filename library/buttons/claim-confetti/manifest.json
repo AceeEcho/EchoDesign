@@ -1,0 +1,34 @@
+{
+  "id": "claim-confetti",
+  "title": "Claim confetti",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 39,
+  "kind": "study",
+  "status": "refine",
+  "description": "Burst dark and orange confetti above a confirmation label.",
+  "tags": [
+    "button",
+    "tap",
+    "confetti",
+    "ballistic motion"
+  ],
+  "techniques": [
+    "confetti",
+    "ballistic motion"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:05.810–00:07.820"
+    }
+  ],
+  "duration": 2010,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 420, 720, 1450 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing. Particle count and trajectories approximate the observed spread."
+}

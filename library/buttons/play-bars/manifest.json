@@ -1,0 +1,35 @@
+{
+  "id": "play-bars",
+  "title": "Play and pause",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 41,
+  "kind": "study",
+  "status": "refine",
+  "description": "Swap Play for a pause symbol and bouncing vertical bars.",
+  "tags": [
+    "button",
+    "tap",
+    "play pause",
+    "waveform"
+  ],
+  "techniques": [
+    "play pause",
+    "waveform"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:01.930–00:04.140"
+    }
+  ],
+  "duration": 2210,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 550, 1300, 2000 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

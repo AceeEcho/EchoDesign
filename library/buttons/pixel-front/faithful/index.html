@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel fill</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; overflow: hidden; }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+canvas { width: 84px; height: 35px; image-rendering: pixelated }
+</style>
+<button type="button" aria-label="Start">
+  <span class="face"><canvas width="21" height="9"></canvas><span class="layer ">Start</span></span>
+</button>
+<script>
+const duration = 2050
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+
+const ctx = document.querySelector('canvas').getContext('2d')
+
+function draw(t) {
+  ctx.clearRect(0, 0, 21, 9)
+  ctx.fillStyle = getComputedStyle(face).getPropertyValue('--accent').trim()
+  for (let y = 0; y < 9; y++) {
+    for (let x = 0; x < 21; x++) {
+      const delay = x * 21 + 105 * (1 + Math.sin(x * 71 + y * 37))
+      if (t >= delay && t < delay + 1390) ctx.fillRect(x, y, 1, 1)
+    }
+  }
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 2050
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 320 : fraction * 2050)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerenter = event => {
+  if (event.pointerType === 'mouse') play()
+}
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>
