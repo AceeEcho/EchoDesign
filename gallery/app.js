@@ -20,7 +20,7 @@ const icons={
 }
 const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(n=>n.innerHTML=icon(n.dataset.i))
-const collection=$('#collection'),query=$('input'),dialog=$('dialog'),panel=$('#panel')
+const collection=$('#collection'),query=$('input'),sort=$('#sort'),dialog=$('dialog'),panel=$('#panel')
 let items=[],category='All',favorites=false,entry,mode,tab,color,duration,version=0
 const saved=new Set(JSON.parse(localStorage.getItem('echo.likes')||'[]'))
 function btn(name,label,action){
@@ -54,10 +54,12 @@ function frame(x,custom=false){
 function render(){
  const words=query.value.toLowerCase().trim().split(/\s+/)
  const visible=items.filter(x=>(!favorites||saved.has(x.id))&&(category==='All'||category===x.category)&&words.every(w=>JSON.stringify(Object.values(x)).toLowerCase().includes(w)))
- switch($('select').selectedIndex){
-  case 1:visible.reverse();break
-  case 2:visible.sort((a,b)=>a.title.localeCompare(b.title));break
-  case 3:visible.sort((a,b)=>a.duration-b.duration)
+ // The registry is newest first. Filtering preserves its date and batch order.
+ switch(sort.value){
+  case 'newest':break
+  case 'oldest':visible.reverse();break
+  case 'title':visible.sort((a,b)=>a.title.localeCompare(b.title,'en'));break
+  case 'duration':visible.sort((a,b)=>(a.duration??Infinity)-(b.duration??Infinity))
  }
  $('.count').textContent=visible.length
  $('.empty').hidden=visible.length>0
@@ -88,7 +90,7 @@ function page(fav){
 }
 $('#favorites').onclick=()=>page(true)
 $('#library').onclick=$('#clear').onclick=()=>page(false)
-query.oninput=$('select').onchange=render
+query.oninput=sort.onchange=render
 for(const view of ['list','grid'])$('#'+view).onclick=()=>{
  collection.classList.toggle('list',view==='list')
  for(const v of ['list','grid']){

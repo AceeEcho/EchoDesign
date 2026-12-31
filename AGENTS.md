@@ -8,7 +8,13 @@ When the owner sends design inspiration for EchoDesign, pass the original links 
 
 Use this handoff in a fresh task:
 
-> Work in AceeEcho/EchoDesign. Read AGENTS.md on main and follow the linked procedures. Inspect the actual motion for every distinct technique in these sources unless my notes narrow the selection. Produce both implementations, verify them, submit through a PR, enable GitHub squash auto-merge and verify the published gallery. Report the PR, stable IDs, comparison limitations and pending items. Sources and notes follow.
+> Work in AceeEcho/EchoDesign. Read AGENTS.md on main and follow the linked procedures. Inspect the actual motion for every distinct technique in these sources unless my notes narrow the selection. Build working controls in both modes and verify their state changes and motion in a browser. Submit through a PR, enable GitHub squash auto-merge and verify the published gallery. Report the PR, stable IDs, comparison limitations and pending items. Sources and notes follow.
+
+## Interaction first
+
+In both Faithful and Adaptive, implement what the user can do. Each action changes local state and the motion shows that change. For example, each press of + or − changes the current quantity by one. The result stays put until the user acts again. Never script the next press or reset the value when an animation ends.
+
+Hover may track the pointer but must never stand in for activation. Reserve autonomous playback for inherently autonomous effects or a separate, clearly labeled, opt-in demo. Keep sample actions offline and free of external side effects. Follow [recreation](instructions/recreation.md) and record [browser evidence](instructions/validation.md) for both modes.
 
 ## Route by intent
 
