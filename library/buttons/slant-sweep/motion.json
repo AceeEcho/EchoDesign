@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Sweep color across the label behind a slanted edge.",
+    "The front covers about 70% by 4.4 s. At 5.8 s the trailing wedge remains on the right before clearing."
+  ],
+  "sourceWindow": "00:04.150–00:06.000",
+  "sourceFps": 30,
+  "cell": 7,
+  "centerPx": [
+    82,
+    285
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1850,
+  "comparisonOffsetsMs": [
+    245,
+    780,
+    1650
+  ],
+  "gesture": "hover"
+}

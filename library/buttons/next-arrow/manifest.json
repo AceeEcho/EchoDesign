@@ -1,0 +1,35 @@
+{
+  "id": "next-arrow",
+  "title": "Arrow slide",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 23,
+  "kind": "study",
+  "status": "refine",
+  "description": "Shift the arrow right as the outline expands slightly.",
+  "tags": [
+    "button",
+    "hover",
+    "arrow translation",
+    "expansion"
+  ],
+  "techniques": [
+    "arrow translation",
+    "expansion"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:01.320–00:02.740"
+    }
+  ],
+  "duration": 1420,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 390, 670, 1260 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

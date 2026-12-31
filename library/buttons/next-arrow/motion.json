@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Shift the arrow right as the outline expands slightly.",
+    "Near 1.6 s the arrow turns orange and moves about 4 px right. The label stays nearly still until the outline contracts around 2.6 s."
+  ],
+  "sourceWindow": "00:01.320–00:02.740",
+  "sourceFps": 30,
+  "cell": 14,
+  "centerPx": [
+    193,
+    405
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1420,
+  "comparisonOffsetsMs": [
+    390,
+    670,
+    1260
+  ],
+  "gesture": "hover"
+}

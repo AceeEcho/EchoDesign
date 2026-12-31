@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Open a bin and pull the label into it one letter at a time.",
+    "The lid tilts around 2 s and successive letters lift toward it through 2.6 s. Only the bin remains by 2.8 s. The word returns near 3.5 s."
+  ],
+  "sourceWindow": "00:01.830–00:03.680",
+  "sourceFps": 30,
+  "cell": 28,
+  "centerPx": [
+    415,
+    645
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1850,
+  "comparisonOffsetsMs": [
+    465,
+    860,
+    1650
+  ],
+  "gesture": "tap"
+}

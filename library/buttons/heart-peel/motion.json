@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Peel the right edge back to uncover a heart.",
+    "The seam moves from the tip near 5.4 s to just right of center by 5.8 s. A pale curved flap projects about 12 px above the button until it folds shut near 7 s."
+  ],
+  "sourceWindow": "00:05.300–00:07.210",
+  "sourceFps": 30,
+  "cell": 16,
+  "centerPx": [
+    415,
+    405
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1910,
+  "comparisonOffsetsMs": [
+    350,
+    850,
+    1720
+  ],
+  "gesture": "hover"
+}

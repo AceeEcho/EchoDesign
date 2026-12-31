@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>36 Ways to Change a Number</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #171312; background: #f2ede1; font-family: Arial, sans-serif }
+  main { width: 100vw; height: 100dvh; display: grid; grid-template-rows: auto 1fr;
+    max-width: min(100vw, max(82vh, 340px)); margin: auto; padding: min(4vh, 4vw); gap: min(3vh, 3vw) }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 4px }
+  h1 { margin: 0; font-size: min(5vw, 4.1vh); letter-spacing: -.045em }
+  button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; z-index: 1 }
+  #play { width: clamp(24px, 5vh, 44px); aspect-ratio: 1; border-radius: 50%; display: grid;
+    place-items: center; background: #171312; color: #fff }
+  #play::before { content: ""; height: 34%; width: 13%; border-inline: .17em solid }
+  #play[aria-label="Play"]::before { width: 0; height: 0; border: .34em solid transparent;
+    border-left: .55em solid; transform: translateX(28%) }
+  #grid { display: grid; grid-template: repeat(6, 1fr) / repeat(6, 1fr);
+    border: solid #dcd6c9; border-width: 1px 0 0 1px; min-height: 0 }
+  #grid.solo { grid-template: 1fr / 1fr }
+  #grid button { border: solid #dcd6c9; border-width: 0 1px 1px 0; min-width: 0; min-height: 0;
+    position: relative; text-align: left; font-size: min(1.64vw, 1.32vh); font-weight: 500 }
+  @media (hover: hover) { #grid button:hover { background: #fffcf580 } }
+  canvas { position: absolute; width: 100%; height: 70%; left: 0; top: 13% }
+  span, small { position: absolute; left: 7%; white-space: nowrap }
+  small { top: 6%; color: #746f66; font-variant-numeric: tabular-nums }
+  span { bottom: 6% }
+  #grid.solo button { font-size: min(5vw, 4vh) }
+  #grid.solo span::after { content: "  ↙"; color: var(--accent) }
+  @media (min-aspect-ratio: 6/5) {
+    main { max-width: 116vh }
+    #grid button { font-size: min(1.7vw, 1.65vh) }
+  }
+  @media (max-aspect-ratio: 2/3) {
+    #grid button { font-size: 1.99vw }
+    main { height: min(100dvh, 172vw); margin-block: max(0px, 50dvh - 86vw) }
+  }
+  @media (max-height: 340px), (max-width: 340px) {
+    main { max-width: min(100vw, 170vh); padding: 4px; gap: 3px }
+    h1 { font-size: min(5.4vw, 6vh) }
+    #grid:not(.solo) small { display: none }
+    #grid:not(.solo) canvas { height: 78%; top: 0 }
+    #grid:not(.solo) span { font-size: min(1.98vw, 2.6vh); left: 4%; bottom: 2% }
+  }
+</style>
+<main>
+  <header><h1>36 Ways to Change a Number</h1><button id="play"></button></header>
+  <div id="grid"></div>
+</main>
+<script>
+'use strict'
+
+const params = new URLSearchParams(location.search)
+const color = params.get('color')
+const speed = Number(params.get('duration'))
+const effect = Number(params.get('effect'))
+const accent = /^[a-f0-9]{6}$/i.test(color) ? '#' + color : '#ef5025'
+const duration = params.get('duration')?.trim() && Number.isFinite(speed)
+  ? Math.min(20000, Math.max(100, speed)) : 6000
+let selected = Number.isInteger(effect) && effect >= 1 && effect <= 36 ? effect - 1 : -1
+
+document.documentElement.style.setProperty('--accent', accent)
+const ink = '#171312', paper = '#f2ede1', track = '#ded8cd', white = '#fffdf8'
+const pi = Math.PI, turn = 2 * pi
+const clamp = v => Math.min(1, Math.max(0, v))
+const mix = (a, b, p) => a + (b - a) * p
+const ramp = (t, start, end) => clamp((t - start) / (end - start))
+const smooth = p => p * p * (3 - 2 * p)
+const padded = (v, n = 2) => String(v).padStart(n, '0')
+const grouped = v => Math.round(v).toLocaleString('en-US')
+const wrap = t => (t + 6) % 6
+
+// Timing anchors are in seconds on the six-second board clock.
+function sample(t, ...points) {
+  for (let i = 2; i < points.length; i += 2) {
+    if (t <= points[i]) return mix(points[i-1], points[i+1], ramp(t, points[i-2], points[i]))
+  }
+  return points.at(-1)
+}
+
+let ctx
+function text(value, x, y, size, color = ink, weight = 700, align = 'center') {
+  ctx.fillStyle = color
+  ctx.font = weight + ' ' + size + 'px "Segoe UI", Arial, sans-serif'
+  ctx.textAlign = align
+  ctx.textBaseline = 'middle'
+  ctx.fillText(value, x, y - size * .04)
+}
+function box(x, y, w, h, r, fill, stroke, width = 1.3) {
+  ctx.beginPath()
+  ctx.roundRect(x, y, w, h, r)
+  if (fill) { ctx.fillStyle = fill; ctx.fill() }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke() }
+}
+function line(x, y, x2, y2, color = ink, width = 1) {
+  ctx.beginPath()
+  ctx.moveTo(x, y)
+  ctx.lineTo(x2, y2)
+  ctx.strokeStyle = color
+  ctx.lineWidth = width
+  ctx.stroke()
+}
+function arc(x, y, r, color, width = 0, start = -pi/2, sweep = turn) {
+  ctx.beginPath()
+  ctx.arc(x, y, r, start, start + sweep)
+  if (width) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.stroke() }
+  else { ctx.fillStyle = color; ctx.fill() }
+}
+function clipped(x, y, w, h, draw) {
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(x, y, w, h)
+  ctx.clip()
+  draw()
+  ctx.restore()
+}
+function fade(alpha, draw) {
+  ctx.save()
+  ctx.globalAlpha *= clamp(alpha)
+  draw()
+  ctx.restore()
+}
+function triangle(x, y, direction, size = 4) {
+  ctx.fillStyle = accent
+  ctx.beginPath()
+  ctx.moveTo(x-size, y + direction*size*.7)
+  ctx.lineTo(x+size, y + direction*size*.7)
+  ctx.lineTo(x, y - direction*size)
+  ctx.fill()
+}
+function roll(value, x, y, size, color = ink, height = size, digits = true) {
+  const base = Math.floor(value), offset = value - base
+  const width = size * (digits ? 1.08 : 2.1)
+  clipped(x-width/2, y-height/2, width, height, () => {
+    for (const k of [0, 1]) {
+      const digit = digits ? (base+k+100)%10 : base+k
+      fade(1 - Math.abs(k-offset)*.6, () => text(digit, x, y + (k-offset)*height, size, color))
+    }
+  })
+}
+
+// Mechanical counters
+function countUp(t) {
+  const n = Math.round(sample(t, 0,36, .88,36, 1.12,32, 1.48,23, 1.85,19, 2.1,18,
+    3.9,18, 4.22,25, 4.4,29, 4.8,35, 5.1,36))
+  text(n, 0, 0, 36, ink, 700)
+  line(-28, 20, 28, 20, track, 1.5)
+  line(-28, 20, -28 + n*56/36, 20, accent, 1.5)
+}
+function odometer(t) {
+  const value = sample(t, 0,136, .32,136, 1.48,128, 3.32,128, 4.48,136)
+  box(-39,-17,78,34,4,null,ink)
+  for (let i=0; i<4; i++) {
+    const x = (i-1.5)*18
+    box(x-8,-13,16,26,2,i===3 ? accent : ink)
+    const divisor = 10**(3-i)
+    const next = Math.floor(value/divisor)
+    roll(next + Math.max(0, value%divisor - divisor + 1), x, 0, 16, white, 25)
+  }
+}
+function flip(t) {
+  for (let i=0; i<2; i++) {
+    const x = i ? 17 : -17
+    const p = ramp(wrap(t - i*.14), 2.18, 2.44) - ramp(wrap(t - i*.14), 5.18, 5.44)
+    const old = i ? 9 : 0, next = i ? 0 : 1
+    box(x-15,-20,30,40,4,ink)
+    clipped(x-15,-20,30,20,()=>text(next,x,0,29,white))
+    clipped(x-15,0,30,20,()=>text(old,x,0,29,white))
+    ctx.save()
+    ctx.translate(x,0)
+    ctx.scale(1, Math.max(.001, Math.abs(Math.cos(pi*p))))
+    const top = p < .5
+    clipped(-15,top ? -20 : 0,30,20,()=>{
+      box(-15,-20,30,40,4,'#241e1d')
+      text(top ? old : next,0,0,29,white)
+    })
+    ctx.restore()
+    line(x-15,0,x+15,0,paper,.9)
+  }
+}
+function slot(t) {
+  box(-37,-17,74,34,6,null,ink)
+  for (let i=0; i<3; i++) {
+    const x = (i-1)*23, digit = [1,2,8][i]
+    const p = ramp(t,.88,1.7+i*.22)
+    const back = ramp(t,3.88,4.7+(2-i)*.22)
+    const value = digit + (27-digit)*(1-(1-p)**1.5) - (27-digit)*(1-(1-back)**1.5)
+    roll(value,x,0,19,t>2.75 && t<3.85 ? accent : ink,23)
+    if (i) line(x-11,-15,x-11,15,track)
+  }
+}
+function money(t) {
+  text('$',-34,0,22,accent,800)
+  text(',',-12,0,22)
+  for (let i=0;i<4;i++) {
+    const start = .29+i*.09
+    const p = smooth(ramp(t,start,start+.46)) - smooth(ramp(t,start+3,start+3.46))
+    const from = [2,4,8,0][i], to = [3,1,5,0][i]
+    roll(mix(from,to,p),[-20,-2,12,26][i],0,22)
+  }
+}
+function scramble(t) {
+  const a = '2026', b = '8341'
+  for (let i=0;i<4;i++) {
+    const x = (i-1.5)*19
+    const phase = wrap(t-2.12)
+    const changing = phase%3 < .4+i*.22
+    const digit = changing ? (Math.floor(phase*24)*7 + i*3+7)%10 : (phase<3 ? b : a)[i]
+    text(digit,x,0,25,changing ? accent : ink)
+    line(x-7,17,x+7,17,track)
+  }
+}
+
+// Type transitions
+function motionBlur(t) {
+  const p = smooth(ramp(t,2.42,2.8)) - smooth(ramp(t,5.42,5.8))
+  const blur = Math.sin(p*pi)
+  for (const [n,y] of [[42,-15*p],[47,15*(1-p)]]) {
+    if (Math.abs(y)>=15) continue
+    const alpha = 1-Math.abs(y)/15
+    if (blur < .02) text(n,0,y,34,ink,800)
+    else for (let j=-5;j<=5;j++) fade(alpha*.22,()=>text(n,0,y+j*blur*1.3,34,ink,800))
+  }
+}
+function push(t) {
+  const p = smooth(ramp(t,1.13,1.41)) - smooth(ramp(t,4.13,4.41))
+  roll(7+p,0,0,40,ink,44)
+  triangle(26,0,p>.5 ? 1 : -1,3)
+}
+function pop(t) {
+  const phase = wrap(t-.34), q = phase%3
+  const scale = sample(q,0,1, .05,.65, .16,1.28, .28,.94, .39,1)
+  if (q < .46) fade(1-q/.46,()=>arc(0,0,16+q*40,accent,1))
+  text(phase<3 ? 25 : 24,0,0,32*scale,ink,800)
+}
+function retype(t) {
+  const phase = wrap(t-2.22), q = phase%3
+  const before = phase<3 ? '2048' : '1024', after = phase<3 ? '1024' : '2048'
+  const count = q<.34 ? 4-Math.floor(q/.085) : Math.min(4, Math.floor((q-.34)/.104))
+  text((q<.34 ? before : after).slice(0,count),-34,0,25,ink,700,'left')
+  if (q<.84 || q%.85<.48) line(-34+count*15.2,-15,-34+count*15.2,15,accent,1.6)
+}
+function stagger(t) {
+  for (let i=0;i<3;i++) {
+    const q = wrap(t-1.39-i*.075), p = ramp(q%3,0,.28)
+    const first = q<3 ? '256' : '128', second = q<3 ? '128' : '256'
+    const y = Math.sin(pi*p)
+    ctx.save()
+    ctx.translate((i-1)*20,y*13)
+    ctx.rotate(y*.26)
+    fade(1-.85*y,()=>text((p<.5 ? first : second)[i],0,0,31,ink,800))
+    ctx.restore()
+  }
+}
+
+const dotRows = [
+  [14,17,19,21,25,17,14],[4,12,4,4,4,4,14],[14,17,1,2,4,8,31],[30,1,1,14,1,1,30],
+  [2,6,10,18,31,2,2],[31,16,16,30,1,1,30],[6,8,16,30,17,17,14],[31,1,2,4,8,8,8],
+  [14,17,17,14,17,17,14],[14,17,17,15,1,2,12]
+]
+function dotMatrix(t) {
+  const phase = wrap(t-.19)
+  for (let i=0;i<2;i++) {
+    for (let row=0;row<7;row++) {
+      const digit = ((phase-i*.13-row*.045+6)%6 < 3 ? '19' : '36')[i]
+      for (let col=0;col<5;col++) {
+        const lit = dotRows[digit][row] & (1<<col)
+        arc((i-.5)*25 + (2-col)*4.1, (row-3)*4.35, 1.39, lit ? ink : track)
+      }
+    }
+  }
+}
+function segments(t) {
+  const n = Math.round(sample(t,0,28, .4,28, 1.48,36, 3.48,36, 4.58,28))
+  const bars = [[-5,-14,5,-14],[8,-11,8,-3],[8,3,8,11],[-5,14,5,14],
+    [-8,3,-8,11],[-8,-11,-8,-3],[-5,0,5,0]]
+  const masks = [63,6,91,79,102,109,125,7,127,111]
+  ctx.lineCap = 'round'
+  for (let i=0;i<2;i++) {
+    const x = (i-.5)*22, mask = masks[String(n)[i]]
+    bars.forEach(([x1,y1,x2,y2],k)=>line(x+x1,y1,x+x2,y2,mask & (1<<k) ? accent : track,3))
+  }
+}
+
+// Indicators
+function ring(value, fraction) {
+  arc(0,0,20,track,3.3)
+  ctx.lineCap = 'round'
+  arc(0,0,20,accent,3.3,-pi/2,turn*fraction)
+  text(value,0,0,String(value).length>2 ? 14 : 18)
+}
+function countdown(t) {
+  const n = Math.round(sample(t,0,6, .7,3, 2.36,3, 2.6,5, 2.94,10, 5.28,10, 6,6))
+  ring(n,n/10)
+}
+function progress(t) {
+  const n = Math.round(sample(t,0,100, 1.5,100, 1.85,86, 2.2,41, 2.6,24,
+    4.5,24, 4.8,35, 5.35,93, 5.68,100))
+  text(n+'%',39,-10,16,ink,700,'right')
+  box(-36,6,72,6,3,track)
+  box(-36,6,72*n/100,6,3,accent)
+}
+function percent(t) {
+  const n = Math.round(sample(t,0,72, .55,72, .83,60, 1.12,33, 1.48,18,
+    3.5,18, 3.65,21, 4,47, 4.22,64, 4.5,72))
+  ring(n+'%',n/100)
+}
+function spoke(angle, start, end, color, width=1) {
+  const cos = Math.cos(angle), sin = Math.sin(angle)
+  line(cos*start,sin*start,cos*end,sin*end,color,width)
+}
+function gauge(t) {
+  const n = Math.round(sample(t,0,38, .3,40, 2.27,40, 2.48,73, 2.6,112, 2.83,126, 3.24,120,
+    5.25,120, 5.52,65, 5.75,33, 6,38))
+  ctx.translate(0,9)
+  const angle = pi + n*pi/160
+  arc(0,0,25,track,1.4,pi,pi)
+  arc(0,0,25,accent,1.4,pi,angle-pi)
+  for(let i=0;i<=10;i++) spoke(pi+i*pi/10,i%5 ? 22 : 19,25,ink,.8)
+  spoke(angle,0,20,ink,1.7)
+  arc(0,0,3,accent)
+  text(n,0,13,11)
+}
+function watch(t) {
+  const n = sample(t,0,0, 1.5,0, 1.85,5, 2.2,28, 2.48,41, 2.6,43, 2.85,45,
+    4.5,45, 4.8,41, 5.35,9, 5.75,0)
+  ctx.translate(0,-5)
+  box(-3,-25,6,5,1,ink)
+  arc(0,0,19,ink,1.7)
+  for(let i=0;i<12;i++) spoke(i*turn/12,16,18,ink,.6)
+  spoke(turn*n/60-pi/2,-4,16,accent,1.5)
+  arc(0,0,2.3,ink)
+  text('0:'+padded(Math.round(n)),0,29,11)
+}
+
+// Commerce and data
+function price(t) {
+  const p = ramp(t,2.2,2.58)-ramp(t,5.04,5.35)
+  const x = mix(-27,0,p)
+  text('$29',x,0,mix(13,23,p),p>.8 ? ink : '#786f67')
+  fade(1-p,()=>{
+    line(x-12,0,x+12,0,ink,1.5)
+    text('$19',12,-p*12,23,accent,800)
+  })
+}
+function delta(t) {
+  const n = sample(t,0,1284, 1.24,1284, 1.48,1277, 1.85,1230, 2.2,1146,
+    3.5,1146, 3.64,1194, 4,1267, 4.35,1284)
+  text(grouped(n),0,-8,21,ink,800)
+  box(-20,8,40,14,7,null,track,1)
+  const p = 1-ramp(t,1.22,1.42)+ramp(t,4.27,4.46)
+  fade(p,()=>{
+    box(-20,8,40,14,7,accent)
+    text('▲ 12%',0,15,8,white)
+  })
+}
+function bars(t) {
+  for (let i=0;i<4;i++) {
+    const start = [38,30,56,70][i], end = [20,34,26,40][i]
+    const phase = wrap(t+.09-i*.042)
+    const p = smooth(ramp(phase,0,.46))-smooth(ramp(phase,3,3.46))
+    const n = Math.round(mix(start,end,p)), x = (i-1.5)*17, h = n*.58
+    box(x-5.5,22-h,11,h,0,i===3 ? accent : ink)
+    text(n,x,16-h,7,ink,500)
+  }
+  line(-34,23,34,23,track)
+}
+function sparkline(t) {
+  const p = smooth(ramp(t,2.13,2.61))-smooth(ramp(t,5.13,5.61))
+  const n = Math.round(mix(36,58,p))
+  const y = [7,2,5,0,2,-3,mix(0,-5,p),mix(-1,-13,p)]
+  ctx.beginPath()
+  y.forEach((v,i)=>ctx.lineTo(-40+8*i,v))
+  ctx.strokeStyle = ink
+  ctx.lineWidth = 1.4
+  ctx.stroke()
+  ctx.lineTo(16,19)
+  ctx.lineTo(-40,19)
+  ctx.fillStyle = '#1713120b'
+  ctx.fill()
+  arc(16,y[7],2.8,accent)
+  text(n,30,y[7],11)
+}
+function bigCount(t) {
+  const n = sample(t,0,980, .44,980, .7,4994, 1.12,9996, 1.48,11963, 1.85,12464,
+    2,12480, 3.5,12480, 3.64,9678, 4,4387, 4.54,1326, 4.88,980)
+  text(grouped(n),0,-5,n<10000 ? 22 : 21,ink,800)
+  text('followers',0,13,7,'#796f65',500)
+}
+function stepper(t) {
+  const n = sample(t,0,4, .18,5, .46,5, .66,6, 2.75,6, 3,5, 3.26,5, 3.5,3.5, 3.65,3, 5.7,3, 6,4)
+  box(-39,-13,78,26,13,null,ink)
+  for (const sign of [-1,1]) {
+    const active = sign===1 ? t<.7 || t>5.7 : t>2.75 && t<3.65
+    if (active) fade(.16,()=>box(sign*25-11,-11,22,22,11,accent))
+    text(sign===1 ? '+' : '−',sign*26,0,15)
+    line(sign*13,-12,sign*13,12,track)
+  }
+  roll(n,0,0,14,ink,21)
+}
+
+// Feedback and physical counters
+function like(t) {
+  const p = smooth(ramp(t,.55,.81))-smooth(ramp(t,2.81,3.12))
+  const burst = wrap(t-2.81)
+  ctx.save()
+  ctx.translate(-17,0)
+  const size = 1+.24*Math.sin(pi*p)
+  ctx.scale(size,size)
+  const heart = new Path2D('M0 8 C-4 4 -14 -1 -9 -7 Q-5 -11 0 -5 Q5 -11 9 -7 C14 -1 4 4 0 8Z')
+  ctx.strokeStyle = p<.6 ? accent : ink
+  ctx.lineWidth = 1.4
+  ctx.stroke(heart)
+  fade(1-p,()=>{ctx.fillStyle=accent;ctx.fill(heart)})
+  if (burst<.38) fade(1-burst/.38,()=>{
+    for(let i=0;i<8;i++) spoke(i*pi/4,11+burst*18,13+burst*19,accent)
+  })
+  ctx.restore()
+  roll(100-p,12,0,17,ink,21,false)
+}
+function badge(t) {
+  const q = wrap(t-1.72), p = q%3
+  ctx.save()
+  ctx.rotate(Math.sin(p*32)*Math.max(0,1-p*2)*.3)
+  ctx.fillStyle = ink
+  ctx.fill(new Path2D('M-13 9 Q-9 5 -9 0 Q-10 -10 -2 -11 Q0 -17 2 -11 Q10 -10 9 0 Q9 5 13 9Z'))
+  arc(0,11,2.6,ink)
+  ctx.restore()
+  const r = sample(p,0,7,.12,3,.23,8.5,.36,7)
+  arc(11,-10,r+1,paper)
+  arc(11,-10,r,accent)
+  if (r>4) text(q<3 ? 4 : 3,11,-10,r*1.23,white)
+}
+function rating(t) {
+  const n = 3.2 + 1.6*(smooth(ramp(t,1,1.7))-smooth(ramp(t,3.9,4.67)))
+  text(n.toFixed(1),0,-9,20,ink,800)
+  for(let i=0;i<5;i++) {
+    const x = (i-2)*14
+    text('★',x,12,14,track)
+    clipped(x-7,3,14*clamp(n-i),18,()=>text('★',x,12,14,accent))
+  }
+}
+function dice(t) {
+  const q = wrap(t-.04), p = ramp(q%3,0,.8)
+  const n = p<1 ? 1+(2+Math.floor(p*17))%6 : q<3 ? 6 : 3
+  const lift = Math.sin(pi*p)
+  fade(.12,()=>box(-11,19,22,4,2,ink))
+  ctx.translate(0,-lift*6)
+  ctx.rotate(turn*1.5*(1-(1-p)**2))
+  box(-14,-14,28,28,5,ink)
+  const color = p===1 && n===6 && q>1.12 ? accent : white
+  if(n%2) arc(0,0,2.3,color)
+  for(const sign of [-1,1]) {
+    if(n>1) arc(7*sign,-7*sign,2.3,color)
+    if(n>3) arc(7*sign,7*sign,2.3,color)
+    if(n===6) arc(7*sign,0,2.3,color)
+  }
+}
+function abacus(t) {
+  const p = smooth(ramp(t,1.8,2.58))-smooth(ramp(t,4.8,5.58))
+  for(const x of [-42,42]) line(x,-23,x,13,ink,2)
+  for(let row=0;row<2;row++) {
+    const y = row*16-13
+    line(-42,y,42,y,track,1.3)
+    const start = row ? 6 : 3, end = row ? 4 : 1
+    for(let i=0;i<9;i++) {
+      const right = i>=9-start
+      const moving = right && i<9-end
+      const slide = moving ? smooth(ramp(p,(i+start-9)*.29+row*.1,.6+(i+start-9)*.29+row*.1)) : 0
+      const position = right ? 1-slide : 0
+      const x = i*6.65-37+position*21
+      fade(.14+.86*position,()=>box(x-3,y-5,6,10,3,row ? accent : ink))
+    }
+  }
+  text(Math.round(mix(36,14,p)),0,22,10)
+}
+function tally(t) {
+  const n = Math.round(sample(t,0,13, .6,13, 1.48,7, 3.7,7, 4.76,13))
+  for(let i=0;i<n;i++) {
+    const x = Math.floor(i/5)*23-30
+    if(i%5===4) line(x-3,4,x+16,-13,accent,1.7)
+    else line(x+(i%5)*4.3,-14,x+(i%5)*4.3+.6,5,ink,1.7)
+  }
+  text(n,0,19,10)
+}
+
+// Displays and scales
+function score(t) {
+  const q = wrap(t-1.04)
+  for(const sign of [-1,1]) {
+    const x = sign*18
+    text(sign<0 ? 'HOME' : 'AWAY',x,-22,6,ink,500)
+    box(x-14,-14,28,31,3,ink)
+    if(sign<0) {
+      roll(2+smooth(ramp(q,0,.16))-smooth(ramp(q,3.56,3.76)),x,2,21,white,28)
+      if (q<2.6) line(x-12,21,x+12,21,accent,1.8)
+    } else text(1,x,2,21,white)
+  }
+  text(':',0,0,15)
+}
+function calendar(t) {
+  const phase = wrap(t-.16), p = ramp(phase%3,0,.43)
+  const day = phase<3 ? 22 : 21
+  box(-21,-15,42,38,1,white,track,1)
+  text(day,0,7,19)
+  if(p<1) {
+    ctx.save()
+    ctx.translate(-10*p,6+17*p*p)
+    ctx.rotate(p*.47)
+    fade(1-p*p,()=>{
+      box(-20,-15,40,30,1,white,track,.8)
+      text(43-day,0,0,19)
+    })
+    ctx.restore()
+  }
+  box(-21,-20,42,12,1,accent)
+  text('DEC',0,-14,7,white)
+  for(const x of [-13,13]) line(x,-23,x,-18,ink,2)
+}
+function elevator(t) {
+  const n = sample(t,0,7, .24,8, 2,8, 2.2,6.5, 2.6,4, 3,2, 3.28,1, 5,1, 5.35,3, 6,7)
+  box(-26,-20,52,40,5,ink)
+  triangle(-12,0,t<1.8 || t>4.78 ? 1 : -1,5)
+  roll(n,9,0,21,white,31)
+}
+function dial(t) {
+  const n = sample(t,0,7, .8,7, 1.12,3, 1.48,-7, 3.8,-7, 4.42,7)
+  arc(0,0,24,ink)
+  triangle(0,-28,-1,3)
+  ctx.rotate(-turn*n/10)
+  for(let i=0;i<10;i++) {
+    text(i,0,-18,7,i===Math.round((n+10)%10) ? accent : white,500)
+    ctx.rotate(turn/10)
+  }
+  arc(0,0,9,'#2a2624')
+}
+function ruler(t) {
+  const n = sample(t,0,175, .12,175, .4,171, .7,163, 1,160, 3.1,160, 3.5,166, 4,175)
+  text(Math.round(n),-5,-13,17,ink,800)
+  text('cm',19,-11,7,'#766f65',500)
+  for(let i=Math.floor(n)-10;i<=n+10;i++) {
+    const x = (i-n)*4
+    if(Math.abs(x)>40) continue
+    line(x,0,x,i%5 ? 6 : 12,'#827970',.8)
+    if(i%10===0) text(i,x,18,6,'#766f65',500)
+  }
+  line(0,-1,0,15,accent,1.6)
+}
+
+// Keep point correspondence stable across frames, including the reverse trip.
+function noise(i) {
+  const seed = Math.sin(i*47.23+31.8)*47201.12
+  return seed-Math.floor(seed)
+}
+function cloud(value) {
+  const mask = document.createElement('canvas')
+  mask.width=100
+  mask.height=60
+  const brush = mask.getContext('2d')
+  brush.font='900 50px "Segoe UI", Arial'
+  brush.textAlign='center'
+  brush.fillText(value,50,48)
+  const pixels = brush.getImageData(0,0,100,60).data
+  const points = []
+  for(let i=0;i<6000;i++) if(pixels[4*i+3]>120) points.push([i%100-50, Math.floor(i/100)-30])
+  return Array.from({length:340},(_,i)=>points[Math.floor((i+noise(i))*points.length/340)])
+}
+const twelve = cloud('12'), thirtySix = cloud('36')
+function particles(t) {
+  const p = smooth(ramp(t,2.04,3.09))-smooth(ramp(t,5.04,6))
+  const wave = Math.sin(pi*p)
+  ctx.fillStyle = p>.55 ? accent : ink
+  ctx.beginPath()
+  for(let i=0;i<twelve.length;i++) {
+    const [x,y] = twelve[i], [u,v] = thirtySix[i]
+    const px = mix(x,u,p) + wave*(noise(i+500)-.5)*38
+    const py = mix(y,v,p) + wave*(noise(i+900)-.5)*36
+    ctx.moveTo(px+.98,py)
+    ctx.arc(px,py,.98,0,turn)
+  }
+  ctx.fill()
+}
+
+const studies = [
+  ['Count Up', countUp], ['Odometer', odometer], ['Flip Card', flip],
+  ['Slot Machine', slot], ['Digit Roll', money], ['Scramble', scramble],
+  ['Motion Blur', motionBlur], ['Push Up', push], ['Pop', pop],
+  ['Retype', retype], ['Stagger', stagger], ['Dot Matrix', dotMatrix],
+  ['7-Segment', segments], ['Countdown', countdown], ['Progress', progress],
+  ['Ring', percent], ['Gauge', gauge], ['Stopwatch', watch],
+  ['Price Drop', price], ['Delta Badge', delta], ['Bar Labels', bars],
+  ['Sparkline', sparkline], ['Big Count', bigCount], ['Stepper', stepper],
+  ['Like +1', like], ['Badge', badge], ['Rating', rating],
+  ['Dice', dice], ['Abacus', abacus], ['Tally', tally],
+  ['Scoreboard', score], ['Calendar', calendar], ['Elevator', elevator],
+  ['Dial', dial], ['Ruler', ruler], ['Particles', particles]
+]
+const grid = document.querySelector('#grid')
+const play = document.querySelector('#play')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+let playing = !reduced.matches
+let elapsed = 0, origin = performance.now(), frame
+const cells = studies.map(([label, draw], index) => {
+  const button = document.createElement('button')
+  const canvas = document.createElement('canvas')
+  const number = document.createElement('small')
+  const name = document.createElement('span')
+  number.textContent = padded(index+1)
+  name.textContent = label
+  button.append(number,canvas,name)
+  button.onclick = () => select(selected === index ? -1 : index)
+  grid.append(button)
+  return {button, canvas, brush:canvas.getContext('2d'), draw, label}
+})
+
+function render() {
+  const t = (elapsed % duration) * 6 / duration
+  for (const {button, canvas, brush, draw} of cells) {
+    if (button.hidden) continue
+    ctx = brush
+    ctx.clearRect(0,0,canvas.width,canvas.height)
+    const scale = Math.min(canvas.width/100, canvas.height/64)
+    ctx.save()
+    ctx.translate(canvas.width/2, canvas.height/2)
+    ctx.scale(scale,scale)
+    draw(t)
+    ctx.restore()
+  }
+}
+function resize() {
+  for (const {button, canvas} of cells) {
+    if (button.hidden) continue
+    const bounds = canvas.getBoundingClientRect()
+    const ratio = Math.min(3,devicePixelRatio || 1)
+    canvas.width = Math.max(1,Math.round(bounds.width * ratio))
+    canvas.height = Math.max(1,Math.round(bounds.height * ratio))
+  }
+  render()
+}
+function select(index) {
+  selected = index
+  grid.classList.toggle('solo',index>=0)
+  cells.forEach(({button,label},i) => {
+    button.hidden = index>=0 && i!==index
+    button.setAttribute('aria-expanded',String(i===index))
+    button.setAttribute('aria-label',label + (i===index ? ', show all' : ', enlarge'))
+  })
+  resize()
+}
+function tick(now) {
+  elapsed = Math.max(0,now-origin)
+  render()
+  frame = requestAnimationFrame(tick)
+}
+function syncPlayback() {
+  cancelAnimationFrame(frame)
+  play.setAttribute('aria-label',playing ? 'Pause' : 'Play')
+  if (playing && !document.hidden) {
+    origin = performance.now()-elapsed
+    frame = requestAnimationFrame(tick)
+  }
+}
+play.onclick = () => { playing = !playing; syncPlayback() }
+reduced.onchange = () => { playing = !reduced.matches; syncPlayback() }
+document.addEventListener('visibilitychange',syncPlayback)
+document.addEventListener('keydown', event => {
+  if (event.key==='Escape' && selected>=0) {
+    event.preventDefault()
+    select(-1)
+  }
+  if (event.key.toLowerCase()==='r' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    elapsed = 0
+    origin = performance.now()
+    render()
+  }
+})
+select(selected)
+new ResizeObserver(resize).observe(grid)
+syncPlayback()
+</script>
+</html>

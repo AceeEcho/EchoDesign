@@ -1,0 +1,37 @@
+{
+  "id": "download-meter",
+  "title": "Download progress",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 29,
+  "kind": "study",
+  "status": "refine",
+  "description": "Fill a download button behind a percentage and swap in a check.",
+  "tags": [
+    "button",
+    "tap",
+    "progress fill",
+    "percentage",
+    "download"
+  ],
+  "techniques": [
+    "progress fill",
+    "percentage",
+    "download"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:05.650–00:08.250"
+    }
+  ],
+  "duration": 2600,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 950, 1550, 2320 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Roll in a shopping cart and drop an item into it.",
+    "The cart enters from the left at 4 s and centers by 4.4 s. The package falls from 4.6 to 4.9 s. Added replaces it near 5.5 s and clears by 6.6 s."
+  ],
+  "sourceWindow": "00:03.780–00:06.680",
+  "sourceFps": 30,
+  "cell": 26,
+  "centerPx": [
+    193,
+    645
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2900,
+  "comparisonOffsetsMs": [
+    875,
+    1300,
+    1870
+  ],
+  "gesture": "tap"
+}

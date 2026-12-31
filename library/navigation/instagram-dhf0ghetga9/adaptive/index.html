@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Focus dial · adaptive</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0; height:100dvh; overflow:hidden; background:radial-gradient(circle,#fff 46%,#f6f7fb); font:500 12px "Segoe UI",sans-serif }
+button { cursor:pointer; border:none; color:inherit; font:inherit; background:none }
+button:focus-visible { outline:2px solid #217da7; outline-offset:4px }
+#stage { position:absolute; left:50%; top:48.7%; transform:translate(-50%,-50%); width:min(100vw,100dvh); aspect-ratio:1; touch-action:none; user-select:none; container-type:inline-size }
+@media (min-height:320px) { #stage { width:min(100vw,max(320px,59.13dvh)) } }
+#dial { position:absolute; inset:0; width:100%; pointer-events:none; cursor:pointer }
+#stage.open #dial { pointer-events:auto }
+#launch { position:absolute; left:50%; top:50%; width:46.5%; height:12.35%; border-radius:40cqw; display:flex; align-items:center; padding:0 2.6% 0 1.6%; gap:2.3cqw; font-size:3.5cqw; color:white; background:#14151a; box-shadow:0 0 0 1px #fff,0 1px 0 2px #14151a28; transform:translate(-50%,-50%) scale(var(--scale,1)) }
+.open #launch { pointer-events:none }
+.open.keyboard:has(#launch:focus-visible) #hub { stroke:#217da7; stroke-width:2 }
+#badge { margin-left:auto; font-size:2.35cqw; background:#292a32; border-radius:10cqw; padding:1.2cqw 2.6cqw }
+#orb { position:relative; width:8.7cqw; height:8.7cqw; display:grid; place-items:center; isolation:isolate }
+#orb::before,#orb::after { content:""; position:absolute; inset:0; border-radius:50%; z-index:-1 }
+#orb::before { background:conic-gradient(#191d26,var(--accent),#fff4bd,#ff701c,#191d26,#2857b0,#ffb333,#191d26); filter:blur(.55cqw); inset:-.5cqw; animation:spin var(--period) linear infinite }
+#orb::after { background:radial-gradient(#15161c 50%,#15161cb0) }
+#orb svg { width:4.3cqw; height:4.3cqw }
+#replay { position:absolute; right:6px; bottom:6px; width:38px; height:38px; border-radius:50%; color:#545963; display:grid; place-items:center }
+#replay:hover { background:#e6e9f2 }
+#status { position:absolute; clip-path:inset(50%) }
+@keyframes spin { to { transform:rotate(360deg) } }
+@media(prefers-reduced-motion:reduce) { #orb::before { animation:none } }
+</style>
+<div id="stage">
+  <svg id="dial" viewBox="-170 -170 340 340" text-anchor="middle" fill="#15161b" aria-hidden="true">
+    <defs>
+      <linearGradient id="dark" x2="1" y2="1"><stop stop-color="#292a33"/><stop offset=".7" stop-color="#111216"/><stop offset="1" stop-color="#1c1d25"/></linearGradient>
+      <linearGradient id="light" x1="0" y1=".5" x2="1" y2=".5">
+        <stop stop-color="#ffae2d"/><stop offset=".15" stop-color="#ff7435"/>
+        <stop offset=".23" stop-color="#ffe5a5"/><stop offset=".31" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".48" stop-color="var(--accent)"/><stop offset=".59" stop-color="#2d65e8"/>
+        <stop offset=".68" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#ffba33"/>
+        <stop offset="1" stop-color="var(--accent)"/>
+      </linearGradient>
+      <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.7"/></filter>
+      <clipPath id="mask"><circle r="48"/></clipPath>
+    </defs>
+    <g id="ticks"></g>
+    <g id="actions"></g>
+    <g id="tools"></g>
+    <circle id="hub" r="51" fill="white" stroke="#f1f1f3"/>
+    <g clip-path="url(#mask)"><g id="readout"></g></g>
+  </svg>
+  <button id="launch" aria-expanded="false" aria-controls="dial" aria-describedby="status">
+    <span id="orb"></span><span id="name">Focus</span><span id="badge">Space</span>
+  </button>
+</div>
+<div id="status" role="status"></div>
+<button id="replay" aria-label="Replay" title="Replay (R)">
+  <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 .8 6"/></svg>
+</button>
+<script>
+const params = new URLSearchParams(location.search)
+const input = Number(params.get('duration') || 8009)
+const duration = Number.isFinite(input) ? Math.min(20000,Math.max(100,input)) : 8009
+const accent = params.get('color')
+const color = /^[0-9a-f]{6}$/i.test(accent) ? '#'+accent : '#21bfff'
+const speed = duration / 8009
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const byId = id => document.getElementById(id)
+const stage = byId('stage'), launch = byId('launch'), dial = byId('dial')
+stage.style.setProperty('--accent', color)
+stage.style.setProperty('--period', Math.max(1400,3200 * speed) + 'ms')
+
+// Clockwise from twelve. Every action carries its own center readout.
+const items = [
+  ['Mail','3','unread messages','M-5 -3h10v6h-10z M-5 -3l5 3 5-3',
+    [['Inbox','3','unread messages'],['Write','New','message'],['Sent','12','sent this week']]],
+  ['Calendar','17','events this week','M-5 -4h10v9h-10z M-5 -1h10 M-3 -5v2 M3 -5v2',
+    [['Today','4','blocks remaining'],['Week','17','events this week'],['Book','New','event']]],
+  ['Tasks','6','open tasks','M-4 -4h8v8h-8z M-2 0l1.5 1.5L2 -1',
+    [['Today','2','due today'],['All','6','open tasks'],['Add','New','task']]],
+  ['Notes','8','saved notes','M-4 -5h5l3 3v7h-8z M1 -5v3h3 M-2 0h4 M-2 2h4',
+    [['Recent','3','recent notes'],['All','8','saved notes'],['Write','New','note']]],
+  ['Files','12','recent files','M-5 -4h4l2 2h4v6h-10z',
+    [['Recent','12','recent files'],['Shared','4','shared folders'],['Add','New','folder']]],
+  ['People','9','contacts','M-1 -1a2 2 0 1 0 0-4 2 2 0 1 0 0 4 M-5 4q0-6 7-2l.5 2 M3 -5q4 2 0 4 M4 0l1 3',
+    [['Team','5','team members'],['All','9','contacts'],['Add','New','contact']]],
+  ['Focus','25','minutes ready','M0 -3a4 4 0 1 0 .01 0 M0 1l1 -2 M-1 -5h2 M3 -3l1 -1',
+    [['Short','10','minutes ready'],['Focus','25','minutes ready'],['Long','50','minutes ready']]],
+  ['Search','Find','anything, anywhere','M-1 -5a4 4 0 1 0 .01 0 M2 2l3 3',
+    [['Files','Scan','local library'],['People','Lookup','your contacts'],['Web','Out','to the internet']]]
+]
+const icon = i => `<path d="${items[i][3]}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>`
+function setButton(i, label) {
+  byId('orb').innerHTML = `<svg viewBox="-7 -7 14 14">${icon(i)}</svg>`
+  byId('name').textContent = label
+}
+setButton(6,'Focus')
+
+const clamp = x => Math.max(0, Math.min(1,x))
+const ease = x => 1 - (1 - clamp(x)) ** 3
+const radians = Math.PI / 180
+const point = (a,r) => [Math.sin(a*radians)*r, -Math.cos(a*radians)*r]
+const delta = a => (a + 540) % 360 - 180
+const angle = i => 22.5 + i*45
+const upright = a => Math.abs(delta(a)) > 90 ? a+180 : a
+
+// Round both ends of an annular sector. Angles are local to its bisector.
+function sector(width, inner, outer, corner) {
+  const h = width/2
+  const a = h - corner*57.3/outer, b = h - corner*57.3/inner
+  return `M${point(-a,outer)} A${outer} ${outer} 0 0 1 ${point(a,outer)}
+    Q${point(h,outer)} ${point(h,outer-corner)} L${point(h,inner+corner)}
+    Q${point(h,inner)} ${point(b,inner)} A${inner} ${inner} 0 0 0 ${point(-b,inner)}
+    Q${point(-h,inner)} ${point(-h,inner+corner)} L${point(-h,outer-corner)}
+    Q${point(-h,outer)} ${point(-a,outer)}Z`
+}
+function surface(path, active, glow) {
+  const light = glow ? `<path d="${path}" fill="none" stroke="url(#light)" stroke-width="6" filter="url(#blur)"/>` : ''
+  return light + `<path d="${path}" fill="${active ? 'url(#dark)' : '#e7ebf3'}" stroke="${glow ? 'url(#light)' : 'none'}" stroke-opacity=".65"/>`
+}
+
+let open = false, tool = -1, action = -1, pointer = null, replayStart = null
+let opened = -10000, closed = -10000, changed = -10000, pulled = -10000
+let previous = '', current = '', direction = 1, bearing = 0
+let previousLayout = [], target = [], layout = []
+const now = () => performance.now()/speed
+const progress = (time,start,ms) => reduce.matches ? 1 : ease((time-start)/ms)
+
+function geometry(selected) {
+  // These spans sum to 360. Shared boundaries stay aligned during a switch.
+  const spans = [84,59,40,28,22,28,40,59]
+  return items.map((_,i) => {
+    if (selected < 0) return [angle(i),45,95]
+    const k = (i-selected+8)%8
+    const center = angle(selected) - spans[0]/2 + spans.slice(0,k).reduce((a,b)=>a+b,0) + spans[k]/2
+    return [angle(i)+delta(center-angle(i)),spans[k],[114,103,96,91,89,91,96,103][k]]
+  })
+}
+layout = target = previousLayout = geometry(-1)
+
+function select(i,j=-1) {
+  const entry = items[i]
+  const data = j < 0 ? entry : entry[4][j]
+  const heading = data?.[1] ?? 'Where to?'
+  const caption = data?.[2] ?? ''
+  if (i === tool && j === action && current) return
+  if (i !== tool) {
+    previousLayout = layout
+    target = geometry(i)
+  } else previousLayout = target
+  if (j >= 0 && (action < 0 || i !== tool)) pulled = now()
+  direction = i === tool ? Math.sign(j-action) : Math.sign(delta(angle(i)-angle(tool))) || -1
+  dirty=true
+  changed = now()
+  previous = current
+  current = caption
+    ? `<text y="2" font-size="${heading.length > 4 ? 20 : 28}" font-weight="600">${heading}</text><text y="14" font-size="8">${caption}</text>`
+    : '<text y="5" font-size="15" font-weight="600">Where to?</text>'
+  if (previous===current) previous=''
+  tool=i
+  action=j
+  document.body.dataset.tool = entry?.[0] ?? ''
+  document.body.dataset.action = j < 0 ? '' : data[0]
+  byId('status').textContent = [entry?.[0],j < 0 ? '' : data[0],heading,caption].filter(Boolean).join(' ')
+}
+function expand() {
+  queueFrame()
+  open=true
+  opened=now()
+  stage.classList.add('open')
+  launch.setAttribute('aria-expanded','true')
+  current=''
+  select(-1)
+  previousLayout=layout=target
+  previous=''
+}
+function closeDial(commit=false) {
+  if (!open) return
+  if (commit && tool>=0) {
+    const label = action < 0 ? items[tool][0] : items[tool][4][action][0]
+    setButton(tool,label)
+    byId('status').textContent = label
+  } else byId('status').textContent = ''
+  open=false
+  closed=now()
+  stage.classList.remove('open')
+  launch.setAttribute('aria-expanded','false')
+  document.body.dataset.tool = document.body.dataset.action = ''
+}
+
+function drawTools(time) {
+  const morph = progress(time,changed,160)
+  layout = target.map((row,i) => row.map((end,k) => {
+    const start = previousLayout[i][k]
+    return start+(end-start)*morph
+  }))
+  const ticks = []
+  byId('tools').innerHTML = layout.map(([a,width,r],i) => {
+    const active = i===tool
+    const reveal = progress(time,opened+i*43,150)
+    const size = Math.min(1.13, .61+width*.009)
+    const rotate = active ? upright(a) : 0
+    const offset = active ? items[i][0].length*2.8 : 0
+    const [x,y] = point(a,(r+59)/2)
+    for (let n=0;n<9;n++) {
+      const t = a+width*(n/9-.5)
+      const edge = active && action>=0 ? 151 : r+7
+      const highlight = Math.abs(delta(t-bearing)) < 3
+      const length = highlight ? 10 : n%3 === 0 ? 7 : 4
+      ticks.push(`<path transform="rotate(${t})" d="M0 -${edge}v-${length}" opacity="${reveal}" stroke="${highlight ? color : n%3 === 0 ? '#aaaeb4' : '#dde0e6'}" stroke-width="${highlight ? 1.5 : .75}"/>`)
+    }
+    return `<g data-tool="${items[i][0]}" opacity="${reveal}" transform="scale(${.76+.24*reveal})" color="${active ? 'white' : '#17181f'}">
+      <g transform="rotate(${a})">${surface(sector(width-3,59,r,9),active,active && action<0)}</g>
+      <g transform="translate(${x} ${y}) rotate(${rotate})">
+        <g transform="translate(${-offset} 0) scale(${size})">${icon(i)}</g>
+        ${active ? `<text fill="white" x="9" y="3.6" font-size="10.5">${items[i][0]}</text>` : ''}
+      </g></g>`
+  }).join('')
+  byId('ticks').innerHTML = ticks.join('')
+  const pull = progress(time,pulled,160)
+  byId('actions').innerHTML = action<0 ? '' : items[tool][4].map(([label],j) => {
+    const a = angle(tool)+(j-1)*28
+    const active = j===action
+    return `<g data-action="${label}" transform="rotate(${a}) translate(0 ${(1-pull)*34})" opacity="${pull}">
+      ${surface(sector(26,118,147,6),active,active)}
+      <text transform="translate(0 -132) rotate(${upright(a)-a})" y="3" font-size="10" font-weight="600" fill="${active ? 'white' : '#16181e'}">${label}</text></g>`
+  }).join('')
+  const slide = x => `translate(${104*x} 0) rotate(${29*x})`
+  byId('readout').innerHTML = !previous || morph===1 ? current :
+    `<g transform="${slide(-direction*morph)}">${previous}</g><g transform="${slide(direction*(1-morph))}">${current}</g>`
+}
+
+// The pointer can leave the dial while dragging. Keep the outer ring latched
+// until it moves inward, including the return through the Files sector.
+function aim(event) {
+  const rect = stage.getBoundingClientRect()
+  const x = ((event.clientX-rect.left)/rect.width-.5)*340
+  const y = ((event.clientY-rect.top)/rect.height-.5)*340
+  const radius = Math.hypot(x,y)
+  bearing = Math.atan2(x,-y)/radians
+  dirty=true
+  if (radius<45) return select(-1)
+  if (tool>=0) {
+    const d = delta(bearing-angle(tool))
+    // Keep the action through the narrow gap at the rim on an inward drag.
+    const inFan = action >= 0 ? Math.abs(d) < 44 && radius >= 99
+                              : Math.abs(d) < 42 && radius >= 113
+    if (inFan) {
+      return select(tool,d < -14 ? 0 : d > 14 ? 2 : 1)
+    }
+    if (Math.abs(d)<42) return select(tool)
+  }
+  const hit = layout.findIndex(([a,width])=>Math.abs(delta(bearing-a))<=width/2)
+  select(hit<0 ? Math.floor((bearing+360)%360/45) : hit)
+}
+
+stage.onpointerdown = event => {
+  if (!event.isPrimary || event.button!==0 || (!open && !launch.contains(event.target))) return
+  replayStart=null
+  stage.classList.remove('keyboard')
+  launch.focus({preventScroll:true})
+  pointer={id:event.pointerId,initial:!open,x:event.clientX,y:event.clientY}
+  stage.setPointerCapture(event.pointerId)
+  if (!open) expand()
+  else aim(event)
+}
+stage.onpointermove = event => {
+  if (!open || replayStart!==null || !event.isPrimary) return
+  if (pointer?.initial && Math.hypot(event.clientX-pointer.x,event.clientY-pointer.y)<5) return
+  stage.classList.remove('keyboard')
+  aim(event)
+}
+stage.onpointerup = event => {
+  if (pointer?.id!==event.pointerId) return
+  if (!pointer.initial || tool>=0) closeDial(true)
+  pointer=null
+}
+stage.onpointercancel = stage.onlostpointercapture = event => {
+  if (pointer?.id===event.pointerId) {
+    pointer=null
+    closeDial()
+  }
+}
+document.addEventListener('pointerdown',event=>{
+  if (!stage.contains(event.target)) {
+    replayStart=null
+    closeDial()
+  }
+})
+launch.onclick = event => {
+  if (event.detail===0) {
+    replayStart=null
+    if (open) closeDial(true)
+    else expand()
+  }
+}
+document.onkeydown = event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return
+  if (event.key.toLowerCase()==='r') return replay()
+  if (event.key==='Escape') {
+    replayStart=null
+    return closeDial()
+  }
+  if (event.target===byId('replay') && [' ','Enter'].includes(event.key)) return
+  if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].includes(event.key)) return
+  event.preventDefault()
+  stage.classList.add('keyboard')
+  if (event.repeat && [' ','Enter'].includes(event.key)) return
+  replayStart=null
+  launch.focus({preventScroll:true})
+  if (event.key===' ' || event.key==='Enter') return open ? closeDial(true) : expand()
+  if (!open) expand()
+  if (event.key==='ArrowDown') return select(action>=0 ? tool : -1)
+  if (event.key==='ArrowUp') return select(Math.max(0,tool),1)
+  const step = event.key==='ArrowRight' ? 1 : -1
+  if (action>=0) select(tool,(action+step+3)%3)
+  else select(tool<0 ? (step===1 ? 0 : 7) : (tool+step+8)%8)
+}
+
+// Time in the source, tool index and optional action index.
+const cues = [
+  [835,'open'], [1055,0], [2140,1], [2280,1,1], [3210,1,0],
+  [3770,1], [3870,-1], [4360,7], [4770,7,1], [5550,7,2],
+  [6080,7,1], [6150,7,0], [6770,6], [6870,'close']
+]
+let cue=0, dirty=true
+function replay() {
+  queueFrame()
+  closeDial()
+  closed=-10000
+  setButton(6,'Focus')
+  cue=0
+  replayStart=now()
+  dirty=true
+}
+byId('replay').onclick=replay
+let scheduled=false
+function queueFrame() {
+  if (scheduled) return
+  scheduled=true
+  requestAnimationFrame(frame)
+}
+function frame() {
+  scheduled=false
+  const time=now()
+  const elapsed=replayStart===null ? -1 : time-replayStart
+  while (cue<cues.length && elapsed>=cues[cue][0]) {
+    const [,i,j]=cues[cue++]
+    if (i==='open') expand()
+    else if (i==='close') closeDial(true)
+    else {
+      select(i,j)
+      bearing=i<0 ? 0 : angle(i)+((j??1)-1)*28
+    }
+  }
+  if (elapsed>=8009) replayStart=null
+  const visible = open ? ease((time-opened)/225) : 1-clamp((time-closed)/120)
+  const fade = reduce.matches ? Number(open) : visible
+  const press = !reduce.matches && elapsed>=700 && elapsed<835 ? .94 : 1
+  const scale = open ? 1-.25*fade : .78+.22*progress(time,closed,210)
+  launch.style.setProperty('--scale',scale*press)
+  launch.style.opacity=1-fade
+  const pulse = (time-closed)/420
+  launch.style.outline = !open && !reduce.matches && pulse<1 && !launch.matches(':focus-visible')
+    ? `1px solid rgba(55,125,140,${.32*(1-pulse)})` : ''
+  launch.style.outlineOffset = !open && !reduce.matches && pulse<1 && !launch.matches(':focus-visible') ? 28*pulse+'px' : ''
+  dial.style.opacity=fade
+  dial.style.transform=open ? '' : `scale(${.75+.25*fade})`
+  if (fade>0) {
+    const [x,y] = point(angle(tool),tool<0 || reduce.matches ? 0 : 5)
+    dial.setAttribute('viewBox',`${-170-x} ${-170-y} 340 340`)
+    if (dirty || time-opened<470 || time-changed<200) {
+      drawTools(time)
+      dirty=false
+    }
+    if (!open && tool>=0) {
+      byId('tools').children[tool].style.filter=`grayscale(${1-fade}) brightness(${1+8*(1-fade)})`
+    }
+    if (!reduce.matches) byId('light').setAttribute('gradientTransform',`rotate(${performance.now()*.12/Math.max(.6,speed)} .5 .5)`)
+  }
+  if (open || replayStart!==null || pulse<1) queueFrame()
+}
+if (params.get('replay')==='1') replay()
+else frame()
+</script>
+</html>

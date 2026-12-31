@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Launch a paper plane diagonally as the label changes to Sent.",
+    "The plane turns orange by 3 s, tilts upward near 3.4 s and clears the top right around 3.8 s. The original label returns near 5 s."
+  ],
+  "sourceWindow": "00:02.860–00:05.060",
+  "sourceFps": 30,
+  "cell": 27,
+  "centerPx": [
+    304,
+    645
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2200,
+  "comparisonOffsetsMs": [
+    490,
+    750,
+    1950
+  ],
+  "gesture": "tap"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "letter-bin",
+  "title": "Delete letters",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 37,
+  "kind": "study",
+  "status": "refine",
+  "description": "Open a bin and pull the label into it one letter at a time.",
+  "tags": [
+    "button",
+    "tap",
+    "stagger",
+    "letter removal"
+  ],
+  "techniques": [
+    "stagger",
+    "letter removal"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:01.830–00:03.680"
+    }
+  ],
+  "duration": 1850,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 465, 860, 1650 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

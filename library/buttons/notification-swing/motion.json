@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Ring the bell and pop a count above the right corner.",
+    "The bell tilts near 1.2 s. The badge overshoots to about 22 px across at 1.4 s and settles around 17 px by 1.6 s before shrinking at 2.8 s."
+  ],
+  "sourceWindow": "00:00.980–00:02.980",
+  "sourceFps": 30,
+  "cell": 29,
+  "centerPx": [
+    526,
+    645
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2000,
+  "comparisonOffsetsMs": [
+    420,
+    675,
+    1780
+  ],
+  "gesture": "tap"
+}

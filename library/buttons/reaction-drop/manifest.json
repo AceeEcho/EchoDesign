@@ -1,0 +1,37 @@
+{
+  "id": "reaction-drop",
+  "title": "Reaction picker",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 45,
+  "kind": "study",
+  "status": "refine",
+  "description": "Lift a tray of reactions and drop a smile onto the button.",
+  "tags": [
+    "button",
+    "tap",
+    "reaction tray",
+    "selection",
+    "stagger"
+  ],
+  "techniques": [
+    "reaction tray",
+    "selection",
+    "stagger"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript",
+    "SVG"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:03.870–00:06.760"
+    }
+  ],
+  "duration": 2890,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 480, 1090, 1570 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}

@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Roll Copy out of view and replace it with a checked label.",
+    "The two lines are visible together around 2.8 s. The confirmation rests from 3 to 4.2 s and reverses by 4.6 s."
+  ],
+  "sourceWindow": "00:02.580–00:04.610",
+  "sourceFps": 30,
+  "cell": 23,
+  "centerPx": [
+    526,
+    525
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2030,
+  "comparisonOffsetsMs": [
+    220,
+    690,
+    1790
+  ],
+  "gesture": "tap"
+}

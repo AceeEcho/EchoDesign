@@ -1,0 +1,229 @@
+{
+  "duration": 6000,
+  "easing": "Piecewise interpolation through sampled values, smoothstep for short changes, cosine fold and estimated overshoot for the pop and gauge.",
+  "phases": [
+    "0–1.5 s • Digits roll, colored segments change and early counters settle.",
+    "1.5–3 s • Bars contract, needles swing, reels stop and particles disperse.",
+    "3–4.5 s • The second set of values holds as early transitions reverse.",
+    "4.5–6 s • Later transitions reverse. Countdown, elevator and scramble continue across the loop."
+  ],
+  "units": "Seconds within the first cycle. Windows are approximate. Absolute times above 6 s refer to the repeat.",
+  "effects": [
+    {
+      "effect": 1,
+      "name": "Count Up",
+      "windows": "0.9–2.1, 3.9–5.1",
+      "observation": "36 → 18 → 36. The underline follows the count. At 1.48 s the number is 23."
+    },
+    {
+      "effect": 2,
+      "name": "Odometer",
+      "windows": "0.3–1.5, 3.3–4.5",
+      "observation": "0136 → 0128 → 0136. The red units window rolls across the carry."
+    },
+    {
+      "effect": 3,
+      "name": "Flip Card",
+      "windows": "2.2–2.6, 5.2–5.6",
+      "observation": "09 → 10 → 09. The left tile folds first across a fixed horizontal seam."
+    },
+    {
+      "effect": 4,
+      "name": "Slot Machine",
+      "windows": "0.9–2.2, 3.9–5.2",
+      "observation": "128 → 777 → 128. Three reels coast to separate stops. The sevens turn orange during the hold."
+    },
+    {
+      "effect": 5,
+      "name": "Digit Roll",
+      "windows": "0.3–1.1, 3.3–4.1",
+      "observation": "$2,480 → $3,150 → $2,480. Column offsets differ while the currency sign stays fixed."
+    },
+    {
+      "effect": 6,
+      "name": "Scramble",
+      "windows": "2.1–3.2, 5.1–6.0 and 0–0.2",
+      "observation": "2026 → 8341 → 2026. Orange digits resolve from left to right across the seam."
+    },
+    {
+      "effect": 7,
+      "name": "Motion Blur",
+      "windows": "2.4–2.8, 5.4–5.8",
+      "observation": "42 → 47 → 42. Vertical streaks are visible near 2.6 and 5.5 s."
+    },
+    {
+      "effect": 8,
+      "name": "Push Up",
+      "windows": "1.1–1.4, 4.1–4.4",
+      "observation": "7 → 8 → 7. Both digits cross the clipped window near 7.25 s in the repeat."
+    },
+    {
+      "effect": 9,
+      "name": "Pop",
+      "windows": "0.34–0.8, 3.34–3.8",
+      "observation": "24 → 25 → 24. Small at 0.40 s, enlarged near 0.52 s, settled by 0.83 s. A thin circle expands and fades."
+    },
+    {
+      "effect": 10,
+      "name": "Retype",
+      "windows": "2.2–3.1, 5.2–6.0",
+      "observation": "2048 → 1024 → 2048. The caret retreats to the left and advances with each new digit."
+    },
+    {
+      "effect": 11,
+      "name": "Stagger",
+      "windows": "1.4–1.85, 4.4–4.85",
+      "observation": "256 → 128 → 256. Digits dip, rotate and fade successively from the left."
+    },
+    {
+      "effect": 12,
+      "name": "Dot Matrix",
+      "windows": "0.2–0.7, 3.2–3.7",
+      "observation": "36 → 19 → 36. Lit dots change in place with a partial 39 visible at 3.5 s."
+    },
+    {
+      "effect": 13,
+      "name": "7-Segment",
+      "windows": "0.4–1.5, 3.5–4.6",
+      "observation": "28 → 36 → 28. Orange bars switch at integer steps over faint inactive segments."
+    },
+    {
+      "effect": 14,
+      "name": "Countdown",
+      "windows": "5.3–6.0 and 0–0.7, 2.4–3.0",
+      "observation": "10 → 3 → 10. The ring spans about six tenths at the loop seam."
+    },
+    {
+      "effect": 15,
+      "name": "Progress",
+      "windows": "1.5–2.6, 4.5–5.7",
+      "observation": "100% → 24% → 100%. The orange fill retracts leftward through 41% around 2.2 s."
+    },
+    {
+      "effect": 16,
+      "name": "Ring",
+      "windows": "0.55–1.5, 3.5–4.5",
+      "observation": "72% → 18% → 72%. Clockwise stroke starts at twelve. 33% at 1.12 s and 47% at 4 s."
+    },
+    {
+      "effect": 17,
+      "name": "Gauge",
+      "windows": "2.3–3.3, 5.3–6.0 and 0–0.3",
+      "observation": "40 → 120 → 40. Needle peaks near 126 at 8.83 s and dips to 33 near 11.75 s."
+    },
+    {
+      "effect": 18,
+      "name": "Stopwatch",
+      "windows": "1.5–2.85, 4.5–5.75",
+      "observation": "0:00 → 0:45 → 0:00. Hand covers three quarters of a turn and reverses."
+    },
+    {
+      "effect": 19,
+      "name": "Price Drop",
+      "windows": "2.2–2.6, 5.0–5.35",
+      "observation": "Crossed $29 with orange $19 → centered $29 → pair. Old price changes scale and position."
+    },
+    {
+      "effect": 20,
+      "name": "Delta Badge",
+      "windows": "1.2–2.2, 3.5–4.5",
+      "observation": "1,284 → 1,146 → 1,284. A 12% badge disappears before the count falls and returns after it rises."
+    },
+    {
+      "effect": 21,
+      "name": "Bar Labels",
+      "windows": "0–0.55, 3–3.55",
+      "observation": "Four labels follow their bar tops. Right bar changes from about 70 to 40 and back."
+    },
+    {
+      "effect": 22,
+      "name": "Sparkline",
+      "windows": "2.1–2.65, 5.1–5.65",
+      "observation": "36 → 58 → 36. The label and endpoint climb with the final line segment."
+    },
+    {
+      "effect": 23,
+      "name": "Big Count",
+      "windows": "0.45–2.0, 3.5–4.9",
+      "observation": "980 → 12,480 → 980. 4,994 at 0.7 s and 11,963 at 1.48 s show deceleration."
+    },
+    {
+      "effect": 24,
+      "name": "Stepper",
+      "windows": "5.7–6.0 and 0–0.7, 2.75–3.65",
+      "observation": "3 → 6 → 3. Side controls tint while the center digit rolls in steps."
+    },
+    {
+      "effect": 25,
+      "name": "Like +1",
+      "windows": "0.55–0.81, 2.8–3.2",
+      "observation": "100 → 99 → 100. Heart empties, then fills with a burst as the count moves vertically."
+    },
+    {
+      "effect": 26,
+      "name": "Badge",
+      "windows": "1.7–2.1, 4.7–5.1",
+      "observation": "3 → 4 → 3. Bell tilts and the badge contracts to a dot before expanding."
+    },
+    {
+      "effect": 27,
+      "name": "Rating",
+      "windows": "1–1.7, 3.9–4.7",
+      "observation": "3.2 → 4.8 → 3.2. A fractional star edge follows the decimal."
+    },
+    {
+      "effect": 28,
+      "name": "Dice",
+      "windows": "0–0.85, 3–3.85",
+      "observation": "Three pips → six → three. The cube face rotates above a shadow and the six pips turn orange."
+    },
+    {
+      "effect": 29,
+      "name": "Abacus",
+      "windows": "1.8–2.6, 4.8–5.6",
+      "observation": "36 → 14 → 36. Beads slide horizontally across two rails as the number changes below."
+    },
+    {
+      "effect": 30,
+      "name": "Tally",
+      "windows": "0.6–1.5, 3.7–4.8",
+      "observation": "13 → 7 → 13. Each fifth mark crosses four upright strokes in orange."
+    },
+    {
+      "effect": 31,
+      "name": "Scoreboard",
+      "windows": "1–1.25, 4.6–4.85",
+      "observation": "2:1 → 3:1 → 2:1. Only the home score rolls and gains an underline."
+    },
+    {
+      "effect": 32,
+      "name": "Calendar",
+      "windows": "0.15–0.6, 3.15–3.6",
+      "observation": "21 → 22 → 21. Outgoing page tilts clockwise and falls left below the fixed month band."
+    },
+    {
+      "effect": 33,
+      "name": "Elevator",
+      "windows": "5–6.0 and 0–0.25, 2–3.3",
+      "observation": "1 → 8 → 1. Arrow leads the rolling floor readout. Floor 4 is visible at 2.6 s."
+    },
+    {
+      "effect": 34,
+      "name": "Dial",
+      "windows": "0.8–1.5, 3.8–4.45",
+      "observation": "A numbered wheel turns under a stationary top pointer, from about 7 to 3 and back."
+    },
+    {
+      "effect": 35,
+      "name": "Ruler",
+      "windows": "0.1–1, 3.1–4",
+      "observation": "175 → 160 → 175 cm. Graduations translate below a fixed orange line."
+    },
+    {
+      "effect": 36,
+      "name": "Particles",
+      "windows": "2.05–3.1, 5.05–6.0",
+      "observation": "Black 12 → orange 36 → black 12. A loose cloud appears around 2.6 s and again at 5.35 s."
+    }
+  ]
+}

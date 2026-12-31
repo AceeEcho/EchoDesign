@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Collapse Submit into a progress circle that resolves to a check.",
+    "The width drops to about 37 px by 1 s. The orange arc fills clockwise until 2 s. A check takes over near 2.2 s before expansion at 3 s."
+  ],
+  "sourceWindow": "00:00.730–00:03.230",
+  "sourceFps": 30,
+  "cell": 19,
+  "centerPx": [
+    82,
+    525
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2500,
+  "comparisonOffsetsMs": [
+    860,
+    1570,
+    2210
+  ],
+  "gesture": "tap"
+}

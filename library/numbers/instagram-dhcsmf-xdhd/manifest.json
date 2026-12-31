@@ -1,0 +1,73 @@
+{
+  "id": "instagram-dhcsmf-xdhd",
+  "title": "36 ways to change a number",
+  "category": "Numbers",
+  "added": "2026-12-30",
+  "kind": "study",
+  "status": "refine",
+  "description": "A six-by-six grid of number animations. Select a cell to enlarge it or return to the grid.",
+  "tags": [
+    "numbers",
+    "counter",
+    "digits",
+    "typography",
+    "data visualization",
+    "loop",
+    "rolling digits",
+    "split flap",
+    "number transitions"
+  ],
+  "techniques": [
+    "Count Up",
+    "Odometer",
+    "Flip Card",
+    "Slot Machine",
+    "Digit Roll",
+    "Scramble",
+    "Motion Blur",
+    "Push Up",
+    "Pop",
+    "Retype",
+    "Stagger",
+    "Dot Matrix",
+    "7-Segment",
+    "Countdown",
+    "Progress",
+    "Ring",
+    "Gauge",
+    "Stopwatch",
+    "Price Drop",
+    "Delta Badge",
+    "Bar Labels",
+    "Sparkline",
+    "Big Count",
+    "Stepper",
+    "Like +1",
+    "Badge",
+    "Rating",
+    "Dice",
+    "Abacus",
+    "Tally",
+    "Scoreboard",
+    "Calendar",
+    "Elevator",
+    "Dial",
+    "Ruler",
+    "Particles"
+  ],
+  "stack": [
+    "Canvas 2D",
+    "JavaScript",
+    "CSS"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/DhcSMF-xDhd/",
+      "creator": "builtbyzeroth",
+      "time": "00:00.000–00:12.051"
+    }
+  ],
+  "duration": 6000,
+  "color": "#ef5025",
+  "validation": "Compared both previews in isolated Edge with muted public playback at seven points in the first cycle. Checked the repeat, keyboard, emulated touch, pause, restart, reduced motion, narrow and wide layouts, and adaptive limits. The typeface, fast digit sequences, blur, dial rotation and particle paths are estimates. Small cells enlarge on activation."
+}

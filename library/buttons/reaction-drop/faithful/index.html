@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reaction picker</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; top: 10px; }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+.tray { position: absolute; width: 81px; height: 23px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 30px }
+.like, .smile, .star { position: absolute; display: grid; color: var(--accent) }
+.star { color: var(--ink); font-size: 19px }
+</style>
+<button type="button" aria-label="React">
+  <span class="face"><span class="layer caption">React</span><span class="tray"></span><span class="like"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg></span><span class="smile"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M8 10v-1M16 10v-1M7.5 14Q12 20 16.5 14"/></svg></span><span class="star">★</span></span>
+</button>
+<script>
+const duration = 2890
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const mix = (a, b, x) => a + (b - a) * x
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+function track(t, points) {
+  for (let i = 1; i < points.length; i++) {
+    const [start, from] = points[i - 1]
+    const [end, to] = points[i]
+    if (t <= end) return mix(from, to, ramp(t, start, end))
+  }
+  return points.at(-1)[1]
+}
+function place(target, x, y, scale = 1, angle = 0) {
+  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
+}
+function show(target, visibility) {
+  target.style.opacity = clamp(visibility)
+}
+const tray = document.querySelector('.tray')
+const like = document.querySelector('.like')
+const star = document.querySelector('.star')
+const smile = document.querySelector('.smile')
+const caption = document.querySelector('.caption')
+
+function draw(t) {
+  const p = pulse(t, 0, 250, 1490, 1720)
+  place(tray, 0, -34, p)
+  place(like, -23, -34, pulse(t, 140, 350, 1440, 1640))
+  place(star, 23, -34, pulse(t, 370, 610, 1440, 1640))
+  const drop = ramp(t, 1360, 1720)
+  const scale = track(t, [[0, 0], [220, 0], [460, 1], [730, 1], [1060, 1.35], [1650, 1.35], [1790, 1.1], [2530, 1.2], [2730, 0]])
+  place(smile, 0, -34 * (1 - drop), scale)
+  show(caption, 1 - pulse(t, 1370, 1560, 2670, 2890))
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 2890
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 1100 : fraction * 2890)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

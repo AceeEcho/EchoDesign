@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Send three fading pill outlines outward in succession.",
+    "The first outline is clear by 1.2 s. Three rims coexist around 1.6 s. The last expands about 20 px beyond the pill and fades by 2.7 s."
+  ],
+  "sourceWindow": "00:01.030–00:02.730",
+  "sourceFps": 30,
+  "cell": 6,
+  "centerPx": [
+    637,
+    165
+  ],
+  "restSizePx": [
+    62,
+    35
+  ],
+  "durationMs": 1700,
+  "comparisonOffsetsMs": [
+    600,
+    910,
+    1350
+  ],
+  "gesture": "tap"
+}

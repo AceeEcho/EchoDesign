@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Drag a lock across a pill to reveal an open state.",
+    "The thumb travels about 52 px between 3.8 and 4.4 s. The shackle opens near 4.6 s, then the thumb slides back after 5.4 s."
+  ],
+  "sourceWindow": "00:03.740–00:05.960",
+  "sourceFps": 30,
+  "cell": 22,
+  "centerPx": [
+    415,
+    525
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2220,
+  "comparisonOffsetsMs": [
+    400,
+    1000,
+    1860
+  ],
+  "gesture": "slide"
+}

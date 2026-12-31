@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Move an orange spotlight beneath a fixed label and sweep it back.",
+    "The clipped disk is about 40 px across. It enters from the left at 6 s, reaches the far right near 7 s and shrinks away near 8.2 s."
+  ],
+  "sourceWindow": "00:05.750–00:08.250",
+  "sourceFps": 30,
+  "cell": 11,
+  "centerPx": [
+    526,
+    285
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2500,
+  "comparisonOffsetsMs": [
+    580,
+    1260,
+    1970
+  ],
+  "gesture": "hover"
+}

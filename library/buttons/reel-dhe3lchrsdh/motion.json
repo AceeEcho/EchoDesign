@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Press twice to flatten a raised button against its orange base.",
+    "The dark top descends about 8 px by 0.2 s, rises by 0.6 s and compresses again near 1.0 s. The lower edge stays fixed."
+  ],
+  "sourceWindow": "00:00.000–00:01.500",
+  "sourceFps": 30,
+  "cell": 1,
+  "centerPx": [
+    82,
+    165
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 1500,
+  "comparisonOffsetsMs": [
+    180,
+    680,
+    1000
+  ],
+  "gesture": "press"
+}

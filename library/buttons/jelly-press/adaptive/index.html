@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelly press</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none;  }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+
+</style>
+<button type="button" aria-label="Boing">
+  <span class="face">Boing</span>
+</button>
+<script>
+const query = new URLSearchParams(location.search)
+const color = query.get('color')
+if (/^[a-f0-9]{6}$/i.test(color)) {
+  document.documentElement.style.setProperty('--accent', '#' + color)
+}
+const value = query.get('duration')
+const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
+  ? Math.max(100, Math.min(20000, Number(value)))
+  : 1000
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const mix = (a, b, x) => a + (b - a) * x
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+const tint = x => 'color-mix(in srgb, var(--accent) ' + x * 100 + '%, var(--ink))'
+function track(t, points) {
+  for (let i = 1; i < points.length; i++) {
+    const [start, from] = points[i - 1]
+    const [end, to] = points[i]
+    if (t <= end) return mix(from, to, ramp(t, start, end))
+  }
+  return points.at(-1)[1]
+}
+
+
+function draw(t) {
+  const stretch = track(t, [[0, 0], [200, 1], [430, -0.52], [640, 0.2], [820, -0.07], [1000, 0]])
+  face.style.transform = 'scale(' + (1 + stretch * 0.15) + ',' + (1 - stretch * 0.24) + ')'
+  face.style.background = tint(pulse(t, 0, 180, 760, 910))
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 1000
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 200 : fraction * 1000)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

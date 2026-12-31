@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Lift a tray of reactions and drop a smile onto the button.",
+    "The tray appears near 4 s. Heart, smile and star scale up in order. The center icon enlarges near 5 s, falls into the button around 5.4 s and resets by 6.7 s."
+  ],
+  "sourceWindow": "00:03.870–00:06.760",
+  "sourceFps": 30,
+  "cell": 36,
+  "centerPx": [
+    637,
+    775
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2890,
+  "comparisonOffsetsMs": [
+    480,
+    1090,
+    1570
+  ],
+  "gesture": "tap"
+}

@@ -1,0 +1,25 @@
+{
+  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "phases": [
+    "Draw two matching arcs from opposite corners of a capsule.",
+    "Orange starts at top right and bottom left near 3.2 s, closes by 3.8 s and contracts around the ends between 5 and 5.4 s."
+  ],
+  "sourceWindow": "00:03.120–00:05.430",
+  "sourceFps": 30,
+  "cell": 8,
+  "centerPx": [
+    193,
+    285
+  ],
+  "restSizePx": [
+    84,
+    35
+  ],
+  "durationMs": 2310,
+  "comparisonOffsetsMs": [
+    470,
+    920,
+    2030
+  ],
+  "gesture": "hover"
+}

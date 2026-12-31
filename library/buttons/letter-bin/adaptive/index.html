@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete letters</title>
+<style>
+:root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
+body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
+button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
+button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
+.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; overflow: hidden; }
+.layer { position: absolute; inset: 0 }
+span, svg { flex: none; pointer-events: none }
+.lid { transform-origin: 3px 6px }
+.letters { display: flex }
+svg { overflow: visible }
+</style>
+<button type="button" aria-label="Delete">
+  <span class="face"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path class="lid" d="M2 6h20M9 6V3h6v3"/><path d="M5 7l2 15h10l2-15M10 10v8m4-8v8"/></svg><span class="letters">Delete</span></span>
+</button>
+<script>
+const query = new URLSearchParams(location.search)
+const color = query.get('color')
+if (/^[a-f0-9]{6}$/i.test(color)) {
+  document.documentElement.style.setProperty('--accent', '#' + color)
+}
+const value = query.get('duration')
+const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value))
+  ? Math.max(100, Math.min(20000, Number(value)))
+  : 1850
+const button = document.querySelector('button')
+const face = document.querySelector('.face')
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function resize() {
+  button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
+}
+resize()
+addEventListener('resize', resize)
+const clamp = x => Math.max(0, Math.min(1, x))
+const ease = x => x * x * (3 - 2 * x)
+const part = (t, a, b) => clamp((t - a) / (b - a))
+const ramp = (t, a, b) => ease(part(t, a, b))
+const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
+function place(target, x, y, scale = 1, angle = 0) {
+  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
+}
+function show(target, visibility) {
+  target.style.opacity = clamp(visibility)
+}
+const letters = document.querySelector('.letters')
+const lid = document.querySelector('.lid')
+letters.replaceChildren(...Array.from(letters.textContent, ch => {
+  const letter = document.createElement('span')
+  letter.textContent = ch
+  return letter
+}))
+
+function draw(t) {
+  lid.style.transform = 'rotate(' + -45 * pulse(t, 0, 190, 930, 1200) + 'deg)'
+  Array.from(letters.children).forEach((letter, i) => {
+    const p = ramp(t, i * 108, 400 + i * 108)
+    const gone = p * (1 - ramp(t, 1460, 1850))
+    place(letter, -(16 + i * 6) * gone, -10 * Math.sin(Math.PI * p), 1 - gone, -48 * gone)
+    letter.style.color = gone > 0.22 ? 'var(--accent)' : 'var(--paper)'
+    show(letter, 1 - gone)
+  })
+}
+
+let frame
+let started
+function reset() {
+  cancelAnimationFrame(frame)
+  draw(0)
+}
+function play(offset = 0) {
+  cancelAnimationFrame(frame)
+  started = performance.now() - duration * offset / 1850
+  function update() {
+    const fraction = Math.min(1, (performance.now() - started) / duration)
+    if (fraction === 1) return reset()
+    draw(reduced.matches ? 540 : fraction * 1850)
+    frame = requestAnimationFrame(update)
+  }
+  update()
+}
+reduced.addEventListener('change', reset)
+
+button.onpointerup = event => {
+  if (event.isPrimary && event.pointerType === 'touch') play()
+}
+button.onclick = event => {
+  if (event.pointerType !== 'touch') play()
+}
+reset()
+</script>
+</html>

@@ -1,0 +1,34 @@
+{
+  "id": "purchase-flip",
+  "title": "Purchase flip",
+  "category": "Buttons",
+  "added": "2026-12-30",
+  "order": 24,
+  "kind": "study",
+  "status": "refine",
+  "description": "Flip the Buy button around a horizontal axis to reveal a thank-you message.",
+  "tags": [
+    "button",
+    "tap",
+    "horizontal axis",
+    "face swap"
+  ],
+  "techniques": [
+    "horizontal axis",
+    "face swap"
+  ],
+  "stack": [
+    "CSS",
+    "JavaScript"
+  ],
+  "sources": [
+    {
+      "url": "https://www.instagram.com/reel/Dhe3LcHRSDH/",
+      "creator": "@builtbyzeroth (post), @awe0_io (on-screen credit)",
+      "time": "00:00.550–00:02.450"
+    }
+  ],
+  "duration": 1900,
+  "color": "#ff5020",
+  "validation": "Offline Edge comparison in both modes at 250, 680, 1660 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+}
