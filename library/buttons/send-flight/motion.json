@@ -1,8 +1,9 @@
 {
-  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "easing": "CSS ease between fold and flight keyframes.",
   "phases": [
-    "Launch a paper plane diagonally as the label changes to Sent.",
-    "The plane turns orange by 3 s, tilts upward near 3.4 s and clears the top right around 3.8 s. The original label returns near 5 s."
+    "Lift the flap and tint the envelope by 210 ms.",
+    "Fold the panels into wings by 460 ms as Send fades in its own space.",
+    "Tilt and fly up and right. Fade in Sent! from 720 to 1000 ms and hold until reset."
   ],
   "sourceWindow": "00:02.860–00:05.060",
   "sourceFps": 30,
@@ -21,5 +22,10 @@
     750,
     1950
   ],
-  "gesture": "tap"
+  "gesture": "tap",
+  "sourceGesture": "tap",
+  "sourceObservations": [
+    "Launch a paper plane diagonally as the label changes to Sent.",
+    "The plane turns orange by 3 s, tilts upward near 3.4 s and clears the top right around 3.8 s. The original label returns near 5 s."
+  ]
 }

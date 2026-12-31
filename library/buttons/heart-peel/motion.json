@@ -1,8 +1,8 @@
 {
-  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "easing": "CSS ease-in-out for state changes.",
   "phases": [
-    "Peel the right edge back to uncover a heart.",
-    "The seam moves from the tip near 5.4 s to just right of center by 5.8 s. A pale curved flap projects about 12 px above the button until it folds shut near 7 s."
+    "Open the diagonal seam over 500 ms and reveal the heart and Liked label.",
+    "Hold until the next activation, then fold shut over 400 ms."
   ],
   "sourceWindow": "00:05.300–00:07.210",
   "sourceFps": 30,
@@ -21,5 +21,10 @@
     850,
     1720
   ],
-  "gesture": "hover"
+  "gesture": "toggle",
+  "sourceGesture": "hover",
+  "sourceObservations": [
+    "Peel the right edge back to uncover a heart.",
+    "The seam moves from the tip near 5.4 s to just right of center by 5.8 s. A pale curved flap projects about 12 px above the button until it folds shut near 7 s."
+  ]
 }

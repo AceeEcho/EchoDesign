@@ -6,19 +6,91 @@
 <style>
 :root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
 body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
-button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
-button { position: relative; width: 78px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: manipulation; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button {
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 44px;
+  border: 0;
+  border-radius: 50px;
+  padding: 0;
+  background: none;
+  color: var(--paper);
+  cursor: pointer;
+  touch-action: manipulation;
+  font: bold 13px/1 Arial, sans-serif;
+  user-select: none;
+}
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; background: var(--paper); border: 1.6px solid var(--ink); color: var(--ink);overflow: hidden; }
-.layer { position: absolute; inset: 0 }
-span, svg { flex: none; pointer-events: none }
-.sky { position: absolute; left: 9px; color: var(--paper); font-size: 9px; line-height: 12px }
-.cloud { position: absolute; right: -1px; bottom: -6px; width: 14px; height: 26px; background: #ccc6ba; border-radius: 50%; box-shadow: -7px 4px #ccc6ba, -14px 8px #ccc6ba, -22px 11px #ccc6ba }
-.orb { width: 26px; height: 26px; border-radius: 50% }
-.craters { display: block; width: 6px; height: 6px; margin: 6px; border-radius: 50%; background: #d9d5ca; box-shadow: 8px 6px #d9d5ca, 0 9px #d9d5ca }
+.face {
+  position: relative;
+  width: 100%;
+  height: 35px;
+  border-radius: inherit;
+  background: var(--ink);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important; animation: none !important }
+}
+button { --travel: calc(var(--duration) * 560 / 2200) }
+button[aria-checked="true"] { --travel: calc(var(--duration) * 460 / 2200) }
+.face {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1.6px solid var(--ink);
+}
+.face, .face * { transition: var(--travel) ease-in-out; transition-property: transform, opacity, background-color }
+.sky {
+  position: absolute;
+  left: 9px;
+  font-size: 9px;
+  line-height: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.cloud {
+  position: absolute;
+  right: -1px;
+  bottom: -6px;
+  width: 14px;
+  height: 26px;
+  background: #ccc6ba;
+  border-radius: 50%;
+  box-shadow: -7px 4px #ccc6ba, -14px 8px #ccc6ba, -22px 11px #ccc6ba;
+}
+.orb {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transform: translateX(-21px);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 .8px #16131240;
+}
+.craters {
+  width: 6px;
+  height: 6px;
+  margin: 6px;
+  border-radius: 50%;
+  background: #ccc6ba;
+  box-shadow: 8px 6px #ccc6ba, 0 9px #ccc6ba;
+  opacity: 0;
+}
+[aria-checked="true"] .face { background: var(--ink) }
+[aria-checked="true"] .cloud { opacity: 0; transform: translateY(20px) }
+[aria-checked="true"] .sky, [aria-checked="true"] .craters { opacity: 1; transform: none }
+[aria-checked="true"] .orb { background: var(--paper); transform: translateX(21px) }
 </style>
-<button type="button" aria-label="Day and night">
-  <span class="face"><span class="sky">✦ · ✧<br> · ✧ ·</span><span class="cloud"></span><span class="orb"><span class="craters"></span></span></span>
+<button type="button" role="switch" aria-label="Night mode" aria-checked="false">
+  <span class="face" aria-hidden="true">
+    <span class="sky">✦ · ✧<br> · ✧ ·</span>
+    <span class="cloud"></span>
+    <span class="orb"><span class="craters"></span></span>
+  </span>
 </button>
 <script>
 const query = new URLSearchParams(location.search)
@@ -31,65 +103,15 @@ const duration = /^-?\d+(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value
   ? Math.max(100, Math.min(20000, Number(value)))
   : 2200
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+button.style.setProperty('--duration', duration + 'ms')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
-function place(target, x, y, scale = 1, angle = 0) {
-  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
-}
-function show(target, visibility) {
-  target.style.opacity = clamp(visibility)
-}
-const orb = document.querySelector('.orb')
-const sky = document.querySelector('.sky')
-const cloud = document.querySelector('.cloud')
-const craters = document.querySelector('.craters')
 
-function draw(t) {
-  const p = pulse(t, 0, 460, 1640, 2200)
-  face.style.background = 'color-mix(in srgb, var(--ink) ' + 100 * p + '%, var(--paper))'
-  orb.style.background = 'color-mix(in srgb, var(--paper) ' + p * 100 + '%, var(--accent))'
-  place(orb, mix(-21, 21, p), 0)
-  show(craters, p)
-  show(sky, p)
-  show(cloud, 1 - p)
+button.onclick = () => {
+  button.ariaChecked = button.ariaChecked === 'true' ? 'false' : 'true'
 }
-
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
-}
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2200
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1210 : fraction * 2200)
-    frame = requestAnimationFrame(update)
-  }
-  update()
-}
-reduced.addEventListener('change', reset)
-
-button.onpointerup = event => {
-  if (event.isPrimary && event.pointerType === 'touch') play()
-}
-button.onclick = event => {
-  if (event.pointerType !== 'touch') play()
-}
-reset()
 </script>
 </html>

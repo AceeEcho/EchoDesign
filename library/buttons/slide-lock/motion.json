@@ -1,8 +1,9 @@
 {
-  "easing": "Piecewise smoothstep between poses with linear progress for continuous travel. Estimated from visual samples.",
+  "easing": "CSS ease-in-out for state changes. Direct pointer tracking during a drag.",
   "phases": [
-    "Drag a lock across a pill to reveal an open state.",
-    "The thumb travels about 52 px between 3.8 and 4.4 s. The shackle opens near 4.6 s, then the thumb slides back after 5.4 s."
+    "Follow the pointer directly. Keyboard unlock takes 640 ms for the full track.",
+    "Finish the remaining travel, pause 40 ms and lift the shackle over 220 ms. Stay open until reset.",
+    "Close the shackle over 190 ms as the handle returns. A full return takes 550 ms."
   ],
   "sourceWindow": "00:03.740–00:05.960",
   "sourceFps": 30,
@@ -21,5 +22,10 @@
     1000,
     1860
   ],
-  "gesture": "slide"
+  "gesture": "drag or toggle",
+  "sourceGesture": "slide",
+  "sourceObservations": [
+    "Drag a lock across a pill to reveal an open state.",
+    "The thumb travels about 52 px between 3.8 and 4.4 s. The shackle opens near 4.6 s, then the thumb slides back after 5.4 s."
+  ]
 }

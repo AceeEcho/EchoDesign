@@ -6,106 +6,175 @@
 <style>
 :root { --ink: #161312; --paper: #f2eddf; --accent: #ff5020 }
 body { margin: 0; display: grid; place-items: center; height: 100dvh; overflow: hidden; background: var(--paper) }
-button, .face, .layer { display: flex; align-items: center; justify-content: center; gap: 5px; border-radius: 50px; box-sizing: border-box }
-button { position: relative; width: 84px; height: 44px; background: none; border: 0; padding: 0; color: var(--paper); cursor: pointer; touch-action: none; font: bold 13px/1 Arial, sans-serif; user-select: none }
+button {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 44px;
+  border: 0;
+  border-radius: 50px;
+  padding: 0;
+  background: none;
+  color: var(--paper);
+  cursor: grab;
+  touch-action: none;
+  font: bold 13px/1 Arial, sans-serif;
+  user-select: none;
+}
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px }
-.face { width: 100%; height: 35px; background: var(--ink); position: relative; flex: none; overflow: hidden; }
-.layer { position: absolute; inset: 0 }
-span, svg { flex: none; pointer-events: none }
-.fill { position: absolute; inset: 0; background: var(--accent); transform-origin: left }
-.thumb { position: absolute; display: grid; place-items: center; width: 28px; height: 28px; background: var(--paper); border-radius: 50% }
-.locked, .open { position: absolute; font-size: 12px }
-.locked { right: 11px }
-.open { left: 11px }
+.face {
+  position: relative;
+  width: 100%;
+  height: 35px;
+  border-radius: inherit;
+  background: var(--ink);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  button * { transition: none !important; animation: none !important }
+}
+@property --progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.face {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-size: 12px;
+  transition: --progress 0ms ease-in-out;
+}
+.dragging { cursor: grabbing }
+.dragging .face { transition: none }
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(min(1, var(--progress) * 1.24));
+}
+.locked { position: absolute; right: 11px; opacity: calc(1 - var(--progress) * 3) }
+.open {
+  position: absolute;
+  left: 11px;
+  color: var(--ink);
+  opacity: calc(var(--progress) * 3 - 2);
+}
+.thumb {
+  position: absolute;
+  left: 3px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 50%;
+  transform: translateX(calc(50px * var(--progress)));
+}
+.shackle { transition: transform calc(var(--duration) * 190 / 2220) ease-in-out }
+[aria-checked="true"] .shackle {
+  transform: translate(4px, -2.7px);
+  transition-duration: calc(var(--duration) * 220 / 2220);
+  transition-delay: var(--delay);
+}
 </style>
-<button type="button" aria-label="Slide to unlock">
-  <span class="face"><span class="fill"></span><span class="locked">Slide</span><span class="open">Open</span><span class="thumb"><svg viewBox="0 0 20 20" width="18" height="18"><rect x="4" y="8" width="12" height="10" rx="2"/><path class="shackle" d="M6 9V6a4 4 0 0 1 8 0v3" stroke="black" stroke-width="2" fill="none"/></svg></span></span>
+<button type="button" role="switch" aria-label="Slide to unlock" aria-checked="false">
+  <span class="face" aria-hidden="true">
+    <span class="fill"></span>
+    <span class="locked">Slide</span>
+    <span class="open">Open</span>
+    <span class="thumb">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="var(--ink)">
+        <path class="shackle" d="M7 15V9a5 5 0 0 1 10 0v2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+        <rect x="5" y="11" width="14" height="11" rx="2.5"/>
+      </svg>
+    </span>
+  </span>
 </button>
 <script>
 const duration = 2220
 const button = document.querySelector('button')
-const face = document.querySelector('.face')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+button.style.setProperty('--duration', duration + 'ms')
 function resize() {
   button.style.transform = 'scale(' + Math.min(3.5, innerWidth / 140, innerHeight / 112) + ')'
 }
 resize()
 addEventListener('resize', resize)
-const clamp = x => Math.max(0, Math.min(1, x))
-const mix = (a, b, x) => a + (b - a) * x
-const ease = x => x * x * (3 - 2 * x)
-const part = (t, a, b) => clamp((t - a) / (b - a))
-const ramp = (t, a, b) => ease(part(t, a, b))
-const pulse = (t, a, b, c, d) => ramp(t, a, b) - ramp(t, c, d)
-function place(target, x, y, scale = 1, angle = 0) {
-  target.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + angle + 'deg) scale(' + scale + ')'
-}
-function show(target, visibility) {
-  target.style.opacity = clamp(visibility)
-}
-const fill = document.querySelector('.fill')
+
+const face = document.querySelector('.face')
 const thumb = document.querySelector('.thumb')
-const shackle = document.querySelector('.shackle')
-const open = document.querySelector('.open')
-const locked = document.querySelector('.locked')
+let drag = null
 
-function draw(t) {
-  const p = part(t, 0, 640) - ramp(t, 1630, 2180)
-  const unlocked = pulse(t, 680, 900, 1550, 1740)
-  place(thumb, mix(-25, 25, p), 0)
-  place(shackle, 7 * unlocked, -1 * unlocked)
-  fill.style.transform = 'scaleX(' + Math.min(1, p * 1.24) + ')'
-  show(locked, 1 - p * 3)
-  show(open, p * 3 - 2)
+function isOpen() {
+  return button.ariaChecked === 'true'
 }
 
-let frame
-let started
-function reset() {
-  cancelAnimationFrame(frame)
-  draw(0)
+function position() {
+  return Number(getComputedStyle(face).getPropertyValue('--progress'))
 }
-function play(offset = 0) {
-  cancelAnimationFrame(frame)
-  started = performance.now() - duration * offset / 2220
-  function update() {
-    const fraction = Math.min(1, (performance.now() - started) / duration)
-    if (fraction === 1) return reset()
-    draw(reduced.matches ? 1000 : fraction * 2220)
-    frame = requestAnimationFrame(update)
+
+function settle(open) {
+  const remaining = Math.abs(Number(open) - position())
+  const travelTime = duration * (open ? 640 : 550) / 2220 * remaining
+  if (drag) {
+    const { id } = drag
+    drag = null
+    if (button.hasPointerCapture(id)) button.releasePointerCapture(id)
+    button.classList.remove('dragging')
   }
-  update()
+  face.style.transitionDuration = travelTime + 'ms'
+  face.style.setProperty('--progress', Number(open))
+  button.style.setProperty('--delay', (travelTime + duration * 40 / 2220) + 'ms')
+  button.ariaChecked = String(open)
 }
-reduced.addEventListener('change', reset)
 
-let dragging = false
-let progress = 0
 button.onpointerdown = event => {
-  if (!event.isPrimary || event.button !== 0) return
-  reset()
-  dragging = true
-  button.setPointerCapture(event.pointerId)
+  if (drag || !event.isPrimary || event.button !== 0) return
+  const handle = thumb.getBoundingClientRect()
+  if (!isOpen() && (event.clientX < handle.left - 4 || event.clientX > handle.right + 4)) return
+  const progress = position()
+  const travel = face.getBoundingClientRect().width * 50 / 84
+  drag = { id: event.pointerId, x: event.clientX, progress, travel, moved: false }
+  button.setPointerCapture(drag.id)
+  button.classList.add('dragging')
+  face.style.setProperty('--progress', progress)
 }
+
+function follow(event) {
+  const delta = event.clientX - drag.x
+  if (Math.abs(delta) > 4) drag.moved = true
+  const progress = Math.max(0, Math.min(1, drag.progress + delta / drag.travel))
+  face.style.setProperty('--progress', progress)
+  return progress
+}
+
 button.onpointermove = event => {
-  if (!dragging) return
-  const box = button.getBoundingClientRect()
-  progress = clamp(((event.clientX - box.left) / box.width - 0.19) / 0.62)
-  draw(reduced.matches ? (progress > 0.8 ? 1000 : 0) : progress * 640)
+  if (event.pointerId === drag?.id) follow(event)
 }
-button.onpointerup = () => {
-  dragging = false
-  if (progress >= 0.8) play(640)
-  else reset()
-  progress = 0
+button.onpointerup = event => {
+  if (event.pointerId !== drag?.id) return
+  const progress = follow(event)
+  if (!drag.moved) return settle(false)
+  settle(isOpen() ? progress > .2 : progress >= .8)
 }
-button.onpointercancel = () => {
-  dragging = false
-  progress = 0
-  reset()
+button.onpointercancel = button.onlostpointercapture = event => {
+  if (event.pointerId === drag?.id) settle(isOpen())
+}
+function cancelDrag() {
+  if (drag) settle(isOpen())
+}
+addEventListener('blur', cancelDrag)
+addEventListener('resize', cancelDrag)
+button.onkeydown = event => {
+  if (event.key === 'Escape') cancelDrag()
+  if (event.key === 'ArrowRight' || event.key === 'End') settle(true)
+  if (event.key === 'ArrowLeft' || event.key === 'Home') settle(false)
 }
 button.onclick = event => {
-  if (!event.detail) play()
+  // Pointer releases are handled above. Native keyboard and assistive clicks have detail zero.
+  if (event.detail === 0 && !drag) settle(!isOpen())
 }
-reset()
 </script>
 </html>

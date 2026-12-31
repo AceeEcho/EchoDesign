@@ -7,7 +7,7 @@
   "kind": "variant",
   "parent": "elastic-switch",
   "status": "refine",
-  "description": "Slide a sun over the horizon and reveal a cratered moon and stars.",
+  "description": "Switch between a sun and clouds by day and a cratered moon and stars at night.",
   "tags": [
     "button",
     "tap",
@@ -31,5 +31,5 @@
   ],
   "duration": 2200,
   "color": "#ff5020",
-  "validation": "Offline Edge comparison in both modes at 260, 1000, 1930 ms from the estimated onset. Checked keyboard, emulated touch, replay, reduced motion and adaptive bounds. Isolated cell with approximate type, shapes and timing."
+  "validation": "Offline Chrome, both modes at 760 × 440 and 200 × 126. Tested mouse, keyboard, emulated touch, rapid input, reduced motion and adaptive limits. Checked the switch value, both icon states and rapid reversals. The sky and icon shapes are approximate. No fresh source comparison."
 }
